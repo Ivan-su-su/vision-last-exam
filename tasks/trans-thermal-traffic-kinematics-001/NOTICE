@@ -1,0 +1,10 @@
+Third-Party Dataset Attribution & License Notice
+================================================
+
+Task ID: vle/trans-thermal-traffic-kinematics-001
+Dataset: DARTS Thermal Traffic Monitoring Dataset (Smart Urban Mobility Laboratory, University of South Florida)
+Upstream Host: https://huggingface.co/datasets/marviiinnn123/DARTS-thermal
+License: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+
+Modifications:
+Six 6.0-second (150-frame, 640x512, 25 fps) silent H.264 excerpts were cut from aerial 200-ft AGL LWIR thermal freeway recordings with all audio streams and container metadata stripped solely for academic evaluation.

@@ -1,0 +1,52 @@
+{
+  "clips": {
+    "highway_01": {
+      "drone_speed_kmh": 15.64,
+      "traffic_ground_speed_kmh": 29.99,
+      "traffic_direction": "left_to_right",
+      "regime": "moderate_flow"
+    },
+    "highway_02": {
+      "drone_speed_kmh": 12.73,
+      "traffic_ground_speed_kmh": 85.43,
+      "traffic_direction": "left_to_right",
+      "regime": "free_flow"
+    },
+    "highway_03": {
+      "drone_speed_kmh": -17.32,
+      "traffic_ground_speed_kmh": 14.22,
+      "traffic_direction": "left_to_right",
+      "regime": "queued_jam"
+    },
+    "highway_04": {
+      "drone_speed_kmh": -18.22,
+      "traffic_ground_speed_kmh": 114.12,
+      "traffic_direction": "right_to_left",
+      "regime": "free_flow"
+    },
+    "highway_05": {
+      "drone_speed_kmh": 14.43,
+      "traffic_ground_speed_kmh": 66.06,
+      "traffic_direction": "left_to_right",
+      "regime": "moderate_flow"
+    },
+    "highway_06": {
+      "drone_speed_kmh": -16.73,
+      "traffic_ground_speed_kmh": 21.94,
+      "traffic_direction": "left_to_right",
+      "regime": "queued_jam"
+    }
+  },
+  "ascending_speed_order": [
+    "highway_03",
+    "highway_06",
+    "highway_01",
+    "highway_05",
+    "highway_02",
+    "highway_04"
+  ],
+  "tolerances": {
+    "drone_speed_abs_kmh": 4.0,
+    "traffic_speed_abs_kmh": 6.0
+  }
+}

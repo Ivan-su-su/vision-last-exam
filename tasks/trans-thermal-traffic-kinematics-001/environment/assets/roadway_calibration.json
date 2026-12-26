@@ -1,0 +1,165 @@
+{
+  "video_resolution_wh": [
+    640,
+    512
+  ],
+  "fps": 25.0,
+  "clips": {
+    "highway_01": {
+      "video_path": "/workspace/clips/highway_01.mp4",
+      "fps": 25.0,
+      "num_frames": 150,
+      "meters_per_pixel": 0.04877,
+      "roadway_roi_xyxy": [
+        20,
+        170,
+        620,
+        395
+      ],
+      "shoulder_rois_xyxy": [
+        [
+          20,
+          40,
+          620,
+          155
+        ],
+        [
+          20,
+          410,
+          620,
+          508
+        ]
+      ]
+    },
+    "highway_02": {
+      "video_path": "/workspace/clips/highway_02.mp4",
+      "fps": 25.0,
+      "num_frames": 150,
+      "meters_per_pixel": 0.04304,
+      "roadway_roi_xyxy": [
+        245,
+        120,
+        625,
+        460
+      ],
+      "shoulder_rois_xyxy": [
+        [
+          20,
+          5,
+          620,
+          105
+        ],
+        [
+          20,
+          465,
+          620,
+          508
+        ]
+      ]
+    },
+    "highway_03": {
+      "video_path": "/workspace/clips/highway_03.mp4",
+      "fps": 25.0,
+      "num_frames": 150,
+      "meters_per_pixel": 0.05487,
+      "roadway_roi_xyxy": [
+        20,
+        195,
+        620,
+        395
+      ],
+      "shoulder_rois_xyxy": [
+        [
+          20,
+          75,
+          620,
+          180
+        ],
+        [
+          20,
+          410,
+          620,
+          508
+        ]
+      ]
+    },
+    "highway_04": {
+      "video_path": "/workspace/clips/highway_04.mp4",
+      "fps": 25.0,
+      "num_frames": 150,
+      "meters_per_pixel": 0.07035,
+      "roadway_roi_xyxy": [
+        20,
+        65,
+        620,
+        195
+      ],
+      "shoulder_rois_xyxy": [
+        [
+          20,
+          200,
+          620,
+          285
+        ],
+        [
+          20,
+          470,
+          620,
+          510
+        ]
+      ]
+    },
+    "highway_05": {
+      "video_path": "/workspace/clips/highway_05.mp4",
+      "fps": 25.0,
+      "num_frames": 150,
+      "meters_per_pixel": 0.04877,
+      "roadway_roi_xyxy": [
+        20,
+        100,
+        620,
+        400
+      ],
+      "shoulder_rois_xyxy": [
+        [
+          20,
+          5,
+          620,
+          88
+        ],
+        [
+          20,
+          415,
+          620,
+          508
+        ]
+      ]
+    },
+    "highway_06": {
+      "video_path": "/workspace/clips/highway_06.mp4",
+      "fps": 25.0,
+      "num_frames": 150,
+      "meters_per_pixel": 0.05487,
+      "roadway_roi_xyxy": [
+        20,
+        195,
+        620,
+        395
+      ],
+      "shoulder_rois_xyxy": [
+        [
+          20,
+          75,
+          620,
+          180
+        ],
+        [
+          20,
+          410,
+          620,
+          508
+        ]
+      ]
+    }
+  }
+}
