@@ -1,0 +1,15 @@
+This task derives embossed paper Braille plate photographs and 6-dot tactile
+cell ground-truth annotations from the Annotated Braille Page Dataset:
+
+  Source repository: https://huggingface.co/datasets/BrailleLens/Annotated_braille_page_dataset
+  License: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+  License URL: https://creativecommons.org/licenses/by/4.0/
+
+Modifications performed for Vision's Last Exam (VLE):
+  - Extracted 6 clean multi-cell embossed horizontal line plates
+    (`plates/plate_01.png` .. `plates/plate_06.png`) from the high-quality
+    unprinted embossed Braille pages.
+  - Re-encoded as fresh stripped RGB PNGs with all camera/EXIF metadata removed,
+    and verified `strict_zero_face` with zero printed ink or text overlays.
+
+Derivative visual assets are distributed in accordance with CC-BY-4.0.

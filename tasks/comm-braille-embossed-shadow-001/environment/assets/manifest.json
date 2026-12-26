@@ -1,0 +1,84 @@
+{
+  "plates": [
+    {
+      "plate_id": "plate_01",
+      "image_path": "plates/plate_01.png",
+      "width_px": 387,
+      "height_px": 102
+    },
+    {
+      "plate_id": "plate_02",
+      "image_path": "plates/plate_02.png",
+      "width_px": 414,
+      "height_px": 102
+    },
+    {
+      "plate_id": "plate_03",
+      "image_path": "plates/plate_03.png",
+      "width_px": 477,
+      "height_px": 86
+    },
+    {
+      "plate_id": "plate_04",
+      "image_path": "plates/plate_04.png",
+      "width_px": 384,
+      "height_px": 100
+    },
+    {
+      "plate_id": "plate_05",
+      "image_path": "plates/plate_05.png",
+      "width_px": 368,
+      "height_px": 98
+    },
+    {
+      "plate_id": "plate_06",
+      "image_path": "plates/plate_06.png",
+      "width_px": 401,
+      "height_px": 102
+    }
+  ],
+  "illumination": {
+    "direction": "grazing_from_left",
+    "convex_front_dot_signature": "bright_highlight_on_left_dark_shadow_on_right",
+    "concave_rear_interpoint_signature": "dark_shadow_on_left_bright_highlight_on_right_ignore"
+  },
+  "dot_numbering": "1=top-left, 2=mid-left, 3=bot-left, 4=top-right, 5=mid-right, 6=bot-right",
+  "symbol_table": {
+    "1": "a",
+    "12": "b",
+    "14": "c",
+    "145": "d",
+    "15": "e",
+    "124": "f",
+    "1245": "g",
+    "125": "h",
+    "24": "i",
+    "245": "j",
+    "13": "k",
+    "123": "l",
+    "134": "m",
+    "1345": "n",
+    "135": "o",
+    "1234": "p",
+    "12345": "q",
+    "1235": "r",
+    "234": "s",
+    "2345": "t",
+    "136": "u",
+    "1236": "v",
+    "2456": "w",
+    "1346": "x",
+    "13456": "y",
+    "1356": "z",
+    "2": ",",
+    "23": ";",
+    "25": ":",
+    "256": ".",
+    "235": "!",
+    "236": "?",
+    "6": "^",
+    "3": "'",
+    "36": "-",
+    "356": "\""
+  }
+}

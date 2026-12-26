@@ -1,0 +1,34 @@
+{
+  "plates": {
+    "plate_01": {
+      "decoded_text": "there happily.",
+      "cell_count": 13,
+      "raised_dot_count": 40
+    },
+    "plate_02": {
+      "decoded_text": "tissue papers?\"",
+      "cell_count": 14,
+      "raised_dot_count": 41
+    },
+    "plate_03": {
+      "decoded_text": "^then baby rabbit",
+      "cell_count": 15,
+      "raised_dot_count": 39
+    },
+    "plate_04": {
+      "decoded_text": "will help you\"",
+      "cell_count": 12,
+      "raised_dot_count": 38
+    },
+    "plate_05": {
+      "decoded_text": "the treetops.",
+      "cell_count": 12,
+      "raised_dot_count": 38
+    },
+    "plate_06": {
+      "decoded_text": "live together\"",
+      "cell_count": 13,
+      "raised_dot_count": 40
+    }
+  }
+}

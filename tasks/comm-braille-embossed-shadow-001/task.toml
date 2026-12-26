@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/comm-braille-embossed-shadow-001"
+version = "0.1.0"
+description = "Decode 6 slightly skewed unprinted white-on-white embossed Braille paper plates under grazing illumination with interpoint concave interference via directional dipole filtering, skew rectification, and 2x3 lattice bitmask decoding"
+keywords = ["vle", "superhuman-vision", "communication", "braille", "embossed", "photometric-stereo", "dipole-filter", "decoding", "D11", "human-communication"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D11 Human Communication"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+source_platform = "huggingface"
+source_id = "BrailleLens/Annotated_braille_page_dataset"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 6
+image_resolution = "variable"
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 6/6 plates match exact active cell_count, raised_dot_count within +-2, per-plate Levenshtein edit <= 1, and overall CER <= 0.03"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
