@@ -1,0 +1,18 @@
+This task derives audiovisual acoustic/mechanical instrument excerpts from the
+Audio-Visual Event (AVE) dataset:
+
+  Source repository: https://huggingface.co/datasets/UnFaZeD07/AVE-Dataset
+  License: MIT License (MIT)
+  License URL: https://opensource.org/licenses/MIT
+
+Modifications performed for Vision's Last Exam (VLE):
+  - Selected 8 natural-transient acoustic/mechanical instrument clips verified
+    to contain zero human faces (`strict_zero_face`, cropped cleanly to the
+    instrument/mechanism where needed).
+  - Extracted 6.00 s (30 fps, 640x480 H.264 + 48 kHz mono AAC) interior segments
+    with controlled continuous signed audio shifts drawn from real surrounding
+    audio (zero silence padding or boundary discontinuities), container metadata
+    stripped (`-map_metadata -1 -fflags +bitexact`), and anonymized IDs
+    (`perf_01` through `perf_08`).
+
+Derivative task assets are distributed in accordance with the MIT License.

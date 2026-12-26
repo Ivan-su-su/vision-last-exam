@@ -1,0 +1,42 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/music-av-instrument-onset-sync-001"
+version = "0.1.0"
+description = "Cross-modal audio-visual millisecond onset synchronization and lead/sync/lag regime classification across 8 acoustic and mechanical instrument clips (AVE-Dataset)"
+keywords = ["vle", "superhuman-vision", "music", "acoustics", "audio-visual", "av-sync", "onset-detection", "spectral-flux", "D09", "music-and-acoustics"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D09 Music & Acoustics"
+capability = "I. Micro-Perception"
+modality = "audio_visual"
+source_platform = "huggingface"
+source_id = "UnFaZeD07/AVE-Dataset"
+source_license = "MIT"
+face_policy = "strict_zero_face"
+audio_removed = false
+video_resolution = "640x480"
+video_fps = 30
+video_duration_sec = 6.0
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 8/8 audiovisual clips match exact sync_regime (audio_leads/synchronized/audio_lags) and signed audio_offset_ms within <=65.0 ms"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

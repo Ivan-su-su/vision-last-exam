@@ -1,0 +1,43 @@
+{
+  "fps": 30,
+  "resolution": [
+    640,
+    480
+  ],
+  "duration_sec": 6.0,
+  "audio_sample_rate_hz": 48000,
+  "clips": [
+    {
+      "clip_id": "perf_01",
+      "path": "clips/perf_01.mp4"
+    },
+    {
+      "clip_id": "perf_02",
+      "path": "clips/perf_02.mp4"
+    },
+    {
+      "clip_id": "perf_03",
+      "path": "clips/perf_03.mp4"
+    },
+    {
+      "clip_id": "perf_04",
+      "path": "clips/perf_04.mp4"
+    },
+    {
+      "clip_id": "perf_05",
+      "path": "clips/perf_05.mp4"
+    },
+    {
+      "clip_id": "perf_06",
+      "path": "clips/perf_06.mp4"
+    },
+    {
+      "clip_id": "perf_07",
+      "path": "clips/perf_07.mp4"
+    },
+    {
+      "clip_id": "perf_08",
+      "path": "clips/perf_08.mp4"
+    }
+  ]
+}

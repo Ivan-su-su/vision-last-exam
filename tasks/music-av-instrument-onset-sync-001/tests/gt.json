@@ -1,0 +1,68 @@
+{
+  "clips": {
+    "perf_01": {
+      "sync_regime": "audio_lags",
+      "audio_offset_ms": 380.0,
+      "source_video_id": "12UDDOv3bY8",
+      "category": "Ukulele",
+      "base_lag_compensated_ms": 165.0,
+      "cropped": false
+    },
+    "perf_02": {
+      "sync_regime": "audio_leads",
+      "audio_offset_ms": -440.0,
+      "source_video_id": "8T66UE27d6k",
+      "category": "Clock",
+      "base_lag_compensated_ms": 110.0,
+      "cropped": false
+    },
+    "perf_03": {
+      "sync_regime": "synchronized",
+      "audio_offset_ms": 0.0,
+      "source_video_id": "Zlwu4AROYzg",
+      "category": "Church bell",
+      "base_lag_compensated_ms": 40.0,
+      "cropped": false
+    },
+    "perf_04": {
+      "sync_regime": "audio_leads",
+      "audio_offset_ms": -260.0,
+      "source_video_id": "-F5wSJwBZjU",
+      "category": "Acoustic guitar",
+      "base_lag_compensated_ms": -80.0,
+      "cropped": false
+    },
+    "perf_05": {
+      "sync_regime": "audio_lags",
+      "audio_offset_ms": 520.0,
+      "source_video_id": "2An2JMGMbbs",
+      "category": "Church bell",
+      "base_lag_compensated_ms": -65.0,
+      "cropped": true
+    },
+    "perf_06": {
+      "sync_regime": "synchronized",
+      "audio_offset_ms": 0.0,
+      "source_video_id": "RiOloXQBnws",
+      "category": "Clock",
+      "base_lag_compensated_ms": 90.0,
+      "cropped": false
+    },
+    "perf_07": {
+      "sync_regime": "audio_leads",
+      "audio_offset_ms": -510.0,
+      "source_video_id": "1L8VgRiLyIc",
+      "category": "Ukulele",
+      "base_lag_compensated_ms": -40.0,
+      "cropped": true
+    },
+    "perf_08": {
+      "sync_regime": "audio_lags",
+      "audio_offset_ms": 240.0,
+      "source_video_id": "9U3n8WVLTKQ",
+      "category": "Church bell",
+      "base_lag_compensated_ms": -65.0,
+      "cropped": false
+    }
+  }
+}
