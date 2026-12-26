@@ -1,0 +1,64 @@
+{
+  "matches": {
+    "wrist_A": {
+      "matched_head_id": "head_05",
+      "start_frame": 58,
+      "start_time_sec": 3.8667,
+      "source_episode": 5,
+      "source_head_window_sec": [
+        372.13,
+        382.13
+      ]
+    },
+    "wrist_B": {
+      "matched_head_id": "head_03",
+      "start_frame": 38,
+      "start_time_sec": 2.5333,
+      "source_episode": 4,
+      "source_head_window_sec": [
+        297.4,
+        307.4
+      ]
+    },
+    "wrist_C": {
+      "matched_head_id": "head_06",
+      "start_frame": 74,
+      "start_time_sec": 4.9333,
+      "source_episode": 6,
+      "source_head_window_sec": [
+        445.57,
+        455.57
+      ]
+    },
+    "wrist_D": {
+      "matched_head_id": "head_01",
+      "start_frame": 10,
+      "start_time_sec": 0.6667,
+      "source_episode": 3,
+      "source_head_window_sec": [
+        221.93,
+        231.93
+      ]
+    },
+    "wrist_E": {
+      "matched_head_id": "head_04",
+      "start_frame": 46,
+      "start_time_sec": 3.0667,
+      "source_episode": 1,
+      "source_head_window_sec": [
+        79.37,
+        89.37
+      ]
+    },
+    "wrist_F": {
+      "matched_head_id": "head_02",
+      "start_frame": 22,
+      "start_time_sec": 1.4667,
+      "source_episode": 0,
+      "source_head_window_sec": [
+        12.0,
+        22.0
+      ]
+    }
+  }
+}

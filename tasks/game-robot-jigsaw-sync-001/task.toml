@@ -1,0 +1,42 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/game-robot-jigsaw-sync-001"
+version = "0.1.0"
+description = "Cross-viewpoint ego-exo kinematic bijection and frame-level temporal synchronization between 6 overhead humanoid head clips and 6 shuffled 4.0 s dexterous left-wrist jigsaw manipulation clips"
+keywords = ["vle", "superhuman-vision", "games", "jigsaw-puzzle", "robotics", "ego-exo", "cross-view-synchronization", "optical-flow", "D08", "games-and-magic"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D08 Games & Magic"
+capability = "I. Micro-Perception"
+modality = "silent_video"
+source_platform = "huggingface"
+source_id = "unitreerobotics/G1_Dex1_Jigsaw_Puzzle"
+source_license = "Apache-2.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "640x480"
+video_fps = 15
+video_duration_sec = 10.0
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 6/6 shuffled wrist clips bijectively match their exact parent overhead head episode and localize start_frame within <=4 frames (<=0.267 s)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

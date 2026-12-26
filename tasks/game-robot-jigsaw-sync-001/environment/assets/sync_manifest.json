@@ -1,0 +1,61 @@
+{
+  "fps": 15,
+  "resolution": [
+    640,
+    480
+  ],
+  "head_frame_count": 150,
+  "wrist_frame_count": 60,
+  "head_clips": [
+    {
+      "head_id": "head_01",
+      "path": "episodes/head_01.mp4"
+    },
+    {
+      "head_id": "head_02",
+      "path": "episodes/head_02.mp4"
+    },
+    {
+      "head_id": "head_03",
+      "path": "episodes/head_03.mp4"
+    },
+    {
+      "head_id": "head_04",
+      "path": "episodes/head_04.mp4"
+    },
+    {
+      "head_id": "head_05",
+      "path": "episodes/head_05.mp4"
+    },
+    {
+      "head_id": "head_06",
+      "path": "episodes/head_06.mp4"
+    }
+  ],
+  "wrist_clips": [
+    {
+      "wrist_id": "wrist_A",
+      "path": "wrist/wrist_A.mp4"
+    },
+    {
+      "wrist_id": "wrist_B",
+      "path": "wrist/wrist_B.mp4"
+    },
+    {
+      "wrist_id": "wrist_C",
+      "path": "wrist/wrist_C.mp4"
+    },
+    {
+      "wrist_id": "wrist_D",
+      "path": "wrist/wrist_D.mp4"
+    },
+    {
+      "wrist_id": "wrist_E",
+      "path": "wrist/wrist_E.mp4"
+    },
+    {
+      "wrist_id": "wrist_F",
+      "path": "wrist/wrist_F.mp4"
+    }
+  ]
+}

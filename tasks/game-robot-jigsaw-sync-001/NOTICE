@@ -1,0 +1,15 @@
+This task derives silent multi-view humanoid robot jigsaw-puzzle manipulation
+video excerpts from the Unitree G1 Dex1 Jigsaw Puzzle dataset:
+
+  Source repository: https://huggingface.co/datasets/unitreerobotics/G1_Dex1_Jigsaw_Puzzle
+  License: Apache License 2.0 (Apache-2.0)
+  License URL: https://www.apache.org/licenses/LICENSE-2.0
+
+Modifications performed for Vision's Last Exam (VLE):
+  - Extracted 6 distinct 10.0 s overhead head-camera manipulation excerpts
+    (`episodes/head_01.mp4` .. `head_06.mp4`) and 6 non-trivially shuffled,
+    temporally offset 3.0 s left-wrist camera excerpts (`wrist/wrist_A.mp4` ..
+    `wrist_F.mp4`) at 15 fps, 640x480 H.264 with all container metadata stripped.
+  - Verified zero human faces or personally identifiable information (`strict_zero_face`).
+
+Derivative task assets are distributed in accordance with Apache-2.0.
