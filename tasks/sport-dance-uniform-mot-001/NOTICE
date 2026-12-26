@@ -1,0 +1,19 @@
+This task derives silent multi-object formation dance video excerpts and
+bounding-box endpoints from the DanceTrack dataset:
+
+  Source repository: https://huggingface.co/datasets/noahcao/dancetrack
+  License: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+  License URL: https://creativecommons.org/licenses/by/4.0/
+
+Modifications performed for Vision's Last Exam (VLE):
+  - Extracted 4 short silent validation excerpts (3.80-5.05 s at 20 fps,
+    960x540 H.264 with audio tracks stripped and container metadata removed)
+    featuring uniformly dressed dance formations undergoing multiple horizontal
+    crossovers.
+  - Anonymized sequence identifiers (`formation_01` through `formation_04`),
+    provided frame-0 athlete bounding boxes (`A1..Ak`) and non-trivially
+    shuffled unlabeled final-frame query boxes (`B1..Bk`).
+  - Public performance video exception (`face_policy = "public_video_exception"`)
+    applies per DanceTrack public benchmark release terms.
+
+Derivative task assets are distributed in accordance with CC-BY-4.0.

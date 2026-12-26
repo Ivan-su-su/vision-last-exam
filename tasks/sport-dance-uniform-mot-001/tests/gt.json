@@ -1,0 +1,78 @@
+{
+  "clips": {
+    "formation_01": {
+      "source_sequence": "dancetrack0030 (frames 906..981)",
+      "identity_mapping": {
+        "A1": "B1",
+        "A2": "B3",
+        "A3": "B5",
+        "A4": "B4",
+        "A5": "B6",
+        "A6": "B2"
+      },
+      "end_left_to_right_order": [
+        "A2",
+        "A3",
+        "A5",
+        "A1",
+        "A4",
+        "A6"
+      ]
+    },
+    "formation_02": {
+      "source_sequence": "dancetrack0058 (frames 61..161)",
+      "identity_mapping": {
+        "A1": "B1",
+        "A2": "B4",
+        "A3": "B6",
+        "A4": "B2",
+        "A5": "B7",
+        "A6": "B5",
+        "A7": "B3"
+      },
+      "end_left_to_right_order": [
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A1",
+        "A6",
+        "A7"
+      ]
+    },
+    "formation_03": {
+      "source_sequence": "dancetrack0010 (frames 111..211)",
+      "identity_mapping": {
+        "A1": "B5",
+        "A2": "B1",
+        "A3": "B4",
+        "A4": "B6",
+        "A5": "B3",
+        "A6": "B2"
+      },
+      "end_left_to_right_order": [
+        "A1",
+        "A3",
+        "A2",
+        "A4",
+        "A6",
+        "A5"
+      ]
+    },
+    "formation_04": {
+      "source_sequence": "dancetrack0097 (frames 231..331)",
+      "identity_mapping": {
+        "A1": "B4",
+        "A2": "B3",
+        "A3": "B1",
+        "A4": "B2"
+      },
+      "end_left_to_right_order": [
+        "A2",
+        "A1",
+        "A3",
+        "A4"
+      ]
+    }
+  }
+}
