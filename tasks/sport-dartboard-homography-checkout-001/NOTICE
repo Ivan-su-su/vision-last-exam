@@ -1,0 +1,18 @@
+This task derives photographic multi-camera steel-tip dartboard imagery and
+calibration keypoints from the DartScribe dataset:
+
+  Source repository: https://huggingface.co/datasets/geforcefan/dartscribe
+  License: Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0)
+  License URL: https://creativecommons.org/licenses/by-sa/4.0/
+
+Modifications performed for Vision's Last Exam (VLE):
+  - Selected 8 three-dart visits (empty reference + 3-dart visit frames across
+    3 synchronized oblique cameras, 48 images total) from 3 physical board
+    sessions with zero human faces or personally identifiable information.
+  - Re-encoded RGB images cleanly with EXIF/ICC/metadata stripped and anonymized
+    visit identifiers (`visit_01` through `visit_08`).
+  - Assigned synthetic pre-visit WDF 501 Double-Out `starting_remaining` match
+    states to test exact dart decoding and checkout adjudication.
+
+In accordance with CC-BY-SA-4.0, derivative image assets and adaptations in this
+task directory are distributed under CC-BY-SA-4.0.

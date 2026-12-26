@@ -1,0 +1,204 @@
+{
+  "visits": {
+    "visit_01": {
+      "dart_beds": [
+        "S5",
+        "S5",
+        "T20"
+      ],
+      "visit_total": 70,
+      "starting_remaining": 152,
+      "checkout_outcome": "in_play",
+      "ending_remaining": 82,
+      "gt_board_positions_norm": [
+        [
+          -0.08226,
+          0.34114
+        ],
+        [
+          -0.00652,
+          0.5833
+        ],
+        [
+          -0.1366,
+          0.53784
+        ]
+      ]
+    },
+    "visit_02": {
+      "dart_beds": [
+        "DB",
+        "S19",
+        "S7"
+      ],
+      "visit_total": 76,
+      "starting_remaining": 76,
+      "checkout_outcome": "valid_checkout",
+      "ending_remaining": 0,
+      "gt_board_positions_norm": [
+        [
+          -0.30834,
+          -0.40825
+        ],
+        [
+          -0.17463,
+          -0.64481
+        ],
+        [
+          0.0267,
+          -0.00195
+        ]
+      ]
+    },
+    "visit_03": {
+      "dart_beds": [
+        "S19",
+        "S4",
+        "SB"
+      ],
+      "visit_total": 48,
+      "starting_remaining": 49,
+      "checkout_outcome": "bust",
+      "ending_remaining": 49,
+      "gt_board_positions_norm": [
+        [
+          0.09074,
+          0.07223
+        ],
+        [
+          -0.09492,
+          -0.28707
+        ],
+        [
+          -0.00482,
+          -0.05107
+        ]
+      ]
+    },
+    "visit_04": {
+      "dart_beds": [
+        "S7",
+        "S7",
+        "T7"
+      ],
+      "visit_total": 35,
+      "starting_remaining": 101,
+      "checkout_outcome": "in_play",
+      "ending_remaining": 66,
+      "gt_board_positions_norm": [
+        [
+          -0.30784,
+          -0.55074
+        ],
+        [
+          -0.33378,
+          -0.50094
+        ],
+        [
+          -0.30681,
+          -0.45572
+        ]
+      ]
+    },
+    "visit_05": {
+      "dart_beds": [
+        "D16",
+        "M",
+        "M"
+      ],
+      "visit_total": 32,
+      "starting_remaining": 32,
+      "checkout_outcome": "valid_checkout",
+      "ending_remaining": 0,
+      "gt_board_positions_norm": [
+        [
+          -1.01806,
+          -0.45949
+        ],
+        [
+          -0.86424,
+          -0.46002
+        ],
+        [
+          -0.97999,
+          -0.63181
+        ]
+      ]
+    },
+    "visit_06": {
+      "dart_beds": [
+        "S12",
+        "S20",
+        "S20"
+      ],
+      "visit_total": 52,
+      "starting_remaining": 46,
+      "checkout_outcome": "bust",
+      "ending_remaining": 46,
+      "gt_board_positions_norm": [
+        [
+          0.02571,
+          0.6565
+        ],
+        [
+          -0.25021,
+          0.42804
+        ],
+        [
+          0.06214,
+          0.73073
+        ]
+      ]
+    },
+    "visit_07": {
+      "dart_beds": [
+        "S20",
+        "S5",
+        "SB"
+      ],
+      "visit_total": 50,
+      "starting_remaining": 50,
+      "checkout_outcome": "bust",
+      "ending_remaining": 50,
+      "gt_board_positions_norm": [
+        [
+          -0.16163,
+          0.62204
+        ],
+        [
+          -0.00399,
+          0.25062
+        ],
+        [
+          0.02174,
+          0.04915
+        ]
+      ]
+    },
+    "visit_08": {
+      "dart_beds": [
+        "S16",
+        "S16",
+        "S8"
+      ],
+      "visit_total": 40,
+      "starting_remaining": 128,
+      "checkout_outcome": "in_play",
+      "ending_remaining": 88,
+      "gt_board_positions_norm": [
+        [
+          -0.65056,
+          -0.3134
+        ],
+        [
+          -0.78315,
+          -0.43598
+        ],
+        [
+          -0.64738,
+          -0.53775
+        ]
+      ]
+    }
+  }
+}

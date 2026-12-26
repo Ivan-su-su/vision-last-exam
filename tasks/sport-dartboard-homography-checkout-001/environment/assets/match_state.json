@@ -1,0 +1,859 @@
+{
+  "board_geometry_mm": {
+    "board_diameter": 450.0,
+    "double_outer_diameter": 340.0,
+    "double_bed_size": 10.0,
+    "treble_outer_diameter": 214.0,
+    "treble_bed_size": 10.0,
+    "bull_outer_diameter": 34.0,
+    "bull_inner_diameter": 14.0
+  },
+  "cardinal_wire_angles_deg_cw_from_12oclock": {
+    "Between5And20": -9.0,
+    "Between6And10": 99.0,
+    "Between3And19": 189.0,
+    "Between11And14": 279.0
+  },
+  "visits": [
+    {
+      "visit_id": "visit_01",
+      "starting_remaining": 152,
+      "cameras": [
+        {
+          "camera_id": "cam0",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_01/empty_cam0.jpg",
+          "visit_image": "visits/visit_01/visit_cam0.jpg",
+          "calibration_pixels": {
+            "bull": [
+              594.7,
+              211.376
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                849.074,
+                383.948
+              ],
+              "Between6And10": [
+                267.576,
+                281.019
+              ],
+              "Between3And19": [
+                510.553,
+                89.509
+              ],
+              "Between11And14": [
+                853.691,
+                156.239
+              ]
+            }
+          }
+        },
+        {
+          "camera_id": "cam1",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_01/empty_cam1.jpg",
+          "visit_image": "visits/visit_01/visit_cam1.jpg",
+          "calibration_pixels": {
+            "bull": [
+              646.794,
+              232.92
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                731.59,
+                110.831
+              ],
+              "Between6And10": [
+                946.68,
+                366.629
+              ],
+              "Between3And19": [
+                387.449,
+                408.017
+              ],
+              "Between11And14": [
+                442.935,
+                142.027
+              ]
+            }
+          }
+        },
+        {
+          "camera_id": "cam2",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_01/empty_cam2.jpg",
+          "visit_image": "visits/visit_01/visit_cam2.jpg",
+          "calibration_pixels": {
+            "bull": [
+              659.255,
+              265.01
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                337.224,
+                293.336
+              ],
+              "Between6And10": [
+                695.465,
+                140.575
+              ],
+              "Between3And19": [
+                980.888,
+                291.15
+              ],
+              "Between11And14": [
+                589.856,
+                503.503
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "visit_id": "visit_02",
+      "starting_remaining": 76,
+      "cameras": [
+        {
+          "camera_id": "cam0",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_02/empty_cam0.jpg",
+          "visit_image": "visits/visit_02/visit_cam0.jpg",
+          "calibration_pixels": {
+            "bull": [
+              595.032,
+              212.61
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                848.523,
+                384.791
+              ],
+              "Between6And10": [
+                266.364,
+                281.47
+              ],
+              "Between3And19": [
+                510.0,
+                89.355
+              ],
+              "Between11And14": [
+                854.384,
+                157.219
+              ]
+            }
+          }
+        },
+        {
+          "camera_id": "cam1",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_02/empty_cam1.jpg",
+          "visit_image": "visits/visit_02/visit_cam1.jpg",
+          "calibration_pixels": {
+            "bull": [
+              647.009,
+              233.728
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                732.064,
+                111.085
+              ],
+              "Between6And10": [
+                947.239,
+                367.036
+              ],
+              "Between3And19": [
+                387.729,
+                408.761
+              ],
+              "Between11And14": [
+                443.262,
+                142.587
+              ]
+            }
+          }
+        },
+        {
+          "camera_id": "cam2",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_02/empty_cam2.jpg",
+          "visit_image": "visits/visit_02/visit_cam2.jpg",
+          "calibration_pixels": {
+            "bull": [
+              659.24,
+              265.153
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                339.176,
+                292.369
+              ],
+              "Between6And10": [
+                696.552,
+                139.126
+              ],
+              "Between3And19": [
+                981.766,
+                292.104
+              ],
+              "Between11And14": [
+                588.838,
+                502.831
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "visit_id": "visit_03",
+      "starting_remaining": 49,
+      "cameras": [
+        {
+          "camera_id": "cam0",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_03/empty_cam0.jpg",
+          "visit_image": "visits/visit_03/visit_cam0.jpg",
+          "calibration_pixels": {
+            "bull": [
+              595.253,
+              213.318
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                842.866,
+                386.964
+              ],
+              "Between6And10": [
+                266.636,
+                278.714
+              ],
+              "Between3And19": [
+                515.622,
+                90.392
+              ],
+              "Between11And14": [
+                860.517,
+                159.532
+              ]
+            }
+          }
+        },
+        {
+          "camera_id": "cam1",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_03/empty_cam1.jpg",
+          "visit_image": "visits/visit_03/visit_cam1.jpg",
+          "calibration_pixels": {
+            "bull": [
+              647.544,
+              232.657
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                738.825,
+                108.615
+              ],
+              "Between6And10": [
+                943.562,
+                373.764
+              ],
+              "Between3And19": [
+                384.357,
+                404.214
+              ],
+              "Between11And14": [
+                450.244,
+                137.993
+              ]
+            }
+          }
+        },
+        {
+          "camera_id": "cam2",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_03/empty_cam2.jpg",
+          "visit_image": "visits/visit_03/visit_cam2.jpg",
+          "calibration_pixels": {
+            "bull": [
+              657.457,
+              264.955
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                336.694,
+                284.261
+              ],
+              "Between6And10": [
+                701.422,
+                141.901
+              ],
+              "Between3And19": [
+                978.628,
+                299.273
+              ],
+              "Between11And14": [
+                573.588,
+                499.521
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "visit_id": "visit_04",
+      "starting_remaining": 101,
+      "cameras": [
+        {
+          "camera_id": "cam0",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_04/empty_cam0.jpg",
+          "visit_image": "visits/visit_04/visit_cam0.jpg",
+          "calibration_pixels": {
+            "bull": [
+              594.7,
+              211.376
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                849.074,
+                383.948
+              ],
+              "Between6And10": [
+                267.576,
+                281.019
+              ],
+              "Between3And19": [
+                510.553,
+                89.509
+              ],
+              "Between11And14": [
+                853.691,
+                156.239
+              ]
+            }
+          }
+        },
+        {
+          "camera_id": "cam1",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_04/empty_cam1.jpg",
+          "visit_image": "visits/visit_04/visit_cam1.jpg",
+          "calibration_pixels": {
+            "bull": [
+              646.794,
+              232.92
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                731.59,
+                110.831
+              ],
+              "Between6And10": [
+                946.68,
+                366.629
+              ],
+              "Between3And19": [
+                387.449,
+                408.017
+              ],
+              "Between11And14": [
+                442.935,
+                142.027
+              ]
+            }
+          }
+        },
+        {
+          "camera_id": "cam2",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_04/empty_cam2.jpg",
+          "visit_image": "visits/visit_04/visit_cam2.jpg",
+          "calibration_pixels": {
+            "bull": [
+              659.255,
+              265.01
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                337.224,
+                293.336
+              ],
+              "Between6And10": [
+                695.465,
+                140.575
+              ],
+              "Between3And19": [
+                980.888,
+                291.15
+              ],
+              "Between11And14": [
+                589.856,
+                503.503
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "visit_id": "visit_05",
+      "starting_remaining": 32,
+      "cameras": [
+        {
+          "camera_id": "cam0",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_05/empty_cam0.jpg",
+          "visit_image": "visits/visit_05/visit_cam0.jpg",
+          "calibration_pixels": {
+            "bull": [
+              595.253,
+              213.318
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                842.866,
+                386.964
+              ],
+              "Between6And10": [
+                266.636,
+                278.714
+              ],
+              "Between3And19": [
+                515.622,
+                90.392
+              ],
+              "Between11And14": [
+                860.517,
+                159.532
+              ]
+            }
+          }
+        },
+        {
+          "camera_id": "cam1",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_05/empty_cam1.jpg",
+          "visit_image": "visits/visit_05/visit_cam1.jpg",
+          "calibration_pixels": {
+            "bull": [
+              647.544,
+              232.657
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                738.825,
+                108.615
+              ],
+              "Between6And10": [
+                943.562,
+                373.764
+              ],
+              "Between3And19": [
+                384.357,
+                404.214
+              ],
+              "Between11And14": [
+                450.244,
+                137.993
+              ]
+            }
+          }
+        },
+        {
+          "camera_id": "cam2",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_05/empty_cam2.jpg",
+          "visit_image": "visits/visit_05/visit_cam2.jpg",
+          "calibration_pixels": {
+            "bull": [
+              657.457,
+              264.955
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                336.694,
+                284.261
+              ],
+              "Between6And10": [
+                701.422,
+                141.901
+              ],
+              "Between3And19": [
+                978.628,
+                299.273
+              ],
+              "Between11And14": [
+                573.588,
+                499.521
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "visit_id": "visit_06",
+      "starting_remaining": 46,
+      "cameras": [
+        {
+          "camera_id": "cam0",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_06/empty_cam0.jpg",
+          "visit_image": "visits/visit_06/visit_cam0.jpg",
+          "calibration_pixels": {
+            "bull": [
+              595.253,
+              213.318
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                842.866,
+                386.964
+              ],
+              "Between6And10": [
+                266.636,
+                278.714
+              ],
+              "Between3And19": [
+                515.622,
+                90.392
+              ],
+              "Between11And14": [
+                860.517,
+                159.532
+              ]
+            }
+          }
+        },
+        {
+          "camera_id": "cam1",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_06/empty_cam1.jpg",
+          "visit_image": "visits/visit_06/visit_cam1.jpg",
+          "calibration_pixels": {
+            "bull": [
+              647.544,
+              232.657
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                738.825,
+                108.615
+              ],
+              "Between6And10": [
+                943.562,
+                373.764
+              ],
+              "Between3And19": [
+                384.357,
+                404.214
+              ],
+              "Between11And14": [
+                450.244,
+                137.993
+              ]
+            }
+          }
+        },
+        {
+          "camera_id": "cam2",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_06/empty_cam2.jpg",
+          "visit_image": "visits/visit_06/visit_cam2.jpg",
+          "calibration_pixels": {
+            "bull": [
+              657.457,
+              264.955
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                336.694,
+                284.261
+              ],
+              "Between6And10": [
+                701.422,
+                141.901
+              ],
+              "Between3And19": [
+                978.628,
+                299.273
+              ],
+              "Between11And14": [
+                573.588,
+                499.521
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "visit_id": "visit_07",
+      "starting_remaining": 50,
+      "cameras": [
+        {
+          "camera_id": "cam0",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_07/empty_cam0.jpg",
+          "visit_image": "visits/visit_07/visit_cam0.jpg",
+          "calibration_pixels": {
+            "bull": [
+              595.032,
+              212.61
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                848.523,
+                384.791
+              ],
+              "Between6And10": [
+                266.364,
+                281.47
+              ],
+              "Between3And19": [
+                510.0,
+                89.355
+              ],
+              "Between11And14": [
+                854.384,
+                157.219
+              ]
+            }
+          }
+        },
+        {
+          "camera_id": "cam1",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_07/empty_cam1.jpg",
+          "visit_image": "visits/visit_07/visit_cam1.jpg",
+          "calibration_pixels": {
+            "bull": [
+              647.009,
+              233.728
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                732.064,
+                111.085
+              ],
+              "Between6And10": [
+                947.239,
+                367.036
+              ],
+              "Between3And19": [
+                387.729,
+                408.761
+              ],
+              "Between11And14": [
+                443.262,
+                142.587
+              ]
+            }
+          }
+        },
+        {
+          "camera_id": "cam2",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_07/empty_cam2.jpg",
+          "visit_image": "visits/visit_07/visit_cam2.jpg",
+          "calibration_pixels": {
+            "bull": [
+              659.24,
+              265.153
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                339.176,
+                292.369
+              ],
+              "Between6And10": [
+                696.552,
+                139.126
+              ],
+              "Between3And19": [
+                981.766,
+                292.104
+              ],
+              "Between11And14": [
+                588.838,
+                502.831
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "visit_id": "visit_08",
+      "starting_remaining": 128,
+      "cameras": [
+        {
+          "camera_id": "cam0",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_08/empty_cam0.jpg",
+          "visit_image": "visits/visit_08/visit_cam0.jpg",
+          "calibration_pixels": {
+            "bull": [
+              595.253,
+              213.318
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                842.866,
+                386.964
+              ],
+              "Between6And10": [
+                266.636,
+                278.714
+              ],
+              "Between3And19": [
+                515.622,
+                90.392
+              ],
+              "Between11And14": [
+                860.517,
+                159.532
+              ]
+            }
+          }
+        },
+        {
+          "camera_id": "cam1",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_08/empty_cam1.jpg",
+          "visit_image": "visits/visit_08/visit_cam1.jpg",
+          "calibration_pixels": {
+            "bull": [
+              647.544,
+              232.657
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                738.825,
+                108.615
+              ],
+              "Between6And10": [
+                943.562,
+                373.764
+              ],
+              "Between3And19": [
+                384.357,
+                404.214
+              ],
+              "Between11And14": [
+                450.244,
+                137.993
+              ]
+            }
+          }
+        },
+        {
+          "camera_id": "cam2",
+          "resolution": [
+            1280,
+            720
+          ],
+          "empty_image": "visits/visit_08/empty_cam2.jpg",
+          "visit_image": "visits/visit_08/visit_cam2.jpg",
+          "calibration_pixels": {
+            "bull": [
+              657.457,
+              264.955
+            ],
+            "DoubleOuter": {
+              "Between5And20": [
+                336.694,
+                284.261
+              ],
+              "Between6And10": [
+                701.422,
+                141.901
+              ],
+              "Between3And19": [
+                978.628,
+                299.273
+              ],
+              "Between11And14": [
+                573.588,
+                499.521
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
