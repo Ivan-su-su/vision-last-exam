@@ -1,0 +1,18 @@
+This task derives multi-view photographs of a carved 3D wooden sculpture from
+the following upstream HuggingFace dataset:
+
+  Source repository: https://huggingface.co/datasets/steren/wooden-sculpture
+  License: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+  License URL: https://creativecommons.org/licenses/by/4.0/
+
+Modifications performed for Vision's Last Exam (VLE):
+  - Selected 10 monotonic orbital photographs captured along an irregular-step
+    camera trajectory around the wooden sculpture.
+  - Designated station 0 as `anchor_start.jpg` and station 9 as `anchor_end.jpg`,
+    and mapped intermediate stations 1..8 via a fixed-point-free permutation to
+    `views/view_A.jpg` .. `views/view_H.jpg`.
+  - Applied a fixed central sculpture crop (`700x500`), re-encoded as fresh
+    stripped RGB JPEGs with all EXIF, timestamps, GPS, and camera metadata
+    removed, and verified `strict_zero_face`.
+
+Derivative visual assets are distributed in accordance with CC-BY-4.0.

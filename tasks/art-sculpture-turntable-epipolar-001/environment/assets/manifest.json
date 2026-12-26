@@ -1,0 +1,24 @@
+{
+  "anchor_start": "anchor_start.jpg",
+  "anchor_end": "anchor_end.jpg",
+  "views": [
+    "views/view_A.jpg",
+    "views/view_B.jpg",
+    "views/view_C.jpg",
+    "views/view_D.jpg",
+    "views/view_E.jpg",
+    "views/view_F.jpg",
+    "views/view_G.jpg",
+    "views/view_H.jpg"
+  ],
+  "image_width_px": 700,
+  "image_height_px": 500,
+  "camera_intrinsics": {
+    "fx": 760.17,
+    "fy": 760.17,
+    "cx": 350.0,
+    "cy": 249.5,
+    "model": "pinhole"
+  },
+  "progress_definition": "Cumulative 3D camera rotation arc length from anchor_start (s=0.0) to anchor_end (s=1.0) divided by total orbital rotation arc length."
+}
