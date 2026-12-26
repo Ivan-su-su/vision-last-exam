@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/forensics-prnu-sensor-attribution-001"
+version = "0.1.0"
+description = "Attribute 10 unseen cross-scene questioned images rotated by unknown 90-degree multiples to their exact physical CMOS camera sensor among 5 sensors (60 gallery captures) via Photo-Response Non-Uniformity (PRNU) wavelet noise-residual fingerprinting and FFT Peak-to-Correlation-Energy"
+keywords = ["vle", "superhuman-vision", "forensics", "prnu", "camera-attribution", "wavelet", "sensor-fingerprint", "pce", "D12", "forensics-and-authentication"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D12 Forensics & Authentication"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+source_platform = "huggingface"
+source_id = "unibuc-cs/PRNU"
+source_license = "CC-BY-SA-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 70
+image_resolution = "896x896"
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 10/10 questioned evidence images match both exact physical source sensor_id (sensor_A..sensor_E) and exact clockwise rotation_deg in {0, 90, 180, 270}"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

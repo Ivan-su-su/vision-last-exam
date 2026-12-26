@@ -1,0 +1,44 @@
+{
+  "evidence": {
+    "ev_01": {
+      "sensor_id": "sensor_C",
+      "rotation_deg": 90
+    },
+    "ev_02": {
+      "sensor_id": "sensor_A",
+      "rotation_deg": 180
+    },
+    "ev_03": {
+      "sensor_id": "sensor_E",
+      "rotation_deg": 270
+    },
+    "ev_04": {
+      "sensor_id": "sensor_B",
+      "rotation_deg": 0
+    },
+    "ev_05": {
+      "sensor_id": "sensor_D",
+      "rotation_deg": 180
+    },
+    "ev_06": {
+      "sensor_id": "sensor_A",
+      "rotation_deg": 90
+    },
+    "ev_07": {
+      "sensor_id": "sensor_C",
+      "rotation_deg": 270
+    },
+    "ev_08": {
+      "sensor_id": "sensor_B",
+      "rotation_deg": 90
+    },
+    "ev_09": {
+      "sensor_id": "sensor_E",
+      "rotation_deg": 0
+    },
+    "ev_10": {
+      "sensor_id": "sensor_D",
+      "rotation_deg": 180
+    }
+  }
+}

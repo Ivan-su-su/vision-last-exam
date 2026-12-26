@@ -1,0 +1,18 @@
+This task derives lossless CMOS camera sensor reference and questioned image
+crops for Photo-Response Non-Uniformity (PRNU) forensic attribution from:
+
+  Source repository: https://huggingface.co/datasets/unibuc-cs/PRNU
+  License: Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0)
+  License URL: https://creativecommons.org/licenses/by-sa/4.0/
+
+Modifications performed for Vision's Last Exam (VLE):
+  - Selected 5 distinct physical CMOS camera sensors (`sensor_A` .. `sensor_E`).
+  - Extracted the exact physical sensor ROI (`896x896` lossless 8-bit monochrome
+    green-channel PNGs) from 12 gallery captures per sensor
+    (`gallery/sensor_A..E/ref_01..12.png`, 60 reference images total) and 10
+    unseen questioned captures taken on a separate room view
+    (`evidence/ev_01.png` .. `ev_10.png`, 2 per sensor) rotated by shuffled
+    clockwise 90-degree multiples (`0`, `90`, `180`, `270`).
+  - Stripped all PNG metadata chunks and verified `strict_zero_face`.
+
+Derivative visual assets are distributed in accordance with CC-BY-SA-4.0.

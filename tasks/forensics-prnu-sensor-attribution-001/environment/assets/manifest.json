@@ -1,0 +1,90 @@
+{
+  "image_width_px": 896,
+  "image_height_px": 896,
+  "color_mode": "8-bit monochrome green-channel CMOS sensor ROI",
+  "rotation_convention": "rotation_deg in {0, 90, 180, 270} is the clockwise angle applied to the physical sensor frame to produce each evidence image (so rotating evidence CCW by rotation_deg aligns its physical CMOS photosite grid back with the sensor gallery).",
+  "gallery": {
+    "sensor_A": [
+      "gallery/sensor_A/ref_01.png",
+      "gallery/sensor_A/ref_02.png",
+      "gallery/sensor_A/ref_03.png",
+      "gallery/sensor_A/ref_04.png",
+      "gallery/sensor_A/ref_05.png",
+      "gallery/sensor_A/ref_06.png",
+      "gallery/sensor_A/ref_07.png",
+      "gallery/sensor_A/ref_08.png",
+      "gallery/sensor_A/ref_09.png",
+      "gallery/sensor_A/ref_10.png",
+      "gallery/sensor_A/ref_11.png",
+      "gallery/sensor_A/ref_12.png"
+    ],
+    "sensor_B": [
+      "gallery/sensor_B/ref_01.png",
+      "gallery/sensor_B/ref_02.png",
+      "gallery/sensor_B/ref_03.png",
+      "gallery/sensor_B/ref_04.png",
+      "gallery/sensor_B/ref_05.png",
+      "gallery/sensor_B/ref_06.png",
+      "gallery/sensor_B/ref_07.png",
+      "gallery/sensor_B/ref_08.png",
+      "gallery/sensor_B/ref_09.png",
+      "gallery/sensor_B/ref_10.png",
+      "gallery/sensor_B/ref_11.png",
+      "gallery/sensor_B/ref_12.png"
+    ],
+    "sensor_C": [
+      "gallery/sensor_C/ref_01.png",
+      "gallery/sensor_C/ref_02.png",
+      "gallery/sensor_C/ref_03.png",
+      "gallery/sensor_C/ref_04.png",
+      "gallery/sensor_C/ref_05.png",
+      "gallery/sensor_C/ref_06.png",
+      "gallery/sensor_C/ref_07.png",
+      "gallery/sensor_C/ref_08.png",
+      "gallery/sensor_C/ref_09.png",
+      "gallery/sensor_C/ref_10.png",
+      "gallery/sensor_C/ref_11.png",
+      "gallery/sensor_C/ref_12.png"
+    ],
+    "sensor_D": [
+      "gallery/sensor_D/ref_01.png",
+      "gallery/sensor_D/ref_02.png",
+      "gallery/sensor_D/ref_03.png",
+      "gallery/sensor_D/ref_04.png",
+      "gallery/sensor_D/ref_05.png",
+      "gallery/sensor_D/ref_06.png",
+      "gallery/sensor_D/ref_07.png",
+      "gallery/sensor_D/ref_08.png",
+      "gallery/sensor_D/ref_09.png",
+      "gallery/sensor_D/ref_10.png",
+      "gallery/sensor_D/ref_11.png",
+      "gallery/sensor_D/ref_12.png"
+    ],
+    "sensor_E": [
+      "gallery/sensor_E/ref_01.png",
+      "gallery/sensor_E/ref_02.png",
+      "gallery/sensor_E/ref_03.png",
+      "gallery/sensor_E/ref_04.png",
+      "gallery/sensor_E/ref_05.png",
+      "gallery/sensor_E/ref_06.png",
+      "gallery/sensor_E/ref_07.png",
+      "gallery/sensor_E/ref_08.png",
+      "gallery/sensor_E/ref_09.png",
+      "gallery/sensor_E/ref_10.png",
+      "gallery/sensor_E/ref_11.png",
+      "gallery/sensor_E/ref_12.png"
+    ]
+  },
+  "evidence": [
+    "evidence/ev_01.png",
+    "evidence/ev_02.png",
+    "evidence/ev_03.png",
+    "evidence/ev_04.png",
+    "evidence/ev_05.png",
+    "evidence/ev_06.png",
+    "evidence/ev_07.png",
+    "evidence/ev_08.png",
+    "evidence/ev_09.png",
+    "evidence/ev_10.png"
+  ]
+}
