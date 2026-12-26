@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/music-spectrogram-harmonic-bijection-001"
+version = "0.1.0"
+description = "Calibrate 8 unlabeled linear-frequency acoustic guitar STFT spectrogram plates via visual 440 Hz border ticks, invert overtone harmonic combs into chromatic MIDI contours, and recover the exact 8! bijection to shuffled graphical piano-roll score cards with MIDI pitch bounds"
+keywords = ["vle", "superhuman-vision", "music", "acoustics", "spectrogram", "harmonic-comb", "midi", "bijection", "D09", "music-and-acoustics"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D09 Music & Acoustics"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+source_platform = "huggingface"
+source_id = "jhartquist/guitarset"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 16
+image_resolution = "1000x600"
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 8/8 spectrogram-to-score bijections match exactly and every spectrogram's highest_midi and lowest_midi are within +-1 semitone of ground truth"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

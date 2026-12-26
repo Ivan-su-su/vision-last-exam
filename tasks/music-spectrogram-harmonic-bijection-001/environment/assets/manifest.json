@@ -1,0 +1,45 @@
+{
+  "spectrograms": [
+    "spectrograms/spec_01.png",
+    "spectrograms/spec_02.png",
+    "spectrograms/spec_03.png",
+    "spectrograms/spec_04.png",
+    "spectrograms/spec_05.png",
+    "spectrograms/spec_06.png",
+    "spectrograms/spec_07.png",
+    "spectrograms/spec_08.png"
+  ],
+  "scores": [
+    "scores/score_A.png",
+    "scores/score_B.png",
+    "scores/score_C.png",
+    "scores/score_D.png",
+    "scores/score_E.png",
+    "scores/score_F.png",
+    "scores/score_G.png",
+    "scores/score_H.png"
+  ],
+  "image_width_px": 1000,
+  "image_height_px": 600,
+  "window_duration_sec": 4.0,
+  "spectrogram_calibration": {
+    "frequency_axis": "linear_from_0_hz_at_bottom_row",
+    "calibration_tick_hz": 440.0,
+    "calibration_tick_note": "A4 (MIDI 69)",
+    "calibration_tick_color_rgb": [
+      0,
+      255,
+      255
+    ],
+    "calibration_tick_region": "left_border_x_in_0_to_40",
+    "note": "Each spectrogram plate has its own independent linear upper frequency ceiling; determine Hz/pixel directly from the cyan 440.0 Hz tick row."
+  },
+  "score_card_grid": {
+    "vertical_axis": "chromatic_equal_height_semitone_lanes",
+    "midi_min_bottom": 40,
+    "midi_max_top": 88,
+    "num_semitone_lanes": 49,
+    "reference_hairline_midi": 69,
+    "horizontal_axis": "linear_time_0_to_4_sec"
+  }
+}

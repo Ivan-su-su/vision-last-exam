@@ -1,0 +1,44 @@
+{
+  "spectrograms": {
+    "spec_01": {
+      "matched_score_id": "score_E",
+      "highest_midi": 66,
+      "lowest_midi": 59
+    },
+    "spec_02": {
+      "matched_score_id": "score_H",
+      "highest_midi": 66,
+      "lowest_midi": 59
+    },
+    "spec_03": {
+      "matched_score_id": "score_B",
+      "highest_midi": 63,
+      "lowest_midi": 54
+    },
+    "spec_04": {
+      "matched_score_id": "score_G",
+      "highest_midi": 64,
+      "lowest_midi": 54
+    },
+    "spec_05": {
+      "matched_score_id": "score_A",
+      "highest_midi": 75,
+      "lowest_midi": 63
+    },
+    "spec_06": {
+      "matched_score_id": "score_D",
+      "highest_midi": 77,
+      "lowest_midi": 67
+    },
+    "spec_07": {
+      "matched_score_id": "score_F",
+      "highest_midi": 75,
+      "lowest_midi": 58
+    },
+    "spec_08": {
+      "matched_score_id": "score_C",
+      "highest_midi": 79,
+      "lowest_midi": 67
+    }
+  }
+}

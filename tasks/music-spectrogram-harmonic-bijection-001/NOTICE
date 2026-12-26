@@ -1,0 +1,20 @@
+This task derives acoustic guitar STFT spectrogram plates and graphical
+chromatic piano-roll score visualizations from the GuitarSet v1.1.0 dataset:
+
+  Source repository: https://huggingface.co/datasets/jhartquist/guitarset
+  Upstream DOI: https://zenodo.org/records/3371780 (Xi et al., ISMIR 2018)
+  License: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+  License URL: https://creativecommons.org/licenses/by/4.0/
+
+Modifications performed for Vision's Last Exam (VLE):
+  - Selected 8 distinct 4.00 s solo acoustic guitar microphone excerpts
+    spanning diverse keys, tempos, and melodic contours.
+  - Rendered 8 unlabeled linear-frequency (0-2500 Hz) STFT magnitude spectrogram
+    PNGs (`spectrograms/spec_01.png` .. `spec_08.png`) calibrated solely by a
+    visual 440.0 Hz (A4) border tick mark, and 8 non-trivially shuffled
+    anonymized graphical chromatic piano-roll score cards
+    (`scores/score_A.png` .. `score_H.png`).
+  - Stripped all PNG metadata chunks and included zero audio files in the
+    benchmark workspace (`audio_removed = true`, `modality = "multi_image"`).
+
+Derivative visual assets are distributed in accordance with CC-BY-4.0.
