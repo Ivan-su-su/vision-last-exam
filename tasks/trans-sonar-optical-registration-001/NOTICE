@@ -1,0 +1,13 @@
+Third-Party Dataset Attribution & License Notice
+================================================
+
+Task ID: vle/trans-sonar-optical-registration-001
+Dataset: OA-Stereo Opti-Acoustic Underwater Stereo Dataset (DAVE Underwater Robotics Platform)
+Upstream Host: https://huggingface.co/datasets/ASGFDSgadsfgads/dave_sonar
+Project Page: https://github.com/c237814486/OA-Stereo
+License: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+
+Mandatory Citation:
+Y. Cao, X. Bai, H. Chu, S. Wang, M. Tan, and Y. Wang, "OA-Stereo: Self-Supervised
+Opti-Acoustic Stereo for Robust 3D Perception of Underwater Vehicles," IEEE Robotics
+and Automation Letters (RA-L), 2025.

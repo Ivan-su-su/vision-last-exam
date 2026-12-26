@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/trans-sonar-optical-registration-001"
+version = "0.1.0"
+description = "Cross-modal 7-station underwater ROV optical-stereo to forward-looking multibeam imaging sonar registration and mid-to-far-field acoustic reflector localization"
+keywords = ["vle", "superhuman-vision", "underwater-robotics", "sonar", "stereo-vision", "opti-acoustic", "cross-modal-registration", "D06", "transportation"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D06 Transportation & Aerospace"
+capability = "I. Micro-Perception"
+modality = "multi_image"
+source_platform = "huggingface"
+source_id = "ASGFDSgadsfgads/dave_sonar"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 21
+image_resolution = "640x480 (optical stereo), 512x512 (polar sonar)"
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 7/7 optical stereo ROV stations bijectively match their exact polar imaging sonar scan and recover mid-to-far-field acoustic echo centroid slant range (<=0.35 m) and azimuth bearing (<=4.0 deg)"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

@@ -1,0 +1,43 @@
+{
+  "stations": {
+    "station_01": {
+      "matched_sonar": "sonar_E",
+      "range_m": 5.8371,
+      "bearing_deg": -9.4486
+    },
+    "station_02": {
+      "matched_sonar": "sonar_G",
+      "range_m": 5.4402,
+      "bearing_deg": -0.982
+    },
+    "station_03": {
+      "matched_sonar": "sonar_B",
+      "range_m": 6.4723,
+      "bearing_deg": -7.5292
+    },
+    "station_04": {
+      "matched_sonar": "sonar_F",
+      "range_m": 6.3328,
+      "bearing_deg": 1.8465
+    },
+    "station_05": {
+      "matched_sonar": "sonar_A",
+      "range_m": 5.1002,
+      "bearing_deg": 1.5824
+    },
+    "station_06": {
+      "matched_sonar": "sonar_D",
+      "range_m": 6.3585,
+      "bearing_deg": 11.3047
+    },
+    "station_07": {
+      "matched_sonar": "sonar_C",
+      "range_m": 5.7345,
+      "bearing_deg": -2.6232
+    }
+  },
+  "tolerances": {
+    "range_abs_m": 0.35,
+    "bearing_abs_deg": 4.0
+  }
+}

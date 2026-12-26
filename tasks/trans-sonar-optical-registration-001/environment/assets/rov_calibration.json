@@ -1,0 +1,141 @@
+{
+  "camera_resolution_wh": [
+    640,
+    480
+  ],
+  "camera_intrinsics": {
+    "fx": 600.0,
+    "fy": 600.0,
+    "cx": 320.0,
+    "cy": 240.0
+  },
+  "stereo_baseline_m": 0.12,
+  "T_body_from_cam_left": [
+    [
+      0.0,
+      -0.5,
+      0.8660254,
+      1.15
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      -0.06
+    ],
+    [
+      0.0,
+      0.8660254,
+      0.5,
+      -0.4
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_body_from_cam_right": [
+    [
+      0.0,
+      -0.5,
+      0.8660254,
+      1.15
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.06
+    ],
+    [
+      0.0,
+      0.8660254,
+      0.5,
+      -0.4
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_body_from_sonar": [
+    [
+      0.9063078,
+      0.0,
+      0.4226183,
+      1.15
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.4226183,
+      0.0,
+      -0.9063078,
+      -0.2
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "sonar_polar_spec": {
+    "image_size_wh": [
+      512,
+      512
+    ],
+    "max_range_m": 10.0,
+    "horizontal_fov_deg": 80.0,
+    "vertical_fov_deg": 40.0,
+    "row_to_range_formula": "r = (row / 511.0) * 10.0",
+    "col_to_bearing_formula": "bearing_deg = -40.0 + (col / 511.0) * 80.0"
+  },
+  "stations": {
+    "station_01": {
+      "left_image": "/workspace/optical/station_01_left.png",
+      "right_image": "/workspace/optical/station_01_right.png"
+    },
+    "station_02": {
+      "left_image": "/workspace/optical/station_02_left.png",
+      "right_image": "/workspace/optical/station_02_right.png"
+    },
+    "station_03": {
+      "left_image": "/workspace/optical/station_03_left.png",
+      "right_image": "/workspace/optical/station_03_right.png"
+    },
+    "station_04": {
+      "left_image": "/workspace/optical/station_04_left.png",
+      "right_image": "/workspace/optical/station_04_right.png"
+    },
+    "station_05": {
+      "left_image": "/workspace/optical/station_05_left.png",
+      "right_image": "/workspace/optical/station_05_right.png"
+    },
+    "station_06": {
+      "left_image": "/workspace/optical/station_06_left.png",
+      "right_image": "/workspace/optical/station_06_right.png"
+    },
+    "station_07": {
+      "left_image": "/workspace/optical/station_07_left.png",
+      "right_image": "/workspace/optical/station_07_right.png"
+    }
+  },
+  "sonar_scans": {
+    "sonar_A": "/workspace/sonar/sonar_A.png",
+    "sonar_B": "/workspace/sonar/sonar_B.png",
+    "sonar_C": "/workspace/sonar/sonar_C.png",
+    "sonar_D": "/workspace/sonar/sonar_D.png",
+    "sonar_E": "/workspace/sonar/sonar_E.png",
+    "sonar_F": "/workspace/sonar/sonar_F.png",
+    "sonar_G": "/workspace/sonar/sonar_G.png"
+  }
+}
