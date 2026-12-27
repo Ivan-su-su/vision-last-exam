@@ -11,8 +11,9 @@ Modifications performed for Vision's Last Exam (VLE):
     sessions with zero human faces or personally identifiable information.
   - Re-encoded RGB images cleanly with EXIF/ICC/metadata stripped and anonymized
     visit identifiers (`visit_01` through `visit_08`).
-  - Assigned synthetic pre-visit WDF 501 Double-Out `starting_remaining` match
-    states to test exact dart decoding and checkout adjudication.
+  - Assigned synthetic pre-visit 501 `starting_remaining` match states to test
+    exact dart-bed decoding and simplified order-independent Double-Out checkout
+    adjudication.
 
 In accordance with CC-BY-SA-4.0, derivative image assets and adaptations in this
 task directory are distributed under CC-BY-SA-4.0.
