@@ -1,0 +1,370 @@
+{
+  "task": "vle/bio-root-crossing-topology-001",
+  "tolerance_px": 20.0,
+  "plates": {
+    "plate_01": {
+      "Q1": {
+        "collar_id": "C5",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 584.69
+      },
+      "Q2": {
+        "collar_id": "C5",
+        "branching_order": 1,
+        "insertion_depth_px": 175.25,
+        "collar_to_tip_px": 243.06
+      },
+      "Q3": {
+        "collar_id": "C1",
+        "branching_order": 1,
+        "insertion_depth_px": 117.09,
+        "collar_to_tip_px": 168.34
+      },
+      "Q4": {
+        "collar_id": "C2",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 557.81
+      },
+      "Q5": {
+        "collar_id": "C3",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 508.86
+      },
+      "Q6": {
+        "collar_id": "C1",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 506.77
+      },
+      "Q7": {
+        "collar_id": "C1",
+        "branching_order": 1,
+        "insertion_depth_px": 52.74,
+        "collar_to_tip_px": 94.51
+      },
+      "Q8": {
+        "collar_id": "C4",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 618.51
+      },
+      "Q9": {
+        "collar_id": "C3",
+        "branching_order": 1,
+        "insertion_depth_px": 146.38,
+        "collar_to_tip_px": 185.0
+      }
+    },
+    "plate_02": {
+      "Q1": {
+        "collar_id": "C4",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 543.06
+      },
+      "Q2": {
+        "collar_id": "C5",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 477.99
+      },
+      "Q3": {
+        "collar_id": "C4",
+        "branching_order": 1,
+        "insertion_depth_px": 115.74,
+        "collar_to_tip_px": 170.49
+      },
+      "Q4": {
+        "collar_id": "C3",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 434.57
+      },
+      "Q5": {
+        "collar_id": "C3",
+        "branching_order": 1,
+        "insertion_depth_px": 68.3,
+        "collar_to_tip_px": 128.2
+      },
+      "Q6": {
+        "collar_id": "C1",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 366.39
+      },
+      "Q7": {
+        "collar_id": "C2",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 597.08
+      },
+      "Q8": {
+        "collar_id": "C1",
+        "branching_order": 1,
+        "insertion_depth_px": 42.32,
+        "collar_to_tip_px": 97.61
+      }
+    },
+    "plate_03": {
+      "Q1": {
+        "collar_id": "C5",
+        "branching_order": 1,
+        "insertion_depth_px": 29.93,
+        "collar_to_tip_px": 107.94
+      },
+      "Q2": {
+        "collar_id": "C5",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 529.52
+      },
+      "Q3": {
+        "collar_id": "C2",
+        "branching_order": 1,
+        "insertion_depth_px": 87.49,
+        "collar_to_tip_px": 139.46
+      },
+      "Q4": {
+        "collar_id": "C5",
+        "branching_order": 1,
+        "insertion_depth_px": 91.59,
+        "collar_to_tip_px": 129.62
+      },
+      "Q5": {
+        "collar_id": "C3",
+        "branching_order": 1,
+        "insertion_depth_px": 62.35,
+        "collar_to_tip_px": 133.05
+      },
+      "Q6": {
+        "collar_id": "C1",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 530.76
+      },
+      "Q7": {
+        "collar_id": "C4",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 555.78
+      },
+      "Q8": {
+        "collar_id": "C2",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 476.51
+      }
+    },
+    "plate_04": {
+      "Q1": {
+        "collar_id": "C3",
+        "branching_order": 1,
+        "insertion_depth_px": 56.31,
+        "collar_to_tip_px": 162.13
+      },
+      "Q2": {
+        "collar_id": "C3",
+        "branching_order": 1,
+        "insertion_depth_px": 6.08,
+        "collar_to_tip_px": 74.3
+      },
+      "Q3": {
+        "collar_id": "C4",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 488.66
+      },
+      "Q4": {
+        "collar_id": "C2",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 526.22
+      },
+      "Q5": {
+        "collar_id": "C5",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 510.2
+      }
+    },
+    "plate_05": {
+      "Q1": {
+        "collar_id": "C4",
+        "branching_order": 1,
+        "insertion_depth_px": 93.81,
+        "collar_to_tip_px": 145.7
+      },
+      "Q2": {
+        "collar_id": "C6",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 495.9
+      },
+      "Q3": {
+        "collar_id": "C5",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 564.52
+      },
+      "Q4": {
+        "collar_id": "C2",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 484.8
+      },
+      "Q5": {
+        "collar_id": "C5",
+        "branching_order": 1,
+        "insertion_depth_px": 110.72,
+        "collar_to_tip_px": 177.84
+      },
+      "Q6": {
+        "collar_id": "C1",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 452.74
+      },
+      "Q7": {
+        "collar_id": "C3",
+        "branching_order": 1,
+        "insertion_depth_px": 77.64,
+        "collar_to_tip_px": 133.81
+      },
+      "Q8": {
+        "collar_id": "C6",
+        "branching_order": 1,
+        "insertion_depth_px": 143.82,
+        "collar_to_tip_px": 184.25
+      }
+    },
+    "plate_06": {
+      "Q1": {
+        "collar_id": "C1",
+        "branching_order": 1,
+        "insertion_depth_px": 18.39,
+        "collar_to_tip_px": 142.72
+      },
+      "Q2": {
+        "collar_id": "C6",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 485.97
+      },
+      "Q3": {
+        "collar_id": "C4",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 401.45
+      },
+      "Q4": {
+        "collar_id": "C1",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 643.71
+      },
+      "Q5": {
+        "collar_id": "C5",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 481.3
+      },
+      "Q6": {
+        "collar_id": "C1",
+        "branching_order": 1,
+        "insertion_depth_px": 169.81,
+        "collar_to_tip_px": 205.04
+      }
+    },
+    "plate_07": {
+      "Q1": {
+        "collar_id": "C6",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 479.92
+      },
+      "Q2": {
+        "collar_id": "C3",
+        "branching_order": 1,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 43.33
+      },
+      "Q3": {
+        "collar_id": "C2",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 409.84
+      },
+      "Q4": {
+        "collar_id": "C1",
+        "branching_order": 1,
+        "insertion_depth_px": 60.9,
+        "collar_to_tip_px": 96.84
+      },
+      "Q5": {
+        "collar_id": "C3",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 468.6
+      },
+      "Q6": {
+        "collar_id": "C1",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 448.3
+      }
+    },
+    "plate_08": {
+      "Q1": {
+        "collar_id": "C1",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 461.58
+      },
+      "Q2": {
+        "collar_id": "C3",
+        "branching_order": 1,
+        "insertion_depth_px": 134.78,
+        "collar_to_tip_px": 167.81
+      },
+      "Q3": {
+        "collar_id": "C1",
+        "branching_order": 1,
+        "insertion_depth_px": 60.74,
+        "collar_to_tip_px": 135.89
+      },
+      "Q4": {
+        "collar_id": "C2",
+        "branching_order": 1,
+        "insertion_depth_px": 54.05,
+        "collar_to_tip_px": 161.88
+      },
+      "Q5": {
+        "collar_id": "C4",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 496.31
+      },
+      "Q6": {
+        "collar_id": "C4",
+        "branching_order": 1,
+        "insertion_depth_px": 47.51,
+        "collar_to_tip_px": 116.79
+      },
+      "Q7": {
+        "collar_id": "C3",
+        "branching_order": 1,
+        "insertion_depth_px": 79.58,
+        "collar_to_tip_px": 142.31
+      },
+      "Q8": {
+        "collar_id": "C3",
+        "branching_order": 0,
+        "insertion_depth_px": 0.0,
+        "collar_to_tip_px": 486.96
+      }
+    }
+  }
+}

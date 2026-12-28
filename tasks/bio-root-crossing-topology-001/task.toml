@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/bio-root-crossing-topology-001"
+version = "0.1.0"
+description = "Disambiguate 2D root-over-root X-crossings from biological lateral T/Y-branching junctions across 8 multi-seedling Arabidopsis agar Petri dish photographs (44 seedlings, 225 roots) to reconstruct collar-to-tip lineages, branching orders, insertion depths, and geodesic centerline arc lengths for 58 query root tips."
+keywords = ["vle", "superhuman-vision", "plant-phenotyping", "root-architecture", "crossing-topology", "geodesic-arc-length", "bio"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D03 Life Sciences & Agri-Food"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+source_platform = "zenodo"
+source_id = "10.5281/zenodo.50831"
+source_license = "CC0-1.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 8
+image_resolution = "650x660..796x750"
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 58 query root tips across 8 plates match exact collar_id and branching_order in {0, 1} and both insertion_depth_px and collar_to_tip_px fall within inclusive +/-20.0 px Decimal tolerance"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
