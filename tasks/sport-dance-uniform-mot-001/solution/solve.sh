@@ -1,16 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-python3 - <<'PY'
+workspace="${VLE_WORKSPACE_DIR:-/workspace}"
+py_bin="${VLE_PYTHON:-python3}"
+
+"$py_bin" - "$workspace" <<'PY'
 from __future__ import annotations
-import itertools
 import json
 import math
+import sys
 from pathlib import Path
 import cv2
 import numpy as np
 
-WORKSPACE = Path("/workspace")
+WORKSPACE = Path(sys.argv[1])
 MANIFEST_PATH = WORKSPACE / "formations.json"
 OUT_PATH = WORKSPACE / "answer.json"
 
@@ -21,6 +24,58 @@ _dy = np.minimum(_yy, FH - _yy)
 _dx = np.minimum(_xx, FW - _xx)
 Y_GAUSS = np.exp(-0.5 * ((_dx / 2.0) ** 2 + (_dy / 2.4) ** 2)).astype(np.float32)
 YF = np.fft.rfft2(Y_GAUSS)
+LK_PARAMS = dict(
+    winSize=(19, 19),
+    maxLevel=3,
+    criteria=(cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 18, 0.03),
+)
+
+
+def hungarian_max(S: np.ndarray) -> tuple[int, ...]:
+    cost = float(S.max()) - S.astype(np.float64) + 1.0
+    n = cost.shape[0]
+    u = np.zeros(n + 1, dtype=np.float64)
+    v = np.zeros(n + 1, dtype=np.float64)
+    p = np.zeros(n + 1, dtype=np.int64)
+    way = np.zeros(n + 1, dtype=np.int64)
+    for i in range(1, n + 1):
+        p[0] = i
+        j0 = 0
+        minv = np.full(n + 1, 1e18, dtype=np.float64)
+        used = np.zeros(n + 1, dtype=bool)
+        while True:
+            used[j0] = True
+            i0 = p[j0]
+            delta = 1e18
+            j1 = 0
+            for j in range(1, n + 1):
+                if not used[j]:
+                    cur = cost[i0 - 1, j - 1] - u[i0] - v[j]
+                    if cur < minv[j]:
+                        minv[j] = cur
+                        way[j] = j0
+                    if minv[j] < delta:
+                        delta = minv[j]
+                        j1 = j
+            for j in range(n + 1):
+                if used[j]:
+                    u[p[j]] += delta
+                    v[j] -= delta
+                else:
+                    minv[j] -= delta
+            j0 = j1
+            if p[j0] == 0:
+                break
+        while True:
+            j1 = way[j0]
+            p[j0] = p[j1]
+            j0 = j1
+            if j0 == 0:
+                break
+    ans = [0] * n
+    for j in range(1, n + 1):
+        ans[p[j] - 1] = j - 1
+    return tuple(ans)
 
 
 def read_video_frames(path: Path) -> list[np.ndarray]:
@@ -66,38 +121,43 @@ def extract_dcf_feat(
     return feat
 
 
-def run_bidirectional_dcf(
-    frames: list[np.ndarray],
-    boxes0: list[list[float]],
-    boxes1: list[list[float]],
-) -> tuple[int, ...]:
+def prep_dcf_ctx(frames: list[np.ndarray]) -> tuple[list[np.ndarray], list[np.ndarray]]:
     n = len(frames)
-    H, W = frames[0].shape[:2]
-    k = len(boxes0)
     labs = [cv2.cvtColor(f, cv2.COLOR_BGR2LAB) for f in frames]
-
-    # Build clean background using frame 0 outside initial boxes and late-clip median inside initial boxes
-    late = np.stack(frames[max(1, n // 5) :: 5], axis=0)
-    lmed = np.median(late, axis=0).astype(np.float32)
-    bg = frames[0].astype(np.float32).copy()
-    for x, y, w, h in boxes0:
-        x0, y0 = max(0, int(x - 8)), max(0, int(y - 8))
-        x1, y1 = min(W, int(x + w + 8)), min(H, int(y + h + 8))
-        bg[y0:y1, x0:x1] = lmed[y0:y1, x0:x1]
-    fg_soft = [
-        np.clip((np.max(np.abs(f.astype(np.float32) - bg), axis=2) - 12.0) / 40.0, 0.0, 1.0).astype(np.float32)
+    bg = np.median(np.stack(frames[:: max(1, n // 25)], axis=0), axis=0).astype(np.float32)
+    fg_maps = [
+        np.clip((np.max(np.abs(f.astype(np.float32) - bg), axis=2) - 12.0) / 38.0, 0.0, 1.0).astype(np.float32)
         for f in frames
     ]
+    return labs, fg_maps
 
+
+def dcf_score_matrix(
+    labs: list[np.ndarray],
+    fg_maps: list[np.ndarray],
+    t0: int,
+    t1: int,
+    boxes0: list[list[float]],
+    boxes1: list[list[float]],
+) -> np.ndarray:
+    L = t1 - t0 + 1
+    H, W = fg_maps[0].shape
+    k = len(boxes0)
     yy_f, xx_f = np.mgrid[0:FH, 0:FW]
+    med_w0 = float(np.median([b[2] for b in boxes0]))
+    med_h0 = float(np.median([b[3] for b in boxes0]))
+    med_w1 = float(np.median([b[2] for b in boxes1]))
+    med_h1 = float(np.median([b[3] for b in boxes1]))
 
     def one_pass(init_boxes: list[list[float]], reverse: bool) -> np.ndarray:
-        seq_idx = list(range(n - 1, -1, -1)) if reverse else list(range(n))
+        seq_idx = list(range(t1, t0 - 1, -1)) if reverse else list(range(t0, t1 + 1))
+        sw_tgt = (med_w0 / med_w1) if reverse else (med_w1 / med_w0)
+        sh_tgt = (med_h0 / med_h1) if reverse else (med_h1 / med_h0)
         tracks = []
         for x, y, w, h in init_boxes:
             cx, cy = x + 0.5 * w, y + 0.5 * h
             rw, rh = max(60.0, 2.3 * w), max(90.0, 1.7 * h)
-            fm = extract_dcf_feat(labs[seq_idx[0]], fg_soft[seq_idx[0]], cx, cy, rw, rh)
+            fm = extract_dcf_feat(labs[seq_idx[0]], fg_maps[seq_idx[0]], cx, cy, rw, rh)
             XF = np.fft.rfft2(fm, axes=(1, 2))
             A0 = np.conj(XF) * YF[None, :, :]
             B0 = np.sum(np.real(XF * np.conj(XF)), axis=0)
@@ -105,8 +165,12 @@ def run_bidirectional_dcf(
                 {
                     "cx": cx,
                     "cy": cy,
+                    "w0": w,
+                    "h0": h,
                     "w": w,
                     "h": h,
+                    "rw0": rw,
+                    "rh0": rh,
                     "rw": rw,
                     "rh": rh,
                     "vx": 0.0,
@@ -116,18 +180,24 @@ def run_bidirectional_dcf(
                     "occ": 0,
                 }
             )
-        traj = np.zeros((n, k, 2), dtype=np.float32)
+        traj = np.zeros((L, k, 2), dtype=np.float32)
         for i, tr in enumerate(tracks):
-            traj[seq_idx[0], i] = (tr["cx"], tr["cy"])
+            traj[seq_idx[0] - t0, i] = (tr["cx"], tr["cy"])
 
-        for step in range(1, n):
+        for step in range(1, L):
+            alpha = step / float(max(1, L - 1))
+            cur_sw = 1.0 + alpha * (sw_tgt - 1.0)
+            cur_sh = 1.0 + alpha * (sh_tgt - 1.0)
+            for tr in tracks:
+                tr["w"] = tr["w0"] * cur_sw
+                tr["h"] = tr["h0"] * cur_sh
+                tr["rw"] = tr["rw0"] * cur_sw
+                tr["rh"] = tr["rh0"] * cur_sh
             t = seq_idx[step]
-            lab, fgs = labs[t], fg_soft[t]
+            lab, fgs = labs[t], fg_maps[t]
             pred_x = [tr["cx"] + tr["vx"] for tr in tracks]
             pred_y = [tr["cy"] + tr["vy"] for tr in tracks]
-
-            resps = []
-            psrs0 = []
+            resps, psrs0 = [], []
             for i, tr in enumerate(tracks):
                 fm = extract_dcf_feat(lab, fgs, pred_x[i], pred_y[i], tr["rw"], tr["rh"])
                 ZF = np.fft.rfft2(fm, axes=(1, 2))
@@ -136,26 +206,21 @@ def run_bidirectional_dcf(
                 pk = float(rs[py, px])
                 m = np.ones((FH, FW), dtype=bool)
                 m[max(0, py - 3) : min(FH, py + 4), max(0, px - 3) : min(FW, px + 4)] = False
-                psr = (pk - float(rs[m].mean())) / (float(rs[m].std()) + 1e-6)
                 resps.append(rs)
-                psrs0.append(psr)
+                psrs0.append((pk - float(rs[m].mean())) / (float(rs[m].std()) + 1e-6))
 
-            # Front-to-back & confidence-ordered exclusion placement
             order = sorted(range(k), key=lambda i: -(pred_y[i] + 0.5 * tracks[i]["h"] + 12.0 * min(psrs0[i], 15.0)))
-            nx = [0.0] * k
-            ny = [0.0] * k
-            placed: list[int] = []
-
+            nx, ny, placed = [0.0] * k, [0.0] * k, []
             for i in order:
                 tr = tracks[i]
                 rs = resps[i].copy()
                 cand_x = pred_x[i] + (xx_f - FW // 2) * (tr["rw"] / FW)
                 cand_y = pred_y[i] + (yy_f - FH // 2) * (tr["rh"] / FH)
                 for j in placed:
-                    excl = (np.abs(cand_x - nx[j]) < 0.40 * (tr["w"] + tracks[j]["w"])) & (
-                        np.abs(cand_y - ny[j]) < 0.40 * (tr["h"] + tracks[j]["h"])
-                    )
-                    rs[excl] = -1e9
+                    rs[
+                        (np.abs(cand_x - nx[j]) < 0.40 * (tr["w"] + tracks[j]["w"]))
+                        & (np.abs(cand_y - ny[j]) < 0.40 * (tr["h"] + tracks[j]["h"]))
+                    ] = -1e9
                 py, px = divmod(int(np.argmax(rs)), FW)
                 pk = float(resps[i][py, px])
                 m = np.ones((FH, FW), dtype=bool)
@@ -180,7 +245,7 @@ def run_bidirectional_dcf(
             for i, tr in enumerate(tracks):
                 sx, sy = nx[i] - tr["cx"], ny[i] - tr["cy"]
                 tr["cx"], tr["cy"] = nx[i], ny[i]
-                traj[t, i] = (nx[i], ny[i])
+                traj[t - t0, i] = (nx[i], ny[i])
                 iso = all(
                     (i == j)
                     or (
@@ -201,54 +266,193 @@ def run_bidirectional_dcf(
                     tr["vy"] *= 0.92
         return traj
 
-    F = one_pass(boxes0, reverse=False)
-    B = one_pass(boxes1, reverse=True)
-    vF = F[2:] - F[:-2]
-    vB = B[2:] - B[:-2]
-    ts = np.linspace(0.0, 1.0, n - 2)
-    w_t = 0.5 + 1.0 * np.sin(np.pi * ts)
+    F = one_pass(boxes0, False)
+    B = one_pass(boxes1, True)
+    vF = F[1:] - F[:-1]
+    vB = B[1:] - B[:-1]
+    ts = np.linspace(0.0, 1.0, L)
+    w_t = 0.4 + 1.0 * np.sin(np.pi * ts)
     S = np.zeros((k, k), dtype=np.float64)
     for i in range(k):
         for j in range(k):
-            d = np.linalg.norm(F[1:-1, i, :] - B[1:-1, j, :], axis=1)
-            dv = np.linalg.norm(vF[:, i, :] - vB[:, j, :], axis=1)
-            d_end = float(np.linalg.norm(F[-1, i] - B[-1, j]))
-            d_st = float(np.linalg.norm(F[0, i] - B[0, j]))
-            S[i, j] = (
-                float(np.mean(w_t * np.exp(-0.5 * (d / 26.0) ** 2) * np.exp(-0.5 * (dv / 12.0) ** 2)))
-                + 0.25 * math.exp(-0.5 * (d_end / 32.0) ** 2)
-                + 0.25 * math.exp(-0.5 * (d_st / 32.0) ** 2)
+            d = np.linalg.norm(F[:, i] - B[:, j], axis=1)
+            dv = np.linalg.norm(vF[:, i] - vB[:, j], axis=1)
+            S[i, j] = float(np.mean(w_t * np.exp(-0.5 * (d / 24.0) ** 2))) + 0.35 * float(
+                np.mean(np.exp(-0.5 * (dv / 10.0) ** 2))
             )
+    return S
 
-    best_perm = max(
-        itertools.permutations(range(k)),
-        key=lambda p: sum(S[i, p[i]] for i in range(k)),
-    )
-    return best_perm
+
+def seed_unoccluded_cloud(
+    idx: int,
+    boxes: list[list[float]],
+    offsets: list[tuple[float, float]],
+    W: int,
+    H: int,
+) -> np.ndarray:
+    x, y, w, h = boxes[idx]
+    cx, cy = x + 0.5 * w + offsets[idx][0], y + 0.5 * h + offsets[idx][1]
+    bx0, by0 = cx - 0.5 * w, cy - 0.5 * h
+    foot_i = by0 + h
+    xs = np.linspace(max(2.0, bx0 + 0.14 * w), min(W - 3.0, bx0 + 0.86 * w), 8)
+    ys = np.linspace(max(2.0, by0 + 0.08 * h), min(H - 3.0, by0 + 0.88 * h), 12)
+    gx, gy = np.meshgrid(xs, ys)
+    pts = np.stack([gx.ravel(), gy.ravel()], axis=1).astype(np.float32)
+    keep = np.ones(len(pts), dtype=bool)
+    for j, (xj, yj, wj, hj) in enumerate(boxes):
+        if j == idx:
+            continue
+        cxj, cyj = xj + 0.5 * wj + offsets[j][0], yj + 0.5 * hj + offsets[j][1]
+        if cyj + 0.5 * hj > foot_i + 4.0:
+            in_j = (
+                (np.abs(pts[:, 0] - cxj) < 0.38 * wj)
+                & (pts[:, 1] > cyj - 0.44 * hj)
+                & (pts[:, 1] < cyj + 0.46 * hj)
+            )
+            keep &= ~in_j
+    if int(keep.sum()) >= 8:
+        return pts[keep]
+    ys_top = np.linspace(max(2.0, by0 + 0.05 * h), min(H - 3.0, by0 + 0.32 * h), 5)
+    gxt, gyt = np.meshgrid(xs, ys_top)
+    return np.stack([gxt.ravel(), gyt.ravel()], axis=1).astype(np.float32)
+
+
+def klt_score_matrix(
+    grays: list[np.ndarray],
+    t0: int,
+    t1: int,
+    boxes0: list[list[float]],
+    boxes1: list[list[float]],
+) -> np.ndarray:
+    L = t1 - t0 + 1
+    k = len(boxes0)
+    H, W = grays[0].shape
+
+    def propagate(init_boxes: list[list[float]], reverse: bool) -> np.ndarray:
+        idxs = list(range(t1, t0 - 1, -1)) if reverse else list(range(t0, t1 + 1))
+        traj = np.zeros((L, k, 2), dtype=np.float32)
+        offsets = [(0.0, 0.0)] * k
+        v_est = np.zeros((k, 2), dtype=np.float32)
+        for i, (x, y, w, h) in enumerate(init_boxes):
+            traj[idxs[0] - t0, i] = (x + 0.5 * w, y + 0.5 * h)
+        clouds = [seed_unoccluded_cloud(i, init_boxes, offsets, W, H) for i in range(k)]
+
+        for step in range(1, L):
+            ta, tb = idxs[step - 1], idxs[step]
+            ga, gb = grays[ta], grays[tb]
+            order = sorted(range(k), key=lambda i: -(init_boxes[i][1] + init_boxes[i][3] + offsets[i][1]))
+            placed_occ = []
+            new_offsets = list(offsets)
+            for i in order:
+                pts = clouds[i]
+                w, h = init_boxes[i][2], init_boxes[i][3]
+                p_in = pts.reshape(-1, 1, 2)
+                p_nxt, st1, _ = cv2.calcOpticalFlowPyrLK(ga, gb, p_in, None, **LK_PARAMS)
+                p_bck, st2, _ = cv2.calcOpticalFlowPyrLK(gb, ga, p_nxt, None, **LK_PARAMS)
+                good = (
+                    (st1.ravel() == 1)
+                    & (st2.ravel() == 1)
+                    & (np.linalg.norm((p_in - p_bck).reshape(-1, 2), axis=1) < 1.8)
+                )
+                p1 = p_nxt.reshape(-1, 2)
+                for ox, oy, ow, oh, ovx, ovy in placed_occ:
+                    in_occ = (np.abs(p1[:, 0] - ox) < 0.38 * ow) & (np.abs(p1[:, 1] - oy) < 0.42 * oh)
+                    disp_i = p1 - pts
+                    d_occ = np.linalg.norm(disp_i - np.array([ovx, ovy]), axis=1)
+                    d_slf = np.linalg.norm(disp_i - v_est[i], axis=1)
+                    good = good & (~(in_occ & (d_occ + 0.5 < d_slf)))
+                if int(good.sum()) >= 5:
+                    disps = p1[good] - pts[good]
+                    med_d = np.median(disps, axis=0)
+                    coh = np.linalg.norm(disps - med_d, axis=1) < max(6.0, 0.20 * max(w, h))
+                    step_d = (np.median(disps[coh], axis=0) if int(coh.sum()) >= 3 else med_d).astype(np.float32)
+                    v_est[i] = 0.40 * v_est[i] + 0.60 * step_d
+                else:
+                    step_d = v_est[i]
+                    v_est[i] *= 0.90
+                cx = float(np.clip(init_boxes[i][0] + 0.5 * w + offsets[i][0] + float(step_d[0]), 8.0, W - 8.0))
+                cy = float(np.clip(init_boxes[i][1] + 0.5 * h + offsets[i][1] + float(step_d[1]), 8.0, H - 8.0))
+                new_offsets[i] = (cx - (init_boxes[i][0] + 0.5 * w), cy - (init_boxes[i][1] + 0.5 * h))
+                traj[tb - t0, i] = (cx, cy)
+                placed_occ.append((cx, cy, w, h, float(step_d[0]), float(step_d[1])))
+            offsets = new_offsets
+            clouds = [seed_unoccluded_cloud(i, init_boxes, offsets, W, H) for i in range(k)]
+        return traj
+
+    F = propagate(boxes0, False)
+    B = propagate(boxes1, True)
+    vF = F[1:] - F[:-1]
+    vB = B[1:] - B[:-1]
+    ts = np.linspace(0.0, 1.0, L)
+    w_t = 0.4 + 1.0 * np.sin(np.pi * ts)
+    S = np.zeros((k, k), dtype=np.float64)
+    for i in range(k):
+        for j in range(k):
+            d = np.linalg.norm(F[:, i] - B[:, j], axis=1)
+            dv = np.linalg.norm(vF[:, i] - vB[:, j], axis=1)
+            S[i, j] = float(np.mean(w_t * np.exp(-0.5 * (d / 22.0) ** 2))) + 0.35 * float(
+                np.mean(np.exp(-0.5 * (dv / 9.0) ** 2))
+            )
+    return S
 
 
 def main() -> None:
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     out = {"clips": {}}
+
     for clip in manifest["clips"]:
         cid = clip["clip_id"]
         frames = read_video_frames(WORKSPACE / clip["clip_path"])
+        grays = [cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) for f in frames]
+        labs, fgs = prep_dcf_ctx(frames)
+
         a_keys = sorted(clip["start_athletes"].keys(), key=lambda s: int(s[1:]))
         b_keys = sorted(clip["end_boxes"].keys(), key=lambda s: int(s[1:]))
-        boxes0 = [clip["start_athletes"][k] for k in a_keys]
-        boxes1 = [clip["end_boxes"][k] for k in b_keys]
+        k = len(a_keys)
 
-        perm = run_bidirectional_dcf(frames, boxes0, boxes1)
-        id_map = {a_keys[i]: b_keys[perm[i]] for i in range(len(a_keys))}
-        # Compute left-to-right ordering of A1..Ak at the final frame from their matched end box x-centers
-        end_order = sorted(
-            a_keys,
-            key=lambda a: clip["end_boxes"][id_map[a]][0] + 0.5 * clip["end_boxes"][id_map[a]][2],
-        )
+        # Build sequence of keyframe stages: (frame_index, boxes_list)
+        stages: list[tuple[int, list[list[float]]]] = [
+            (0, [clip["start_athletes"][ak] for ak in a_keys])
+        ]
+        for ck in clip["intermediate_checkpoints"]:
+            stages.append((int(ck["frame_index"]), ck["unlabeled_boxes"]))
+        stages.append((len(frames) - 1, [clip["end_boxes"][bk] for bk in b_keys]))
+
+        # cur_box_for_a[i] = index of box at current stage belonging to start athlete a_keys[i]
+        cur_box_for_a = list(range(k))
+        ckpt_orders: dict[str, list[str]] = {}
+
+        for s_idx in range(len(stages) - 1):
+            t0, boxes0 = stages[s_idx]
+            t1, boxes1 = stages[s_idx + 1]
+            S = klt_score_matrix(grays, t0, t1, boxes0, boxes1) + 0.85 * dcf_score_matrix(
+                labs, fgs, t0, t1, boxes0, boxes1
+            )
+            perm = hungarian_max(S)  # box u at t0 -> box perm[u] at t1
+            cur_box_for_a = [perm[cur_box_for_a[i]] for i in range(k)]
+
+            if s_idx < len(stages) - 2:
+                lr_a = sorted(
+                    range(k),
+                    key=lambda i: (boxes1[cur_box_for_a[i]][0] + 0.5 * boxes1[cur_box_for_a[i]][2], i),
+                )
+                ckpt_orders[str(t1)] = [a_keys[i] for i in lr_a]
+
+        end_boxes_list = stages[-1][1]
+        id_map = {a_keys[i]: b_keys[cur_box_for_a[i]] for i in range(k)}
+        end_order = [
+            a_keys[i]
+            for i in sorted(
+                range(k),
+                key=lambda i: (end_boxes_list[cur_box_for_a[i]][0] + 0.5 * end_boxes_list[cur_box_for_a[i]][2], i),
+            )
+        ]
         out["clips"][cid] = {
             "identity_mapping": id_map,
+            "checkpoint_left_to_right_orders": ckpt_orders,
             "end_left_to_right_order": end_order,
         }
+
     OUT_PATH.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
 
 
