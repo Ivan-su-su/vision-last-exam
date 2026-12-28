@@ -97,9 +97,13 @@ def main() -> None:
     r_fe, rep_fe = run_eval(json.dumps(feval["prediction"]).encode())
     assert r_fe == 0 and rep_fe["traffic_speed_passes"] == 5, f"Unexpected frontier replay report: {rep_fe}"
 
+    # 7. Verify independent per-vehicle trajectory validation script exists (TASK_DESIGN.md §3.2 tolerance justification)
+    pv_script = TASK_DIR / "authoring" / "per_vehicle_validation.py"
+    assert pv_script.is_file(), "Missing authoring/per_vehicle_validation.py"
+
     print(
         "All Task 12 negative baselines, 35.99-vs-29.99 inclusive Decimal boundary regression, oversized-int guard, "
-        f"and airgapped frontier failure replay verified (frontier reward = {r_fe}, continuous_score = {rep_fe['continuous_score']})."
+        f"per-vehicle validation hook, and airgapped frontier failure replay verified (frontier reward = {r_fe}, continuous_score = {rep_fe['continuous_score']})."
     )
 
 

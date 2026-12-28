@@ -20,9 +20,9 @@ You are given six silent `6.0`-second (`150` frames at `25 fps`, `640x512`) aeri
      - Positive (`> 0`): the drone flies left-to-right over the ground (stationary ground features drift leftward in the image, `dx_bg < 0`).
      - Negative (`< 0`): the drone flies right-to-left over the ground (stationary ground features drift rightward in the image, `dx_bg > 0`).
 
-3. **Ground-Referenced Carriageway Traffic Speed (`traffic_ground_speed_kmh`) & Direction (`traffic_direction`):**
-   - Let `v_img` (in `px/frame`) denote the mean apparent horizontal image-plane velocity of moving vehicles inside `roadway_roi_xyxy`.
-   - Subtracting the drone's apparent background drift yields the true ground-referenced signed horizontal vehicle velocity in `px/frame`:
+3. **Ground-Referenced Carriageway Space-Mean Traffic Speed (`traffic_ground_speed_kmh`) & Direction (`traffic_direction`):**
+   - Let `v_img` (in `px/frame`) denote the **full-clip space-mean apparent horizontal image-plane velocity** of all moving vehicles traversing `roadway_roi_xyxy` across the `150`-frame (`6.0 s`) window—defined over the 2D carriageway space-time domain (`roadway_roi_xyxy × [0, 149]`) as the aggregate horizontal displacement rate across all active lanes (rather than a single-frame instantaneous spot speed or a single fastest/slowest lane extremum; both bulk moving-silhouette spatiotemporal cross-correlation and Edie trajectory-duration-weighted per-vehicle space-mean estimators target this same carriageway space-mean velocity and agree well within the `±6.0 km/h` pass tolerance).
+   - Subtracting the drone's apparent background drift `dx_bg` yields the ground-referenced signed carriageway space-mean horizontal velocity in `px/frame`:
      `v_gnd = v_img - dx_bg`.
    - Report:
      - `traffic_ground_speed_kmh = |v_gnd| * fps * meters_per_pixel * 3.6` (non-negative speed in `km/h`);
