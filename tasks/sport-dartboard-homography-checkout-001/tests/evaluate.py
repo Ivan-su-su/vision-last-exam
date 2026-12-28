@@ -2,11 +2,17 @@
 """Strict deterministic verifier for sport-dartboard-homography-checkout-001."""
 from __future__ import annotations
 
+import itertools
 import json
+import math
 import os
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 VALID_OUTCOMES = {"valid_checkout", "bust", "in_play"}
+TIP_TOL_MM = Decimal("4.2")
+TIP_TOL_SQ_MM = TIP_TOL_MM * TIP_TOL_MM  # 17.64 exact inclusive squared tolerance
+R_DO_MM = Decimal("170")
 
 
 def _no_dup_pairs(pairs: list[tuple[str, object]]) -> dict:
@@ -25,6 +31,42 @@ def _strict_int(val: object) -> int | None:
     if isinstance(val, bool) or not isinstance(val, int):
         return None
     return val
+
+
+def _strict_decimal(val: object) -> Decimal | None:
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        return None
+    if isinstance(val, int) and abs(val) > 10**12:
+        return None
+    try:
+        f = float(val)
+    except (OverflowError, ValueError, TypeError):
+        return None
+    if not math.isfinite(f) or abs(f) > 1e6:
+        return None
+    try:
+        return Decimal(str(val))
+    except (InvalidOperation, ValueError):
+        return None
+
+
+def _parse_tip_positions(val: object) -> list[tuple[Decimal, Decimal]] | None:
+    if not isinstance(val, list) or len(val) != 3:
+        return None
+    pts: list[tuple[Decimal, Decimal]] = []
+    for item in val:
+        if not isinstance(item, list) or len(item) != 2:
+            return None
+        dx = _strict_decimal(item[0])
+        dy = _strict_decimal(item[1])
+        if dx is None or dy is None:
+            return None
+        pts.append((dx, dy))
+    # Verify non-decreasing lexicographical sort by (x_mm, y_mm)
+    for i in range(2):
+        if pts[i] > pts[i + 1]:
+            return None
+    return pts
 
 
 def _write_result(log_dir: Path, reward: int, report: dict) -> None:
@@ -68,22 +110,31 @@ def evaluate(gt_path: Path, pred_path: Path, log_dir: Path) -> int:
     details: dict = {}
     all_ok = True
     exact_darts = 0
+    tips_within_tol = 0
     exact_visits = 0
 
     for vid in expected_ids:
         g = gt_visits[vid]
         p = pred_visits[vid]
-        req_keys = {"dart_beds", "visit_total", "checkout_outcome", "ending_remaining"}
+        req_keys = {"tip_positions_mm", "dart_beds", "visit_total", "checkout_outcome", "ending_remaining"}
         if not isinstance(p, dict) or set(p.keys()) != req_keys:
             all_ok = False
             details[vid] = {"passed": False, "error": f"Must have exact keys {sorted(req_keys)}"}
             continue
 
+        pred_tips = _parse_tip_positions(p["tip_positions_mm"])
         beds = p["dart_beds"]
         vtotal = _strict_int(p["visit_total"])
         outcome = p["checkout_outcome"]
         end_rem = _strict_int(p["ending_remaining"])
 
+        if pred_tips is None:
+            all_ok = False
+            details[vid] = {
+                "passed": False,
+                "error": "tip_positions_mm must be a lexicographically sorted list of 3 finite [x_mm, y_mm] pairs",
+            }
+            continue
         if (
             not isinstance(beds, list)
             or len(beds) != 3
@@ -102,13 +153,39 @@ def evaluate(gt_path: Path, pred_path: Path, log_dir: Path) -> int:
             details[vid] = {"passed": False, "error": f"checkout_outcome must be one of {sorted(VALID_OUTCOMES)}"}
             continue
 
+        # Exact Decimal squared-distance optimal 3! bipartite matching against GT board positions
+        gt_tips = [
+            (Decimal(str(gx)) * R_DO_MM, Decimal(str(gy)) * R_DO_MM)
+            for gx, gy in g["gt_board_positions_norm"]
+        ]
+        best_perm = min(
+            itertools.permutations(range(3)),
+            key=lambda perm: (
+                max(
+                    (pred_tips[i][0] - gt_tips[perm[i]][0]) ** 2 + (pred_tips[i][1] - gt_tips[perm[i]][1]) ** 2
+                    for i in range(3)
+                ),
+                sum(
+                    (pred_tips[i][0] - gt_tips[perm[i]][0]) ** 2 + (pred_tips[i][1] - gt_tips[perm[i]][1]) ** 2
+                    for i in range(3)
+                ),
+            ),
+        )
+        sq_dists = [
+            (pred_tips[i][0] - gt_tips[best_perm[i]][0]) ** 2 + (pred_tips[i][1] - gt_tips[best_perm[i]][1]) ** 2
+            for i in range(3)
+        ]
+        tip_errs_mm = [round(math.sqrt(float(sd)), 4) for sd in sq_dists]
+        n_tips_ok = sum(1 for sd in sq_dists if sd <= TIP_TOL_SQ_MM)
+        tips_within_tol += n_tips_ok
+        tips_ok = n_tips_ok == 3
+
         beds_ok = beds == g["dart_beds"]
         total_ok = vtotal == g["visit_total"]
         outcome_ok = outcome == g["checkout_outcome"]
         rem_ok = end_rem == g["ending_remaining"]
-        v_ok = beds_ok and total_ok and outcome_ok and rem_ok
+        v_ok = tips_ok and beds_ok and total_ok and outcome_ok and rem_ok
 
-        # Multiset overlap count for diagnostics
         rem_gt = list(g["dart_beds"])
         for b in beds:
             if b in rem_gt:
@@ -121,6 +198,8 @@ def evaluate(gt_path: Path, pred_path: Path, log_dir: Path) -> int:
 
         details[vid] = {
             "passed": v_ok,
+            "tips_ok": tips_ok,
+            "tip_errors_mm": tip_errs_mm,
             "beds_ok": beds_ok,
             "total_ok": total_ok,
             "outcome_ok": outcome_ok,
@@ -141,6 +220,7 @@ def evaluate(gt_path: Path, pred_path: Path, log_dir: Path) -> int:
         "reward": reward,
         "exact_visits": exact_visits,
         "total_visits": len(expected_ids),
+        "tips_within_4p2mm": tips_within_tol,
         "exact_darts": exact_darts,
         "total_darts": 3 * len(expected_ids),
         "details": details,

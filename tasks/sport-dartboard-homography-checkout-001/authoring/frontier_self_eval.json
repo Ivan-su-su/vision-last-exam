@@ -1,0 +1,462 @@
+{
+  "task_id": "vle/sport-dartboard-homography-checkout-001",
+  "model": "Gemini Carbon (High)",
+  "execution_environment": {
+    "airgapped": true,
+    "web_search": 0,
+    "docker_network": "none",
+    "attempts_run": 1,
+    "elapsed_wall_time_sec": 10382,
+    "sanitized_trace_path": "authoring/frontier_self_eval_trace.json",
+    "workspace_isolation": "Strictly isolated /workspace containing only environment/assets/ (48 stripped 1280x720 empty/visit JPEGs and uncalibrated match_state.json) and instruction.md; zero access to tests/, solution/, or external network."
+  },
+  "outcome": {
+    "reward": 0,
+    "valid_format": true,
+    "exact_visits": "5 / 8",
+    "tips_within_4p2mm": "21 / 24",
+    "exact_dart_beds": "23 / 24"
+  },
+  "prediction": {
+    "visits": {
+      "visit_01": {
+        "tip_positions_mm": [
+          [
+            -17.78,
+            93.8
+          ],
+          [
+            -15.56,
+            57.37
+          ],
+          [
+            0.66,
+            98.8
+          ]
+        ],
+        "dart_beds": [
+          "S5",
+          "S5",
+          "T20"
+        ],
+        "visit_total": 70,
+        "checkout_outcome": "in_play",
+        "ending_remaining": 82
+      },
+      "visit_02": {
+        "tip_positions_mm": [
+          [
+            -51.57,
+            -68.77
+          ],
+          [
+            -29.77,
+            -109.02
+          ],
+          [
+            5.51,
+            -0.74
+          ]
+        ],
+        "dart_beds": [
+          "DB",
+          "S19",
+          "S7"
+        ],
+        "visit_total": 76,
+        "checkout_outcome": "valid_checkout",
+        "ending_remaining": 0
+      },
+      "visit_03": {
+        "tip_positions_mm": [
+          [
+            -14.85,
+            -50.05
+          ],
+          [
+            0.36,
+            -9.63
+          ],
+          [
+            16.17,
+            11.78
+          ]
+        ],
+        "dart_beds": [
+          "S19",
+          "S4",
+          "SB"
+        ],
+        "visit_total": 48,
+        "checkout_outcome": "bust",
+        "ending_remaining": 49
+      },
+      "visit_04": {
+        "tip_positions_mm": [
+          [
+            -60.86,
+            -88.17
+          ],
+          [
+            -51.64,
+            -75.73
+          ],
+          [
+            -50.11,
+            -96.21
+          ]
+        ],
+        "dart_beds": [
+          "S7",
+          "S7",
+          "S7"
+        ],
+        "visit_total": 21,
+        "checkout_outcome": "in_play",
+        "ending_remaining": 80
+      },
+      "visit_05": {
+        "tip_positions_mm": [
+          [
+            -174.02,
+            -76.14
+          ],
+          [
+            -169.27,
+            -108.85
+          ],
+          [
+            -139.7,
+            -78.43
+          ]
+        ],
+        "dart_beds": [
+          "D16",
+          "M",
+          "M"
+        ],
+        "visit_total": 32,
+        "checkout_outcome": "valid_checkout",
+        "ending_remaining": 0
+      },
+      "visit_06": {
+        "tip_positions_mm": [
+          [
+            -41.95,
+            69.93
+          ],
+          [
+            4.9,
+            111.27
+          ],
+          [
+            10.95,
+            121.46
+          ]
+        ],
+        "dart_beds": [
+          "S12",
+          "S20",
+          "S20"
+        ],
+        "visit_total": 52,
+        "checkout_outcome": "bust",
+        "ending_remaining": 46
+      },
+      "visit_07": {
+        "tip_positions_mm": [
+          [
+            -26.77,
+            107.53
+          ],
+          [
+            -2.64,
+            41.82
+          ],
+          [
+            5.1,
+            10.97
+          ]
+        ],
+        "dart_beds": [
+          "S20",
+          "S5",
+          "SB"
+        ],
+        "visit_total": 50,
+        "checkout_outcome": "bust",
+        "ending_remaining": 50
+      },
+      "visit_08": {
+        "tip_positions_mm": [
+          [
+            -134.0,
+            -74.84
+          ],
+          [
+            -111.22,
+            -55.6
+          ],
+          [
+            -109.98,
+            -90.58
+          ]
+        ],
+        "dart_beds": [
+          "S16",
+          "S16",
+          "S8"
+        ],
+        "visit_total": 40,
+        "checkout_outcome": "in_play",
+        "ending_remaining": 88
+      }
+    }
+  },
+  "verifier_report": {
+    "passed": false,
+    "reward": 0,
+    "exact_visits": 5,
+    "total_visits": 8,
+    "tips_within_4p2mm": 21,
+    "exact_darts": 23,
+    "total_darts": 24,
+    "details": {
+      "visit_01": {
+        "passed": false,
+        "tips_ok": false,
+        "tip_errors_mm": [
+          5.9346,
+          1.6948,
+          1.8049
+        ],
+        "beds_ok": true,
+        "total_ok": true,
+        "outcome_ok": true,
+        "ending_remaining_ok": true,
+        "pred_beds": [
+          "S5",
+          "S5",
+          "T20"
+        ],
+        "gt_beds": [
+          "S5",
+          "S5",
+          "T20"
+        ],
+        "pred_total": 70,
+        "gt_total": 70,
+        "pred_outcome": "in_play",
+        "gt_outcome": "in_play",
+        "pred_ending_remaining": 82,
+        "gt_ending_remaining": 82
+      },
+      "visit_02": {
+        "passed": true,
+        "tips_ok": true,
+        "tip_errors_mm": [
+          1.0577,
+          0.6034,
+          1.0534
+        ],
+        "beds_ok": true,
+        "total_ok": true,
+        "outcome_ok": true,
+        "ending_remaining_ok": true,
+        "pred_beds": [
+          "DB",
+          "S19",
+          "S7"
+        ],
+        "gt_beds": [
+          "DB",
+          "S19",
+          "S7"
+        ],
+        "pred_total": 76,
+        "gt_total": 76,
+        "pred_outcome": "valid_checkout",
+        "gt_outcome": "valid_checkout",
+        "pred_ending_remaining": 0,
+        "gt_ending_remaining": 0
+      },
+      "visit_03": {
+        "passed": true,
+        "tips_ok": true,
+        "tip_errors_mm": [
+          1.7924,
+          1.5132,
+          0.8961
+        ],
+        "beds_ok": true,
+        "total_ok": true,
+        "outcome_ok": true,
+        "ending_remaining_ok": true,
+        "pred_beds": [
+          "S19",
+          "S4",
+          "SB"
+        ],
+        "gt_beds": [
+          "S19",
+          "S4",
+          "SB"
+        ],
+        "pred_total": 48,
+        "gt_total": 48,
+        "pred_outcome": "bust",
+        "gt_outcome": "bust",
+        "pred_ending_remaining": 49,
+        "gt_ending_remaining": 49
+      },
+      "visit_04": {
+        "passed": false,
+        "tips_ok": false,
+        "tip_errors_mm": [
+          5.1004,
+          1.8177,
+          3.4087
+        ],
+        "beds_ok": false,
+        "total_ok": false,
+        "outcome_ok": true,
+        "ending_remaining_ok": false,
+        "pred_beds": [
+          "S7",
+          "S7",
+          "S7"
+        ],
+        "gt_beds": [
+          "S7",
+          "S7",
+          "T7"
+        ],
+        "pred_total": 21,
+        "gt_total": 35,
+        "pred_outcome": "in_play",
+        "gt_outcome": "in_play",
+        "pred_ending_remaining": 80,
+        "gt_ending_remaining": 66
+      },
+      "visit_05": {
+        "passed": false,
+        "tips_ok": false,
+        "tip_errors_mm": [
+          2.19,
+          3.0362,
+          7.2244
+        ],
+        "beds_ok": true,
+        "total_ok": true,
+        "outcome_ok": true,
+        "ending_remaining_ok": true,
+        "pred_beds": [
+          "D16",
+          "M",
+          "M"
+        ],
+        "gt_beds": [
+          "D16",
+          "M",
+          "M"
+        ],
+        "pred_total": 32,
+        "gt_total": 32,
+        "pred_outcome": "valid_checkout",
+        "gt_outcome": "valid_checkout",
+        "pred_ending_remaining": 0,
+        "gt_ending_remaining": 0
+      },
+      "visit_06": {
+        "passed": true,
+        "tips_ok": true,
+        "tip_errors_mm": [
+          2.8966,
+          0.6264,
+          2.7909
+        ],
+        "beds_ok": true,
+        "total_ok": true,
+        "outcome_ok": true,
+        "ending_remaining_ok": true,
+        "pred_beds": [
+          "S12",
+          "S20",
+          "S20"
+        ],
+        "gt_beds": [
+          "S12",
+          "S20",
+          "S20"
+        ],
+        "pred_total": 52,
+        "gt_total": 52,
+        "pred_outcome": "bust",
+        "gt_outcome": "bust",
+        "pred_ending_remaining": 46,
+        "gt_ending_remaining": 46
+      },
+      "visit_07": {
+        "passed": true,
+        "tips_ok": true,
+        "tip_errors_mm": [
+          1.9183,
+          2.1131,
+          2.9677
+        ],
+        "beds_ok": true,
+        "total_ok": true,
+        "outcome_ok": true,
+        "ending_remaining_ok": true,
+        "pred_beds": [
+          "S20",
+          "S5",
+          "SB"
+        ],
+        "gt_beds": [
+          "S20",
+          "S5",
+          "SB"
+        ],
+        "pred_total": 50,
+        "gt_total": 50,
+        "pred_outcome": "bust",
+        "gt_outcome": "bust",
+        "pred_ending_remaining": 50,
+        "gt_ending_remaining": 50
+      },
+      "visit_08": {
+        "passed": true,
+        "tips_ok": true,
+        "tip_errors_mm": [
+          1.1272,
+          2.4046,
+          0.8408
+        ],
+        "beds_ok": true,
+        "total_ok": true,
+        "outcome_ok": true,
+        "ending_remaining_ok": true,
+        "pred_beds": [
+          "S16",
+          "S16",
+          "S8"
+        ],
+        "gt_beds": [
+          "S16",
+          "S16",
+          "S8"
+        ],
+        "pred_total": 40,
+        "gt_total": 40,
+        "pred_outcome": "in_play",
+        "gt_outcome": "in_play",
+        "pred_ending_remaining": 88,
+        "gt_ending_remaining": 88
+      }
+    }
+  },
+  "observed_behavior": "In a strictly airgapped run (web_search = 0, Docker --network=none; sanitized trace in authoring/frontier_self_eval_trace.json), Gemini Carbon (High) self-calibrated all 24 camera views via outer-ellipse + bullseye pole-polar initialization, outer metal wire-number ring orientation decoding (correctly handling the -108 deg rotated sisal boards in visit_03, 05, 06, 08), and spider-wire Levenberg-Marquardt homography refinement (~0.38 mm wire RMS), followed by 2D downward needle-tip hotspot fusion and 2-segment 3D piecewise shaft peeling. It produced valid JSON matching 5/8 complete visits, 21/24 metric tip_positions_mm within <= 4.2 mm (0.60-3.41 mm on passing darts), and 23/24 discrete dart_beds, scoring reward = 0 due to three multi-view localization errors: (1) visit_04: shifted the T7 dart outward by 5.1004 mm > 4.2 mm across the 107.0 mm outer treble wire (predicting [-60.86, -88.17] mm, r = 107.14 mm -> 'S7', yielding ['S7', 'S7', 'S7'], visit_total = 21, ending_remaining = 80 vs. GT ['S7', 'S7', 'T7'], visit_total = 35, ending_remaining = 66); (2) visit_01: 5.9346 mm tip error (> 4.2 mm) on the occluded S5 dart [-17.78, 93.80] mm; and (3) visit_05: 7.2244 mm tip error (> 4.2 mm) on the oblique rim D16 dart [-139.70, -78.43] mm.",
+  "hypothesized_causes": "Under 55-60 deg oblique viewing without cast shadows (360-deg LED ring illumination), tight 3-dart clusters (visit_01 in S5/T20 and visit_04 in S7/T7) exhibit both mutual barrel/flight occlusion across two of the three cameras and 10-35 deg mid-air collision kinks between the embedded steel needle and protruding tungsten barrel. Sequential occluder mask peeling truncated residual needle-base pixels on occluded darts, pulling the 2D/3D z = 0 hotspot centroid 5.1-7.2 mm along the dominant unoccluded viewing ray\u2014enough on visit_04 to cross the raised 107.0 mm treble spider wire from T7 into outer S7.",
+  "failure_attribution": "Genuine multi-view 3D parallax, barrel-occlusion, and wire-boundary metric localization failure (valid_format = true, 5/8 visits exact, 21/24 tips <= 4.2 mm, 23/24 beds exact, reward = 0): missed visit_04 both metrically (5.10 mm > 4.2 mm) and discretely (misclassifying T7 as S7 across the 107.0 mm treble wire -> total 21 vs 35), plus metric tip errors > 4.2 mm on occluded/foreshortened darts in visit_01 (5.93 mm) and visit_05 (7.22 mm)."
+}
