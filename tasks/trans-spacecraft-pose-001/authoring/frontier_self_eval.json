@@ -1,0 +1,122 @@
+{
+  "task_id": "vle/trans-spacecraft-pose-001",
+  "model": "Gemini Carbon (High)",
+  "execution_environment": {
+    "airgapped": true,
+    "web_search": 0,
+    "docker_network": "none",
+    "workspace_isolation": "Strictly isolated /workspace containing only environment/assets/ (12 stripped 1920x1200 PNG views, camera.json, navigation_prior.json) and instruction.md; zero access to tests/, solution/, or external network."
+  },
+  "outcome": {
+    "reward": 0,
+    "valid_format": true,
+    "continuous_score": 0.958333,
+    "match_passes": "6 / 6",
+    "motion_passes": "6 / 6",
+    "range_passes": "6 / 6",
+    "rotation_passes": "5 / 6"
+  },
+  "prediction": {
+    "maneuvers": {
+      "ref_01": {
+        "matched_target": "target_D",
+        "relative_rotation_deg": 10.5275,
+        "target_range_m": 3.0463,
+        "radial_motion": "approaching"
+      },
+      "ref_02": {
+        "matched_target": "target_F",
+        "relative_rotation_deg": 4.0939,
+        "target_range_m": 3.055,
+        "radial_motion": "receding"
+      },
+      "ref_03": {
+        "matched_target": "target_B",
+        "relative_rotation_deg": 6.5019,
+        "target_range_m": 3.3592,
+        "radial_motion": "approaching"
+      },
+      "ref_04": {
+        "matched_target": "target_E",
+        "relative_rotation_deg": 12.3416,
+        "target_range_m": 3.7545,
+        "radial_motion": "receding"
+      },
+      "ref_05": {
+        "matched_target": "target_A",
+        "relative_rotation_deg": 18.9845,
+        "target_range_m": 3.085,
+        "radial_motion": "approaching"
+      },
+      "ref_06": {
+        "matched_target": "target_C",
+        "relative_rotation_deg": 10.2908,
+        "target_range_m": 4.1019,
+        "radial_motion": "receding"
+      }
+    }
+  },
+  "verifier_report": {
+    "task": "vle/trans-spacecraft-pose-001",
+    "valid_format": true,
+    "match_passes": 6,
+    "motion_passes": 6,
+    "rotation_passes": 5,
+    "range_passes": 6,
+    "per_reference": {
+      "ref_01": {
+        "match_ok": true,
+        "motion_ok": true,
+        "rot_abs_err_deg": 0.0034,
+        "rotation_ok": true,
+        "range_abs_err_m": 0.0158,
+        "range_ok": true
+      },
+      "ref_02": {
+        "match_ok": true,
+        "motion_ok": true,
+        "rot_abs_err_deg": 5.7557,
+        "rotation_ok": false,
+        "range_abs_err_m": 0.0113,
+        "range_ok": true
+      },
+      "ref_03": {
+        "match_ok": true,
+        "motion_ok": true,
+        "rot_abs_err_deg": 1.3619,
+        "rotation_ok": true,
+        "range_abs_err_m": 0.0967,
+        "range_ok": true
+      },
+      "ref_04": {
+        "match_ok": true,
+        "motion_ok": true,
+        "rot_abs_err_deg": 0.0367,
+        "rotation_ok": true,
+        "range_abs_err_m": 0.0515,
+        "range_ok": true
+      },
+      "ref_05": {
+        "match_ok": true,
+        "motion_ok": true,
+        "rot_abs_err_deg": 0.253,
+        "rotation_ok": true,
+        "range_abs_err_m": 0.0183,
+        "range_ok": true
+      },
+      "ref_06": {
+        "match_ok": true,
+        "motion_ok": true,
+        "rot_abs_err_deg": 0.3247,
+        "rotation_ok": true,
+        "range_abs_err_m": 0.037,
+        "range_ok": true
+      }
+    },
+    "continuous_score": 0.958333,
+    "passed": false,
+    "reward": 0,
+    "error": null
+  },
+  "failure_attribution": "Genuine 3D geometric & photometric reasoning failure (zero formatting, schema, or timeout issues): the agent implemented lens undistortion, RootSIFT + USAC_MAGSAC matching, two-pass pyramidal Lucas-Kanade tracking, and two-stage float64 Huber L-BFGS bundle adjustment, recovering all 6/6 bijective pairs, all 6/6 radial motion signs, all 6/6 metric target ranges (<= 0.097 m error), and 5/6 relative 3D rotations (< 1.37 deg error). However, on the sunlamp-lit near-coplanar white-wall pair ref_02 -> target_F (GT 9.8496 deg), moving collimator sunlamp cast shadows across the glossy white panel combined with planar homography decomposition dual-branch ambiguity (~4.1 deg vs ~9.85 deg) caused the solver to lock onto the spurious 4.0939 deg branch (5.7557 deg error > 4.0 deg tolerance), resulting in reward = 0."
+}

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from decimal import Decimal, InvalidOperation
 import json
 import math
 import sys
@@ -35,8 +36,19 @@ def unique_object_fields(pairs):
     return result
 
 
-def is_finite_number(val) -> bool:
-    return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(float(val))
+def parse_finite_decimal(val) -> Decimal | None:
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        return None
+    try:
+        fval = float(val)
+        if not math.isfinite(fval):
+            return None
+        dval = Decimal(str(val))
+        if not dval.is_finite():
+            return None
+        return dval
+    except (OverflowError, ValueError, InvalidOperation):
+        return None
 
 
 def main() -> int:
@@ -50,8 +62,8 @@ def main() -> int:
     gt = json.loads(args.gt.read_text(encoding="utf-8"))
     gt_maneuvers = gt["maneuvers"]
     tol = gt["tolerances"]
-    rot_tol = float(tol["rotation_abs_deg"])
-    range_tol = float(tol["range_abs_m"])
+    rot_tol_dec = Decimal(str(tol["rotation_abs_deg"]))
+    range_tol_dec = Decimal(str(tol["range_abs_m"]))
 
     report = {
         "task": "vle/trans-spacecraft-pose-001",
@@ -87,6 +99,7 @@ def main() -> int:
             else:
                 schema_ok = True
                 seen_targets = []
+                parsed_nums: dict[str, tuple[Decimal, Decimal]] = {}
                 for rid in EXPECTED_REFS:
                     entry = pred["maneuvers"][rid]
                     if not isinstance(entry, dict) or set(entry.keys()) != EXPECTED_ENTRY_FIELDS:
@@ -103,13 +116,13 @@ def main() -> int:
                         report["error"] = f"{rid} radial_motion must be in {sorted(VALID_MOTIONS)}"
                         schema_ok = False
                         break
-                    if not (
-                        is_finite_number(entry["relative_rotation_deg"])
-                        and is_finite_number(entry["target_range_m"])
-                    ):
+                    rot_dec = parse_finite_decimal(entry["relative_rotation_deg"])
+                    rng_dec = parse_finite_decimal(entry["target_range_m"])
+                    if rot_dec is None or rng_dec is None:
                         report["error"] = f"{rid} relative_rotation_deg and target_range_m must be finite numbers"
                         schema_ok = False
                         break
+                    parsed_nums[rid] = (rot_dec, rng_dec)
 
                 if schema_ok and set(seen_targets) != set(EXPECTED_TARGETS):
                     report["error"] = f"matched_target values must form a duplicate-free bijection over {EXPECTED_TARGETS}"
@@ -125,14 +138,15 @@ def main() -> int:
                     for rid in EXPECTED_REFS:
                         pe = pred["maneuvers"][rid]
                         ge = gt_maneuvers[rid]
+                        rot_dec, rng_dec = parsed_nums[rid]
                         m_ok = pe["matched_target"] == ge["matched_target"]
                         mot_ok = pe["radial_motion"] == ge["radial_motion"]
-                        rot_err = abs(float(pe["relative_rotation_deg"]) - float(ge["relative_rotation_deg"]))
-                        rng_err = abs(float(pe["target_range_m"]) - float(ge["target_range_m"]))
+                        rot_err_dec = abs(rot_dec - Decimal(str(ge["relative_rotation_deg"])))
+                        rng_err_dec = abs(rng_dec - Decimal(str(ge["target_range_m"])))
 
-                        # Inclusive thresholds applied BEFORE diagnostic rounding
-                        r_ok = rot_err <= rot_tol
-                        d_ok = rng_err <= range_tol
+                        # Exact decimal inclusive boundary comparisons (no binary float drift)
+                        r_ok = rot_err_dec <= rot_tol_dec
+                        d_ok = rng_err_dec <= range_tol_dec
 
                         match_ok_cnt += int(m_ok)
                         mot_ok_cnt += int(mot_ok)
@@ -142,9 +156,9 @@ def main() -> int:
                         report["per_reference"][rid] = {
                             "match_ok": m_ok,
                             "motion_ok": mot_ok,
-                            "rot_abs_err_deg": round(rot_err, 6),
+                            "rot_abs_err_deg": round(float(rot_err_dec), 6),
                             "rotation_ok": r_ok,
-                            "range_abs_err_m": round(rng_err, 6),
+                            "range_abs_err_m": round(float(rng_err_dec), 6),
                             "range_ok": d_ok,
                         }
 

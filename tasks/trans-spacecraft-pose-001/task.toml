@@ -13,7 +13,7 @@ keywords = ["vle", "superhuman-vision", "aerospace", "spacecraft-pose", "epipola
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D06 Transportation & Aerospace"
-capability = "II. Hyper-Capacity"
+capability = "III. Super-Decoding"
 modality = "multi_image"
 source_platform = "zenodo"
 source_id = "10.25740/wv398fc4383"
