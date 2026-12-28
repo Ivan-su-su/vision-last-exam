@@ -13,7 +13,7 @@ keywords = ["vle", "superhuman-vision", "thermal-infrared", "lwir", "uav", "ego-
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D06 Transportation & Aerospace"
-capability = "II. Hyper-Capacity"
+capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "huggingface"
 source_id = "marviiinnn123/DARTS-thermal"

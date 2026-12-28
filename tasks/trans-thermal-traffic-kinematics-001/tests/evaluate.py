@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from decimal import Decimal, InvalidOperation
 import json
 import math
 import sys
@@ -30,8 +31,19 @@ def unique_object_fields(pairs):
     return result
 
 
-def is_finite_number(val) -> bool:
-    return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(float(val))
+def parse_finite_decimal(val) -> Decimal | None:
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        return None
+    try:
+        fval = float(val)
+        if not math.isfinite(fval):
+            return None
+        dval = Decimal(str(val))
+        if not dval.is_finite():
+            return None
+        return dval
+    except (OverflowError, ValueError, InvalidOperation):
+        return None
 
 
 def main() -> int:
@@ -46,8 +58,8 @@ def main() -> int:
     gt_clips = gt["clips"]
     gt_order = gt["ascending_speed_order"]
     tol = gt["tolerances"]
-    drone_tol = float(tol["drone_speed_abs_kmh"])
-    traffic_tol = float(tol["traffic_speed_abs_kmh"])
+    drone_tol_dec = Decimal(str(tol["drone_speed_abs_kmh"]))
+    traffic_tol_dec = Decimal(str(tol["traffic_speed_abs_kmh"]))
 
     report = {
         "task": "vle/trans-thermal-traffic-kinematics-001",
@@ -87,13 +99,16 @@ def main() -> int:
                 report["error"] = f"'ascending_speed_order' must be a duplicate-free permutation of {EXPECTED_CLIPS}"
             else:
                 schema_ok = True
+                parsed_speeds: dict[str, tuple[Decimal, Decimal]] = {}
                 for cid in EXPECTED_CLIPS:
                     entry = pred["clips"][cid]
                     if not isinstance(entry, dict) or set(entry.keys()) != EXPECTED_ENTRY_FIELDS:
                         report["error"] = f"{cid} must have exact keys {sorted(EXPECTED_ENTRY_FIELDS)}"
                         schema_ok = False
                         break
-                    if not (is_finite_number(entry["drone_speed_kmh"]) and is_finite_number(entry["traffic_ground_speed_kmh"])):
+                    d_dec = parse_finite_decimal(entry["drone_speed_kmh"])
+                    t_dec = parse_finite_decimal(entry["traffic_ground_speed_kmh"])
+                    if d_dec is None or t_dec is None:
                         report["error"] = f"{cid} speeds must be finite numbers"
                         schema_ok = False
                         break
@@ -105,6 +120,7 @@ def main() -> int:
                         report["error"] = f"{cid} regime must be in {sorted(VALID_REGIMES)}"
                         schema_ok = False
                         break
+                    parsed_speeds[cid] = (d_dec, t_dec)
 
                 if schema_ok:
                     report["valid_format"] = True
@@ -112,10 +128,11 @@ def main() -> int:
                     for cid in EXPECTED_CLIPS:
                         pe = pred["clips"][cid]
                         ge = gt_clips[cid]
-                        d_err = abs(float(pe["drone_speed_kmh"]) - float(ge["drone_speed_kmh"]))
-                        t_err = abs(float(pe["traffic_ground_speed_kmh"]) - float(ge["traffic_ground_speed_kmh"]))
-                        d_ok = d_err <= drone_tol
-                        t_ok = t_err <= traffic_tol
+                        d_dec, t_dec = parsed_speeds[cid]
+                        d_err_dec = abs(d_dec - Decimal(str(ge["drone_speed_kmh"])))
+                        t_err_dec = abs(t_dec - Decimal(str(ge["traffic_ground_speed_kmh"])))
+                        d_ok = d_err_dec <= drone_tol_dec
+                        t_ok = t_err_dec <= traffic_tol_dec
                         dir_ok = pe["traffic_direction"] == ge["traffic_direction"]
                         reg_ok = pe["regime"] == ge["regime"]
                         d_cnt += int(d_ok)
@@ -123,9 +140,9 @@ def main() -> int:
                         dir_cnt += int(dir_ok)
                         reg_cnt += int(reg_ok)
                         report["per_clip"][cid] = {
-                            "drone_err_kmh": round(d_err, 6),
+                            "drone_err_kmh": round(float(d_err_dec), 6),
                             "drone_ok": d_ok,
-                            "traffic_err_kmh": round(t_err, 6),
+                            "traffic_err_kmh": round(float(t_err_dec), 6),
                             "traffic_ok": t_ok,
                             "direction_ok": dir_ok,
                             "regime_ok": reg_ok,
