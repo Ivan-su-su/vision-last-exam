@@ -7,7 +7,7 @@ artifacts = [
 [task]
 name = "vle/trans-thermal-traffic-kinematics-001"
 version = "0.1.0"
-description = "Airborne LWIR thermal drone ego-motion compensation and ground-referenced highway carriageway speed, flow direction, and congestion regime recovery across 6 silent infrared freeway clips (DARTS-thermal)"
+description = "Perspective-consistent airborne LWIR thermal drone ego-motion compensation and physical-vehicle Edie space-mean, fastest, and slowest highway speed recovery across 12 silent infrared freeway clips (DARTS-thermal)"
 keywords = ["vle", "superhuman-vision", "thermal-infrared", "lwir", "uav", "ego-motion", "traffic-kinematics", "highway", "D06", "transportation"]
 
 [metadata]
@@ -23,7 +23,7 @@ audio_removed = true
 video_resolution = "640x512"
 video_fps = 25
 video_duration_sec = 6.0
-reward_rule = "binary pass/fail {0, 1}: 1 iff all 6/6 clips recover signed airborne drone ego-speed (<=4.0 km/h), ground-referenced traffic speed (<=6.0 km/h), exact traffic direction, exact traffic regime, and exact 6-clip ascending traffic speed order"
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 12/12 clips recover carriageway-depth airborne drone ego-speed (<=2.0 km/h), physical-vehicle Edie space-mean speed (<=3.2 km/h), fastest and slowest physical vehicle speeds (<=4.0 km/h), exact traffic direction, exact regime, and exact fastest_clip (73 simultaneous checks)"
 
 [agent]
 timeout_sec = 7200

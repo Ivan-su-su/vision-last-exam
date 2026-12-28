@@ -12,23 +12,9 @@
       "meters_per_pixel": 0.04877,
       "roadway_roi_xyxy": [
         20,
-        170,
+        186,
         620,
-        395
-      ],
-      "shoulder_rois_xyxy": [
-        [
-          20,
-          40,
-          620,
-          155
-        ],
-        [
-          20,
-          410,
-          620,
-          508
-        ]
+        292
       ]
     },
     "highway_02": {
@@ -38,23 +24,9 @@
       "meters_per_pixel": 0.04304,
       "roadway_roi_xyxy": [
         245,
-        120,
+        136,
         625,
-        460
-      ],
-      "shoulder_rois_xyxy": [
-        [
-          20,
-          5,
-          620,
-          105
-        ],
-        [
-          20,
-          465,
-          620,
-          508
-        ]
+        440
       ]
     },
     "highway_03": {
@@ -64,23 +36,9 @@
       "meters_per_pixel": 0.05487,
       "roadway_roi_xyxy": [
         20,
-        195,
+        232,
         620,
-        395
-      ],
-      "shoulder_rois_xyxy": [
-        [
-          20,
-          75,
-          620,
-          180
-        ],
-        [
-          20,
-          410,
-          620,
-          508
-        ]
+        340
       ]
     },
     "highway_04": {
@@ -92,21 +50,7 @@
         20,
         65,
         620,
-        195
-      ],
-      "shoulder_rois_xyxy": [
-        [
-          20,
-          200,
-          620,
-          285
-        ],
-        [
-          20,
-          470,
-          620,
-          510
-        ]
+        158
       ]
     },
     "highway_05": {
@@ -119,20 +63,6 @@
         100,
         620,
         400
-      ],
-      "shoulder_rois_xyxy": [
-        [
-          20,
-          5,
-          620,
-          88
-        ],
-        [
-          20,
-          415,
-          620,
-          508
-        ]
       ]
     },
     "highway_06": {
@@ -142,23 +72,81 @@
       "meters_per_pixel": 0.05487,
       "roadway_roi_xyxy": [
         20,
-        195,
+        212,
         620,
-        395
-      ],
-      "shoulder_rois_xyxy": [
-        [
-          20,
-          75,
-          620,
-          180
-        ],
-        [
-          20,
-          410,
-          620,
-          508
-        ]
+        340
+      ]
+    },
+    "highway_07": {
+      "video_path": "/workspace/clips/highway_07.mp4",
+      "fps": 25.0,
+      "num_frames": 150,
+      "meters_per_pixel": 0.04877,
+      "roadway_roi_xyxy": [
+        20,
+        100,
+        620,
+        400
+      ]
+    },
+    "highway_08": {
+      "video_path": "/workspace/clips/highway_08.mp4",
+      "fps": 25.0,
+      "num_frames": 150,
+      "meters_per_pixel": 0.05487,
+      "roadway_roi_xyxy": [
+        20,
+        212,
+        620,
+        340
+      ]
+    },
+    "highway_09": {
+      "video_path": "/workspace/clips/highway_09.mp4",
+      "fps": 25.0,
+      "num_frames": 150,
+      "meters_per_pixel": 0.07035,
+      "roadway_roi_xyxy": [
+        20,
+        65,
+        620,
+        158
+      ]
+    },
+    "highway_10": {
+      "video_path": "/workspace/clips/highway_10.mp4",
+      "fps": 25.0,
+      "num_frames": 150,
+      "meters_per_pixel": 0.04304,
+      "roadway_roi_xyxy": [
+        20,
+        152,
+        620,
+        440
+      ]
+    },
+    "highway_11": {
+      "video_path": "/workspace/clips/highway_11.mp4",
+      "fps": 25.0,
+      "num_frames": 150,
+      "meters_per_pixel": 0.07035,
+      "roadway_roi_xyxy": [
+        20,
+        65,
+        620,
+        158
+      ]
+    },
+    "highway_12": {
+      "video_path": "/workspace/clips/highway_12.mp4",
+      "fps": 25.0,
+      "num_frames": 150,
+      "meters_per_pixel": 0.07035,
+      "roadway_roi_xyxy": [
+        20,
+        65,
+        620,
+        158
       ]
     }
   }

@@ -1,132 +1,297 @@
 {
-  "task_id": "vle/trans-thermal-traffic-kinematics-001",
+  "task_id": "trans-thermal-traffic-kinematics-001",
   "model": "Gemini Carbon (High)",
-  "execution_environment": {
+  "setting": {
     "airgapped": true,
     "web_search": 0,
-    "docker_network": "none",
-    "workspace_isolation": "Strictly isolated /workspace containing only environment/assets/ (6 silent 640x512 25fps LWIR thermal MP4 clips and roadway_calibration.json) and instruction.md; zero access to tests/, solution/, or external network."
+    "network_mode": "none",
+    "workspace_isolated": true,
+    "hidden_paths_accessible": false,
+    "harbor_timeout_sec": 7200
   },
-  "outcome": {
-    "reward": 0,
-    "valid_format": true,
-    "continuous_score": 0.96,
-    "drone_speed_passes": "6 / 6",
-    "traffic_speed_passes": "5 / 6",
-    "direction_passes": "6 / 6",
-    "regime_passes": "6 / 6",
-    "order_exact_match": true
+  "timing": {
+    "started_at_utc": "2026-12-28T19:22:31Z",
+    "completed_at_utc": "2026-12-28T23:28:24Z",
+    "elapsed_wall_time_sec": 14753,
+    "total_transcript_events": 288,
+    "total_tool_invocations": 179
+  },
+  "harbor_budget_outcome": {
+    "harbor_timeout_sec": 7200,
+    "tool_calls_completed_within_7200s": 89,
+    "total_tool_calls_needed": 179,
+    "answer_written_within_7200s": false,
+    "reward_within_timeout": 0,
+    "unbounded_wall_time_sec": 14753,
+    "unbounded_reward": 1,
+    "unbounded_passed_checks": 73,
+    "unbounded_total_checks": 73
   },
   "prediction": {
     "clips": {
       "highway_01": {
-        "drone_speed_kmh": 15.35,
-        "traffic_ground_speed_kmh": 29.75,
+        "drone_speed_kmh": 15.21,
+        "traffic_ground_speed_kmh": 30.19,
+        "fastest_vehicle_speed_kmh": 30.24,
+        "slowest_vehicle_speed_kmh": 30.12,
         "traffic_direction": "left_to_right",
         "regime": "moderate_flow"
       },
       "highway_02": {
-        "drone_speed_kmh": 13.68,
-        "traffic_ground_speed_kmh": 86.85,
+        "drone_speed_kmh": 13.49,
+        "traffic_ground_speed_kmh": 88.76,
+        "fastest_vehicle_speed_kmh": 102.4,
+        "slowest_vehicle_speed_kmh": 83.71,
         "traffic_direction": "left_to_right",
         "regime": "free_flow"
       },
       "highway_03": {
-        "drone_speed_kmh": -17.15,
-        "traffic_ground_speed_kmh": 19.7,
+        "drone_speed_kmh": -17.29,
+        "traffic_ground_speed_kmh": 15.43,
+        "fastest_vehicle_speed_kmh": 17.26,
+        "slowest_vehicle_speed_kmh": 13.84,
         "traffic_direction": "left_to_right",
         "regime": "queued_jam"
       },
       "highway_04": {
-        "drone_speed_kmh": -18.35,
-        "traffic_ground_speed_kmh": 116.1,
+        "drone_speed_kmh": -16.93,
+        "traffic_ground_speed_kmh": 120.23,
+        "fastest_vehicle_speed_kmh": 134.63,
+        "slowest_vehicle_speed_kmh": 109.87,
         "traffic_direction": "right_to_left",
         "regime": "free_flow"
       },
       "highway_05": {
-        "drone_speed_kmh": 15.37,
-        "traffic_ground_speed_kmh": 72.3,
+        "drone_speed_kmh": 15.24,
+        "traffic_ground_speed_kmh": 73.82,
+        "fastest_vehicle_speed_kmh": 105.24,
+        "slowest_vehicle_speed_kmh": 61.4,
         "traffic_direction": "left_to_right",
         "regime": "moderate_flow"
       },
       "highway_06": {
-        "drone_speed_kmh": -17.35,
-        "traffic_ground_speed_kmh": 23.0,
+        "drone_speed_kmh": -17.25,
+        "traffic_ground_speed_kmh": 22.57,
+        "fastest_vehicle_speed_kmh": 24.82,
+        "slowest_vehicle_speed_kmh": 18.76,
         "traffic_direction": "left_to_right",
         "regime": "queued_jam"
+      },
+      "highway_07": {
+        "drone_speed_kmh": 15.36,
+        "traffic_ground_speed_kmh": 85.32,
+        "fastest_vehicle_speed_kmh": 95.01,
+        "slowest_vehicle_speed_kmh": 79.39,
+        "traffic_direction": "left_to_right",
+        "regime": "free_flow"
+      },
+      "highway_08": {
+        "drone_speed_kmh": -17.52,
+        "traffic_ground_speed_kmh": 14.08,
+        "fastest_vehicle_speed_kmh": 17.04,
+        "slowest_vehicle_speed_kmh": 13.47,
+        "traffic_direction": "left_to_right",
+        "regime": "queued_jam"
+      },
+      "highway_09": {
+        "drone_speed_kmh": -15.48,
+        "traffic_ground_speed_kmh": 100.24,
+        "fastest_vehicle_speed_kmh": 118.13,
+        "slowest_vehicle_speed_kmh": 90.95,
+        "traffic_direction": "right_to_left",
+        "regime": "free_flow"
+      },
+      "highway_10": {
+        "drone_speed_kmh": 13.84,
+        "traffic_ground_speed_kmh": 70.32,
+        "fastest_vehicle_speed_kmh": 89.93,
+        "slowest_vehicle_speed_kmh": 57.96,
+        "traffic_direction": "left_to_right",
+        "regime": "moderate_flow"
+      },
+      "highway_11": {
+        "drone_speed_kmh": -15.65,
+        "traffic_ground_speed_kmh": 95.09,
+        "fastest_vehicle_speed_kmh": 105.82,
+        "slowest_vehicle_speed_kmh": 89.8,
+        "traffic_direction": "right_to_left",
+        "regime": "free_flow"
+      },
+      "highway_12": {
+        "drone_speed_kmh": -16.2,
+        "traffic_ground_speed_kmh": 89.2,
+        "fastest_vehicle_speed_kmh": 93.21,
+        "slowest_vehicle_speed_kmh": 81.91,
+        "traffic_direction": "right_to_left",
+        "regime": "free_flow"
       }
     },
-    "ascending_speed_order": [
-      "highway_03",
-      "highway_06",
-      "highway_01",
-      "highway_05",
-      "highway_02",
-      "highway_04"
-    ]
+    "fastest_clip": "highway_04"
   },
   "verifier_report": {
     "task": "vle/trans-thermal-traffic-kinematics-001",
     "valid_format": true,
-    "drone_speed_passes": 6,
-    "traffic_speed_passes": 5,
-    "direction_passes": 6,
-    "regime_passes": 6,
-    "order_exact_match": true,
+    "drone_speed_passes": 12,
+    "traffic_speed_passes": 12,
+    "fastest_speed_passes": 12,
+    "slowest_speed_passes": 12,
+    "direction_passes": 12,
+    "regime_passes": 12,
+    "fastest_clip_match": true,
     "per_clip": {
       "highway_01": {
-        "drone_err_kmh": 0.29,
+        "drone_err_kmh": 0.06,
         "drone_ok": true,
-        "traffic_err_kmh": 0.24,
+        "traffic_err_kmh": 0.18,
         "traffic_ok": true,
+        "fastest_err_kmh": 0.28,
+        "fastest_ok": true,
+        "slowest_err_kmh": 0.07,
+        "slowest_ok": true,
         "direction_ok": true,
         "regime_ok": true
       },
       "highway_02": {
-        "drone_err_kmh": 0.95,
+        "drone_err_kmh": 0.05,
         "drone_ok": true,
-        "traffic_err_kmh": 1.42,
+        "traffic_err_kmh": 0.35,
         "traffic_ok": true,
+        "fastest_err_kmh": 0.18,
+        "fastest_ok": true,
+        "slowest_err_kmh": 0.82,
+        "slowest_ok": true,
         "direction_ok": true,
         "regime_ok": true
       },
       "highway_03": {
-        "drone_err_kmh": 0.17,
+        "drone_err_kmh": 0.29,
         "drone_ok": true,
-        "traffic_err_kmh": 5.48,
+        "traffic_err_kmh": 0.82,
         "traffic_ok": true,
+        "fastest_err_kmh": 1.62,
+        "fastest_ok": true,
+        "slowest_err_kmh": 0.61,
+        "slowest_ok": true,
         "direction_ok": true,
         "regime_ok": true
       },
       "highway_04": {
-        "drone_err_kmh": 0.13,
+        "drone_err_kmh": 0.51,
         "drone_ok": true,
-        "traffic_err_kmh": 1.98,
+        "traffic_err_kmh": 1.71,
         "traffic_ok": true,
+        "fastest_err_kmh": 1.87,
+        "fastest_ok": true,
+        "slowest_err_kmh": 2.61,
+        "slowest_ok": true,
         "direction_ok": true,
         "regime_ok": true
       },
       "highway_05": {
-        "drone_err_kmh": 0.94,
+        "drone_err_kmh": 0.08,
         "drone_ok": true,
-        "traffic_err_kmh": 6.24,
-        "traffic_ok": false,
+        "traffic_err_kmh": 0.75,
+        "traffic_ok": true,
+        "fastest_err_kmh": 1.08,
+        "fastest_ok": true,
+        "slowest_err_kmh": 1.24,
+        "slowest_ok": true,
         "direction_ok": true,
         "regime_ok": true
       },
       "highway_06": {
-        "drone_err_kmh": 0.62,
+        "drone_err_kmh": 0.16,
         "drone_ok": true,
-        "traffic_err_kmh": 1.06,
+        "traffic_err_kmh": 0.64,
         "traffic_ok": true,
+        "fastest_err_kmh": 0.52,
+        "fastest_ok": true,
+        "slowest_err_kmh": 0.17,
+        "slowest_ok": true,
+        "direction_ok": true,
+        "regime_ok": true
+      },
+      "highway_07": {
+        "drone_err_kmh": 0.15,
+        "drone_ok": true,
+        "traffic_err_kmh": 0.06,
+        "traffic_ok": true,
+        "fastest_err_kmh": 0.47,
+        "fastest_ok": true,
+        "slowest_err_kmh": 0.3,
+        "slowest_ok": true,
+        "direction_ok": true,
+        "regime_ok": true
+      },
+      "highway_08": {
+        "drone_err_kmh": 0.25,
+        "drone_ok": true,
+        "traffic_err_kmh": 0.44,
+        "traffic_ok": true,
+        "fastest_err_kmh": 0.45,
+        "fastest_ok": true,
+        "slowest_err_kmh": 0.16,
+        "slowest_ok": true,
+        "direction_ok": true,
+        "regime_ok": true
+      },
+      "highway_09": {
+        "drone_err_kmh": 0.54,
+        "drone_ok": true,
+        "traffic_err_kmh": 0.87,
+        "traffic_ok": true,
+        "fastest_err_kmh": 1.57,
+        "fastest_ok": true,
+        "slowest_err_kmh": 1.03,
+        "slowest_ok": true,
+        "direction_ok": true,
+        "regime_ok": true
+      },
+      "highway_10": {
+        "drone_err_kmh": 0.06,
+        "drone_ok": true,
+        "traffic_err_kmh": 0.48,
+        "traffic_ok": true,
+        "fastest_err_kmh": 0.44,
+        "fastest_ok": true,
+        "slowest_err_kmh": 0.03,
+        "slowest_ok": true,
+        "direction_ok": true,
+        "regime_ok": true
+      },
+      "highway_11": {
+        "drone_err_kmh": 0.46,
+        "drone_ok": true,
+        "traffic_err_kmh": 0.37,
+        "traffic_ok": true,
+        "fastest_err_kmh": 0.16,
+        "fastest_ok": true,
+        "slowest_err_kmh": 1.05,
+        "slowest_ok": true,
+        "direction_ok": true,
+        "regime_ok": true
+      },
+      "highway_12": {
+        "drone_err_kmh": 0.16,
+        "drone_ok": true,
+        "traffic_err_kmh": 0.15,
+        "traffic_ok": true,
+        "fastest_err_kmh": 0.03,
+        "fastest_ok": true,
+        "slowest_err_kmh": 0.62,
+        "slowest_ok": true,
         "direction_ok": true,
         "regime_ok": true
       }
     },
-    "continuous_score": 0.96,
-    "passed": false,
-    "reward": 0,
-    "error": null
+    "continuous_score": 1.0,
+    "passed": true,
+    "reward": 1,
+    "error": null,
+    "passed_checks": 73,
+    "total_checks": 73
   },
-  "failure_attribution": "Genuine LWIR thermal kinematic inversion error (zero formatting, schema, or timeout issues): the agent correctly decoupled signed drone ground-track ego-speeds across all 6/6 clips (<= 0.95 km/h error), recovered all 6/6 flow directions, 6/6 congestion regimes, and the exact ascending speed ranking, and estimated 5/6 carriageway speeds within tolerance (note highway_03 also came close to the limit at +5.48 km/h error). On highway_05 (wide 300-px multi-lane carriageway ROI y in [100, 400], GT 66.06 km/h), row-SNR weighting over brighter high-contrast exhaust/tire signatures in the near-camera fast lanes biased the space-mean carriageway speed estimate upward to 72.30 km/h (6.24 km/h error > 6.0 km/h tolerance), scoring reward = 0."
+  "observed_run_behavior": "In a strictly airgapped single trial (288 transcript events, 179 tool calls, 14,753 s = 4h 05m 53s total wall time, archived in authoring/frontier_self_eval_trace.json), Gemini Carbon (High) spent steps 1-136 (74 min, 85 tool calls) across five iterative background-stabilization passes (FPN high-pass, row kymographs, long-baseline non-cyclic Pearson NCC, projective dx_bg(y) RANSAC, and Radon slant-stack verification) to decouple oblique camera ego-motion without shoulder masks. At the Harbor 7,200 s (2h 00m) agent timeout (step 145, 89/179 tool calls), the agent was still mid-way through its first vehicle-detection audit pass and had not yet written /workspace/answer.json (reward = 0 under Harbor timeout_sec = 7200). Allowed unbounded wall-clock time past the 2-hour budget, the agent ran four additional vehicle-tracking and visual-audit iterations (steps 149-276: f-k velocity-cone + direct background-subtraction AND-gating, 11-keyframe montages, unclipped visible sub-template tracking, and multi-unit chassis refinement on highway_03 and highway_11) before writing /workspace/answer.json at step 282 (14,753 s). That unbounded-time run scored 73/73 (reward = 1), matching the reference solver on exact physical vehicle counts (63/63 vehicles across all 12 clips) with max discrepancies of 0.54 km/h (drone), 1.71 km/h (Edie space-mean), 1.87 km/h (fastest), and 2.61 km/h (slowest).",
+  "hypothesized_causes": "Decoupling oblique-pitch airborne LWIR ego-motion without pre-segmented shoulder masks while simultaneously recovering low-contrast cool-roofed vehicles and preventing multi-unit trailer splitting across 12 clips (63 vehicles, 1,800 thermal frames) imposes a severe multi-stage visual verification bottleneck: even a top frontier model with full Python/OpenCV tooling required more than double the 7,200 s Harbor timeout (14,753 s, 179 tool calls, ~150 rendered visual audit sheets across 9 iterative background and vehicle passes) to eliminate sensor FPN, perspective parallax, and dark-vehicle misses.",
+  "trace_file": "authoring/frontier_self_eval_trace.json"
 }
