@@ -1,0 +1,11 @@
+Task: med-metaphase-karyotype-001 (Vision's Last Exam)
+
+Source Dataset Attribution:
+- Title: CRCN-NE Metaphase Dataset
+- Creators / Institution: Centro Regional de Ciencias Nucleares do Nordeste (CRCN-NE), Recife, Brazil
+- Platform & Persistent Identifier: Zenodo, DOI: 10.5281/zenodo.15061709 (https://zenodo.org/records/15061709)
+- License: Creative Commons Attribution 4.0 International (CC-BY-4.0, https://creativecommons.org/licenses/by/4.0/)
+
+Modifications Performed for Benchmark Packaging:
+1. Selected 14 single-plate Giemsa-banded human peripheral-blood lymphocyte metaphase micrographs (images/{146,58,141,35,330,499,212,400,192,255,297,299,5,126}.png) paired with expert cytogeneticist chromosome bounding-box annotations (labels/{146,58,141,35,330,499,212,400,192,255,297,299,5,126}.txt).
+2. Extracted centered 1280x1280 RGB crops enclosing 100% of annotated metaphase chromosomes with >= 45.7 px border clearance on all four edges, anonymized filenames to spread_01.png through spread_14.png in shuffled order, and stripped all PNG ancillary metadata chunks.

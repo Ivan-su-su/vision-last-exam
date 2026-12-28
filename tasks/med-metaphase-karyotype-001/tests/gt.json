@@ -1,0 +1,91 @@
+{
+  "spreads": {
+    "spread_01": {
+      "chromosome_count": 46,
+      "ploidy_class": "euploid"
+    },
+    "spread_02": {
+      "chromosome_count": 45,
+      "ploidy_class": "hypodiploid"
+    },
+    "spread_03": {
+      "chromosome_count": 53,
+      "ploidy_class": "hyperdiploid"
+    },
+    "spread_04": {
+      "chromosome_count": 46,
+      "ploidy_class": "euploid"
+    },
+    "spread_05": {
+      "chromosome_count": 43,
+      "ploidy_class": "hypodiploid"
+    },
+    "spread_06": {
+      "chromosome_count": 46,
+      "ploidy_class": "euploid"
+    },
+    "spread_07": {
+      "chromosome_count": 92,
+      "ploidy_class": "polyploid"
+    },
+    "spread_08": {
+      "chromosome_count": 45,
+      "ploidy_class": "hypodiploid"
+    },
+    "spread_09": {
+      "chromosome_count": 47,
+      "ploidy_class": "hyperdiploid"
+    },
+    "spread_10": {
+      "chromosome_count": 46,
+      "ploidy_class": "euploid"
+    },
+    "spread_11": {
+      "chromosome_count": 42,
+      "ploidy_class": "hypodiploid"
+    },
+    "spread_12": {
+      "chromosome_count": 62,
+      "ploidy_class": "hyperdiploid"
+    },
+    "spread_13": {
+      "chromosome_count": 44,
+      "ploidy_class": "hypodiploid"
+    },
+    "spread_14": {
+      "chromosome_count": 46,
+      "ploidy_class": "euploid"
+    }
+  },
+  "cohort_summary": {
+    "total_chromosomes": 703,
+    "mean_chromosomes_per_spread": 50.2143,
+    "class_counts": {
+      "hypodiploid": 5,
+      "euploid": 5,
+      "hyperdiploid": 3,
+      "polyploid": 1
+    },
+    "aneuploid_or_polyploid_spread_ids": [
+      "spread_02",
+      "spread_03",
+      "spread_05",
+      "spread_07",
+      "spread_08",
+      "spread_09",
+      "spread_11",
+      "spread_12",
+      "spread_13"
+    ],
+    "top_3_highest_count_spreads": [
+      "spread_07",
+      "spread_12",
+      "spread_03"
+    ]
+  },
+  "tolerances": {
+    "spread_chromosome_count_abs": 1,
+    "total_chromosomes_abs": 4,
+    "mean_chromosomes_per_spread_abs": "0.30"
+  }
+}

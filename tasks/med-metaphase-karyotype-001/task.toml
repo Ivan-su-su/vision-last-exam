@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/med-metaphase-karyotype-001"
+version = "0.1.0"
+description = "Count individual mitotic metaphase chromosomes across 14 Giemsa-banded human peripheral-blood lymphocyte whole-spread micrographs with dense chromatid crossings and interphase leukocyte-nucleus distractors, and determine per-spread ISCN numerical ploidy classification and cohort summary statistics."
+keywords = ["vle", "clinical-medicine", "cytogenetics", "karyotype", "metaphase", "giemsa", "aneuploidy", "hyper-capacity", "D02"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D02 Clinical Medicine"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+source_platform = "zenodo"
+source_id = "10.5281/zenodo.15061709"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 14
+image_resolution = "1280x1280"
+reward_rule = "binary pass/fail {0, 1}: 1 iff all 14 spread chromosome counts (|err|<=1) and exact ISCN ploidy classes plus cohort total (|err|<=4), mean (|err|<=0.30), class histogram, aneuploid/polyploid ID set, and top-3 highest-count spread order match ground truth"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
