@@ -1,0 +1,455 @@
+{
+  "task_id": "vle/trans-spacecraft-pose-001",
+  "model": "Gemini Carbon (High)",
+  "attempts_summary": {
+    "total_attempts_run": 1,
+    "notes": "Single unedited airgapped blind trial executed on the submitted 12-image workspace (web_search = 0, Docker --network=none, zero access to tests/ or solution/). No other attempts or retries were run."
+  },
+  "timing": {
+    "started_at_utc": "2026-12-28T06:05:25Z",
+    "completed_at_utc": "2026-12-28T06:40:28Z",
+    "elapsed_wall_time_sec": 2103,
+    "elapsed_wall_time_human": "35m03s",
+    "total_transcript_events": 89,
+    "total_tool_invocations": 48
+  },
+  "tool_calls": [
+    {
+      "step_index": 1,
+      "timestamp_utc": "2026-12-28T06:05:25Z",
+      "tool": "read_file",
+      "summary": "/workspace/../instruction.md"
+    },
+    {
+      "step_index": 1,
+      "timestamp_utc": "2026-12-28T06:05:25Z",
+      "tool": "run_command",
+      "summary": "List workspace files"
+    },
+    {
+      "step_index": 4,
+      "timestamp_utc": "2026-12-28T06:05:31Z",
+      "tool": "read_file",
+      "summary": "/workspace/navigation_prior.json"
+    },
+    {
+      "step_index": 4,
+      "timestamp_utc": "2026-12-28T06:05:31Z",
+      "tool": "run_command",
+      "summary": "Check available python packages in Docker"
+    },
+    {
+      "step_index": 7,
+      "timestamp_utc": "2026-12-28T06:05:41Z",
+      "tool": "read_file",
+      "summary": "/workspace/reference/ref_01.png"
+    },
+    {
+      "step_index": 7,
+      "timestamp_utc": "2026-12-28T06:05:41Z",
+      "tool": "read_file",
+      "summary": "/workspace/reference/ref_02.png"
+    },
+    {
+      "step_index": 7,
+      "timestamp_utc": "2026-12-28T06:05:41Z",
+      "tool": "read_file",
+      "summary": "/workspace/reference/ref_03.png"
+    },
+    {
+      "step_index": 7,
+      "timestamp_utc": "2026-12-28T06:05:41Z",
+      "tool": "read_file",
+      "summary": "/workspace/reference/ref_04.png"
+    },
+    {
+      "step_index": 7,
+      "timestamp_utc": "2026-12-28T06:05:41Z",
+      "tool": "read_file",
+      "summary": "/workspace/reference/ref_05.png"
+    },
+    {
+      "step_index": 7,
+      "timestamp_utc": "2026-12-28T06:05:41Z",
+      "tool": "read_file",
+      "summary": "/workspace/reference/ref_06.png"
+    },
+    {
+      "step_index": 7,
+      "timestamp_utc": "2026-12-28T06:05:41Z",
+      "tool": "run_command",
+      "summary": "Check Python packages in Docker container"
+    },
+    {
+      "step_index": 15,
+      "timestamp_utc": "2026-12-28T06:06:02Z",
+      "tool": "read_file",
+      "summary": "/workspace/targets/target_A.png"
+    },
+    {
+      "step_index": 15,
+      "timestamp_utc": "2026-12-28T06:06:02Z",
+      "tool": "read_file",
+      "summary": "/workspace/targets/target_B.png"
+    },
+    {
+      "step_index": 15,
+      "timestamp_utc": "2026-12-28T06:06:02Z",
+      "tool": "read_file",
+      "summary": "/workspace/targets/target_C.png"
+    },
+    {
+      "step_index": 15,
+      "timestamp_utc": "2026-12-28T06:06:02Z",
+      "tool": "read_file",
+      "summary": "/workspace/targets/target_D.png"
+    },
+    {
+      "step_index": 15,
+      "timestamp_utc": "2026-12-28T06:06:02Z",
+      "tool": "read_file",
+      "summary": "/workspace/targets/target_E.png"
+    },
+    {
+      "step_index": 15,
+      "timestamp_utc": "2026-12-28T06:06:02Z",
+      "tool": "read_file",
+      "summary": "/workspace/targets/target_F.png"
+    },
+    {
+      "step_index": 23,
+      "timestamp_utc": "2026-12-28T06:06:15Z",
+      "tool": "run_command",
+      "summary": "Run RootSIFT + MAGSAC Essential/Homography analysis"
+    },
+    {
+      "step_index": 25,
+      "timestamp_utc": "2026-12-28T06:07:56Z",
+      "tool": "run_command",
+      "summary": "Run foreground-masked RootSIFT Essential & Homography diagnostics"
+    },
+    {
+      "step_index": 27,
+      "timestamp_utc": "2026-12-28T06:08:42Z",
+      "tool": "run_command",
+      "summary": "Run foreground-masked RootSIFT Essential & Homography diagnostics"
+    },
+    {
+      "step_index": 31,
+      "timestamp_utc": "2026-12-28T06:10:22Z",
+      "tool": "run_command",
+      "summary": "Run cleaned RootSIFT matching and 3D homography/essential analysis"
+    },
+    {
+      "step_index": 35,
+      "timestamp_utc": "2026-12-28T06:13:21Z",
+      "tool": "run_command",
+      "summary": "Run strict 1-to-1 mutual-NN + Stage 2 guided 3D pose solver"
+    },
+    {
+      "step_index": 37,
+      "timestamp_utc": "2026-12-28T06:14:59Z",
+      "tool": "run_command",
+      "summary": "Run strict 1-to-1 mutual-NN + Stage 2 guided 3D pose solver"
+    },
+    {
+      "step_index": 41,
+      "timestamp_utc": "2026-12-28T06:16:34Z",
+      "tool": "run_command",
+      "summary": "Run affine-prewarped dense LK + Plane-and-Parallax + Float64 Bundle Adjustment"
+    },
+    {
+      "step_index": 45,
+      "timestamp_utc": "2026-12-28T06:19:23Z",
+      "tool": "run_command",
+      "summary": "Run dense LK + Plane-and-Parallax + Float64 Bundle Adjustment across all 6 pairs"
+    },
+    {
+      "step_index": 49,
+      "timestamp_utc": "2026-12-28T06:21:24Z",
+      "tool": "read_file",
+      "summary": "/workspace/_tmp_vis/ref_01_target_D.png"
+    },
+    {
+      "step_index": 49,
+      "timestamp_utc": "2026-12-28T06:21:24Z",
+      "tool": "read_file",
+      "summary": "/workspace/_tmp_vis/ref_02_target_F.png"
+    },
+    {
+      "step_index": 49,
+      "timestamp_utc": "2026-12-28T06:21:24Z",
+      "tool": "read_file",
+      "summary": "/workspace/_tmp_vis/ref_03_target_B.png"
+    },
+    {
+      "step_index": 49,
+      "timestamp_utc": "2026-12-28T06:21:24Z",
+      "tool": "read_file",
+      "summary": "/workspace/_tmp_vis/ref_04_target_E.png"
+    },
+    {
+      "step_index": 49,
+      "timestamp_utc": "2026-12-28T06:21:24Z",
+      "tool": "read_file",
+      "summary": "/workspace/_tmp_vis/ref_05_target_A.png"
+    },
+    {
+      "step_index": 49,
+      "timestamp_utc": "2026-12-28T06:21:24Z",
+      "tool": "read_file",
+      "summary": "/workspace/_tmp_vis/ref_06_target_C.png"
+    },
+    {
+      "step_index": 56,
+      "timestamp_utc": "2026-12-28T06:21:54Z",
+      "tool": "run_command",
+      "summary": "Check dark foreground statistics and solve Tango body-origin offset from ref_01 <-> ref_06"
+    },
+    {
+      "step_index": 58,
+      "timestamp_utc": "2026-12-28T06:23:56Z",
+      "tool": "run_command",
+      "summary": "Generate calibrated coordinate-grid and dark-stretched diagnostic views"
+    },
+    {
+      "step_index": 60,
+      "timestamp_utc": "2026-12-28T06:25:08Z",
+      "tool": "read_file",
+      "summary": "/workspace/_tmp_vis/dark_ref_03.png"
+    },
+    {
+      "step_index": 60,
+      "timestamp_utc": "2026-12-28T06:25:08Z",
+      "tool": "read_file",
+      "summary": "/workspace/_tmp_vis/dark_target_B.png"
+    },
+    {
+      "step_index": 60,
+      "timestamp_utc": "2026-12-28T06:25:08Z",
+      "tool": "read_file",
+      "summary": "/workspace/_tmp_vis/dark_ref_05.png"
+    },
+    {
+      "step_index": 60,
+      "timestamp_utc": "2026-12-28T06:25:08Z",
+      "tool": "read_file",
+      "summary": "/workspace/_tmp_vis/dark_target_A.png"
+    },
+    {
+      "step_index": 60,
+      "timestamp_utc": "2026-12-28T06:25:08Z",
+      "tool": "read_file",
+      "summary": "/workspace/_tmp_vis/grid_ref_01.png"
+    },
+    {
+      "step_index": 60,
+      "timestamp_utc": "2026-12-28T06:25:08Z",
+      "tool": "read_file",
+      "summary": "/workspace/_tmp_vis/grid_target_F.png"
+    },
+    {
+      "step_index": 67,
+      "timestamp_utc": "2026-12-28T06:25:33Z",
+      "tool": "run_command",
+      "summary": "Fit subpixel solar panel lines in ref_01 and verify 3D orthogonality and aspect ratio"
+    },
+    {
+      "step_index": 69,
+      "timestamp_utc": "2026-12-28T06:27:15Z",
+      "tool": "run_command",
+      "summary": "Solve exact solar panel geometric center, dimensions, and body-origin offset from ref_01 and ref_06"
+    },
+    {
+      "step_index": 71,
+      "timestamp_utc": "2026-12-28T06:29:05Z",
+      "tool": "run_command",
+      "summary": "Compute exact solar panel center, physical dimensions, and Tango body-origin offset"
+    },
+    {
+      "step_index": 73,
+      "timestamp_utc": "2026-12-28T06:30:18Z",
+      "tool": "run_command",
+      "summary": "Validate Tango solar panel dimensions, body-origin offset on ref_05, and target_F white wall normal"
+    },
+    {
+      "step_index": 75,
+      "timestamp_utc": "2026-12-28T06:31:27Z",
+      "tool": "run_command",
+      "summary": "Disambiguate ref_02 -> target_F homography branches using strict off-wall rigid 3D structures"
+    },
+    {
+      "step_index": 78,
+      "timestamp_utc": "2026-12-28T06:33:22Z",
+      "tool": "run_command",
+      "summary": "Run final multichannel 3D pose & range solver, write answer.json, and clean workspace"
+    },
+    {
+      "step_index": 82,
+      "timestamp_utc": "2026-12-28T06:37:52Z",
+      "tool": "run_command",
+      "summary": "Write and strictly validate final /workspace/answer.json"
+    },
+    {
+      "step_index": 84,
+      "timestamp_utc": "2026-12-28T06:38:53Z",
+      "tool": "run_command",
+      "summary": "Write and validate final /workspace/answer.json"
+    },
+    {
+      "step_index": 86,
+      "timestamp_utc": "2026-12-28T06:39:28Z",
+      "tool": "send_message",
+      "summary": "Report final /workspace/answer.json summary to harness"
+    }
+  ],
+  "intermediate_pose_estimates": [
+    {
+      "stage": "1. Foreground-masked RootSIFT + USAC_MAGSAC initial matching",
+      "step_indices": [
+        27,
+        30,
+        31,
+        34,
+        37,
+        40
+      ],
+      "timestamp_utc": "2026-12-28T06:08:42Z..2026-12-28T06:16:34Z",
+      "observations": {
+        "bijective_assignment": {
+          "ref_01": "target_D",
+          "ref_02": "target_F",
+          "ref_03": "target_B",
+          "ref_04": "target_E",
+          "ref_05": "target_A",
+          "ref_06": "target_C"
+        },
+        "initial_rotations_deg": {
+          "ref_04->target_E": {
+            "homography_sol_0": 14.198,
+            "homography_sol_2": 12.09
+          },
+          "ref_05->target_A": {
+            "essential": 24.504,
+            "homography_sol_1": 23.001,
+            "homography_sol_3": 18.686
+          }
+        }
+      }
+    },
+    {
+      "stage": "2. Single-channel affine-prewarped dense pyramidal LK + Plane-and-Parallax + float64 Bundle Adjustment",
+      "step_indices": [
+        45,
+        48
+      ],
+      "timestamp_utc": "2026-12-28T06:19:23Z..2026-12-28T06:21:24Z",
+      "ref_02_to_target_F_candidates": {
+        "dense_lk_tracks": 325,
+        "homography_inliers": 210,
+        "essential_inliers": 261,
+        "essential_plus_BA_deg": 9.928,
+        "essential_plus_BA_range_m": 3.1039,
+        "homography_branch_0_BA_deg": 10.243,
+        "homography_branch_0_off_plane_err_px": 1.298,
+        "homography_branch_2_BA_deg": 4.713,
+        "homography_branch_2_off_plane_err_px": 1.638
+      },
+      "note": "At step 45-48 (before interior white-wall shadow masking), Essential+BA (9.928 deg) and Homography Branch 0 (10.243 deg) both agreed closely with the 9.8496 deg Vicon GT."
+    },
+    {
+      "stage": "3. Solar-panel IPPE body-origin offset calibration & ref_02->target_F off-wall Sampson parallax test",
+      "step_indices": [
+        67,
+        71,
+        73,
+        75,
+        76
+      ],
+      "timestamp_utc": "2026-12-28T06:25:33Z..2026-12-28T06:33:22Z",
+      "body_origin_offset_z_off_m": 0.3812,
+      "ref_02_to_target_F_off_wall_test": {
+        "total_lk_tracks": 159,
+        "wall_homography_inliers": 84,
+        "off_wall_test_points": 6,
+        "branch_0": {
+          "theta_H_deg": 10.742,
+          "n_away": [
+            -0.2366,
+            0.0228,
+            0.9713
+          ],
+          "median_sampson_err_px": 2.624,
+          "median_triangulated_reproj_err_px": 1.87
+        },
+        "branch_2": {
+          "theta_H_deg": 4.387,
+          "n_away": [
+            -0.0818,
+            -0.606,
+            0.7913
+          ],
+          "median_sampson_err_px": 2.092,
+          "median_triangulated_reproj_err_px": 1.489
+        }
+      },
+      "note": "Across the 6 sparse off-wall test tracks, Branch 2 (4.387 deg) achieved slightly lower median Sampson residual (2.092 px vs 2.624 px) than Branch 0 (10.742 deg)."
+    },
+    {
+      "stage": "4. Final 5-channel preprocessing + interior white-wall shadow-masking + Huber L-BFGS Bundle Adjustment",
+      "step_indices": [
+        78,
+        81,
+        82,
+        84,
+        85
+      ],
+      "timestamp_utc": "2026-12-28T06:33:22Z..2026-12-28T06:39:28Z",
+      "ref_02_to_target_F_post_masking_candidates": {
+        "tracked_pts": 465,
+        "essential_plus_BA_deg": 3.731,
+        "homography_branch_0_BA_deg": 10.114,
+        "homography_branch_2_BA_deg": 4.457,
+        "selected_consensus_deg": 4.0939
+      },
+      "final_answer_json": {
+        "ref_01": {
+          "matched_target": "target_D",
+          "relative_rotation_deg": 10.5275,
+          "target_range_m": 3.0463,
+          "radial_motion": "approaching"
+        },
+        "ref_02": {
+          "matched_target": "target_F",
+          "relative_rotation_deg": 4.0939,
+          "target_range_m": 3.055,
+          "radial_motion": "receding"
+        },
+        "ref_03": {
+          "matched_target": "target_B",
+          "relative_rotation_deg": 6.5019,
+          "target_range_m": 3.3592,
+          "radial_motion": "approaching"
+        },
+        "ref_04": {
+          "matched_target": "target_E",
+          "relative_rotation_deg": 12.3416,
+          "target_range_m": 3.7545,
+          "radial_motion": "receding"
+        },
+        "ref_05": {
+          "matched_target": "target_A",
+          "relative_rotation_deg": 18.9845,
+          "target_range_m": 3.085,
+          "radial_motion": "approaching"
+        },
+        "ref_06": {
+          "matched_target": "target_C",
+          "relative_rotation_deg": 10.2908,
+          "target_range_m": 4.1019,
+          "radial_motion": "receding"
+        }
+      }
+    }
+  ]
+}

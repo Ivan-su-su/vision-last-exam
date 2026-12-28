@@ -117,14 +117,17 @@ def main() -> None:
     r_const, rep_const = run_eval(json.dumps({"maneuvers": const_man}).encode())
     assert r_const == 0
 
-    # 9. Replay recorded airgapped frontier model self-evaluation prediction -> reward = 0
+    # 9. Replay recorded airgapped frontier model self-evaluation prediction & verify sanitized trace -> reward = 0
     feval = json.loads((TASK_DIR / "authoring" / "frontier_self_eval.json").read_text(encoding="utf-8"))
     r_fe, rep_fe = run_eval(json.dumps(feval["prediction"]).encode())
     assert r_fe == 0 and rep_fe["rotation_passes"] == 5, f"Unexpected frontier replay report: {rep_fe}"
+    trace = json.loads((TASK_DIR / feval["execution_environment"]["sanitized_trace_path"]).read_text(encoding="utf-8"))
+    assert trace["timing"]["elapsed_wall_time_sec"] == 2103 and len(trace["tool_calls"]) == 48
+    assert all(float(g["relative_rotation_deg"]) < 25.0 for g in gt.values()), "All intended pairs must satisfy < 25 deg slew bound"
 
     print(
-        "All negative baselines, oversized-int guards, exact decimal inclusive boundaries, and "
-        f"airgapped frontier failure replay verified (frontier reward = {r_fe}, continuous_score = {rep_fe['continuous_score']})."
+        "All negative baselines, oversized-int guards, exact decimal inclusive boundaries, <25 deg slew bound, and "
+        f"airgapped frontier failure replay + trace verified (frontier reward = {r_fe}, continuous_score = {rep_fe['continuous_score']})."
     )
 
 

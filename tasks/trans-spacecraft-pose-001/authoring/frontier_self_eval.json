@@ -5,7 +5,10 @@
     "airgapped": true,
     "web_search": 0,
     "docker_network": "none",
-    "workspace_isolation": "Strictly isolated /workspace containing only environment/assets/ (12 stripped 1920x1200 PNG views, camera.json, navigation_prior.json) and instruction.md; zero access to tests/, solution/, or external network."
+    "attempts_run": 1,
+    "elapsed_wall_time_sec": 2103,
+    "sanitized_trace_path": "authoring/frontier_self_eval_trace.json",
+    "workspace_isolation": "Strictly isolated /workspace containing only environment/assets/ (12 stripped 1920x1200 PNG views in reference/ and targets/, plus navigation_prior.json) and instruction.md; zero access to tests/, solution/, or external network."
   },
   "outcome": {
     "reward": 0,
@@ -118,5 +121,7 @@
     "reward": 0,
     "error": null
   },
-  "failure_attribution": "Genuine 3D geometric & photometric reasoning failure (zero formatting, schema, or timeout issues): the agent implemented lens undistortion, RootSIFT + USAC_MAGSAC matching, two-pass pyramidal Lucas-Kanade tracking, and two-stage float64 Huber L-BFGS bundle adjustment, recovering all 6/6 bijective pairs, all 6/6 radial motion signs, all 6/6 metric target ranges (<= 0.097 m error), and 5/6 relative 3D rotations (< 1.37 deg error). However, on the sunlamp-lit near-coplanar white-wall pair ref_02 -> target_F (GT 9.8496 deg), moving collimator sunlamp cast shadows across the glossy white panel combined with planar homography decomposition dual-branch ambiguity (~4.1 deg vs ~9.85 deg) caused the solver to lock onto the spurious 4.0939 deg branch (5.7557 deg error > 4.0 deg tolerance), resulting in reward = 0."
+  "observed_behavior": "In a single airgapped 35m03s run (48 tool calls; see authoring/frontier_self_eval_trace.json), Gemini Carbon (High) recovered all 6/6 bijective pairs, all 6/6 radial motion signs, all 6/6 metric target ranges (<= 0.0967 m error), and 5/6 relative 3D rotations (<= 1.3619 deg error), failing solely on ref_02 -> target_F (both from SPEED+ lightbox: img003850.jpg and img000347.jpg, Vicon GT 9.8496 deg), where it output 4.0939 deg (5.7557 deg error > 4.0 deg tolerance). Specifically, at step 45-48 single-channel dense LK + float64 bundle adjustment initially estimated Essential+BA = 9.928 deg alongside two planar homography branches (Branch 0 = 10.243 deg vs Branch 2 = 4.713 deg). At step 75-76, a 6-point off-wall Sampson parallax test yielded slightly lower median error on Branch 2 (2.092 px, 4.387 deg) than Branch 0 (2.624 px, 10.742 deg); at step 78-85, after masking interior white-wall regions (which the model's self-report misattributed to sunlamp shadows despite both frames belonging to lightbox) and adding 5-channel preprocessing, Essential+BA shifted to 3.731 deg and averaged with Branch 2 (4.457 deg) to yield 4.0939 deg.",
+  "hypothesized_causes": "Both ref_02 (2.6772 m) and target_F (3.0437 m) belong to the diffuse lightbox split and view Tango's low-texture white body face nearly frontally over a short receding baseline (||t||/d ~ 0.18). Because most tracked features lie on a single dominant plane, two-view planar homography decomposition exhibits near-degenerate dual solutions (~10.2 deg vs ~4.4 deg) separated by < 0.4 px median reprojection difference on sparse off-plane points. Misinterpreting diffuse lightbox structural shading on the white panel as direct cast shadows led the agent's final stage to mask interior wall points, weakening off-plane epipolar conditioning and causing Essential+BA and homography branch selection to lock onto the ~4.1 deg dual branch.",
+  "failure_attribution": "Observed failure on lightbox pair ref_02 -> target_F (img003850.jpg -> img000347.jpg, Vicon GT 9.8496 deg): predicted 4.0939 deg (5.7557 deg error > 4.0 deg tolerance; 23/24 checks passed, reward = 0). Full intermediate branch estimates (9.928 deg / 10.243 deg vs 4.713 deg -> 4.0939 deg) and hypothesized planar-homography duality / interior-masking causes are detailed in observed_behavior, hypothesized_causes, and authoring/frontier_self_eval_trace.json."
 }

@@ -11,9 +11,9 @@ You are given twelve `1920x1200` 8-bit grayscale monocular images of an uncooper
    - `cameraMatrix` is the `3x3` OpenCV pinhole intrinsic matrix `K` (pixels) and `distCoeffs` is the 5-element Brown-Conrady radial/tangential lens distortion vector `[k1, k2, p1, p2, k3]`.
    - For each reference view `ref_01`..`ref_06`, `references[ref_id].ref_range_m` gives the calibrated Euclidean distance `||r_ref||_2` (in meters) from the camera optical center to the spacecraft body origin at the pre-maneuver epoch.
 
-2. **Bijective Maneuver Matching (`matched_target`):**
-   - Each reference view `ref_0i` (`i = 1..6`) corresponds bijectively (1-to-1) to exactly one post-maneuver target view in `{"target_A", "target_B", "target_C", "target_D", "target_E", "target_F"}` representing the same orbital encounter after a rigid 3D attitude slew and radial range change.
-   - Across all six reference views, `matched_target` must form a duplicate-free permutation of `target_A`..`target_F`.
+2. **Bijective Maneuver Matching (`matched_target`) & Local Maneuver Prior:**
+   - Each reference view `ref_0i` (`i = 1..6`) corresponds bijectively (1-to-1) to exactly one post-maneuver target view in `{"target_A", "target_B", "target_C", "target_D", "target_E", "target_F"}` representing the same local orbital encounter after a bounded rigid 3D attitude slew (`relative_rotation_deg < 25.0` degrees) and radial range change, whereas distinct reference encounters are separated by much larger 3D attitude angles (`> 50.0` degrees).
+   - Across all six reference views, `matched_target` must form the unique duplicate-free permutation of `target_A`..`target_F` satisfying `relative_rotation_deg < 25.0` degrees on every pair.
 
 3. **3D Relative Attitude Rotation Angle (`relative_rotation_deg`):**
    - Let `R_ref` and `R_tgt` in `SO(3)` denote the spacecraft-to-camera attitude rotation matrices at the reference and matched target epochs, respectively.
