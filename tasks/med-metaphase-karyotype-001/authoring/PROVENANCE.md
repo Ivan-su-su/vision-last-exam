@@ -1,9 +1,9 @@
 # Provenance & Anti-Shortcut Audit — `med-metaphase-karyotype-001`
 
-## 1. Matrix Coverage
-- **Domain:** `D02 Clinical Medicine`
-- **Capability:** `II. Hyper-Capacity` (`0` tasks in `D02 × II. Hyper-Capacity` in `v0.1`; all 11 existing `D02` tasks in `v0.1` target `I. Micro-Perception`)
-- **Modality:** `multi_image` (`14` brightfield Giemsa-banded human peripheral-blood lymphocyte metaphase micrographs at `1280×1280`, `27.96 MiB` unpacked, `0` audio streams, `strict_zero_face`)
+## 1. Matrix Coverage, Solvability Summary & Objective GT (`TASK_DESIGN.md §§1–4`)
+- **Matrix Slot:** `D02 Clinical Medicine` × `II. Hyper-Capacity` × `multi_image` (`0` tasks in `D02 × II` in `v0.1`; `14` `1280×1280` Giemsa-banded lymphocyte metaphase spreads, `703` chromosomes, `27.96 MiB`, `strict_zero_face`).
+- **Solvability Reason:** Across `spread_01.png`–`spread_14.png`, each plate has `>= 45.7 px` border clearance (zero clipped chromosomes) and crisp primary centromeres and paired G-band sister-chromatid profiles through `+`/`X`/`T` crossings. Excluding round/polymorphonuclear dark-purple interphase nuclei (lacking sister chromatids) and counting primary centromeres yields exact integer `N`, ISCN class (`<=45`, `==46`, `47..68`, `>=69`), and cohort metrics (`total = 703`, `mean = 50.2143`), with top-3 counts (`92, 62, 53` vs. `47`) separated by `6x–30x` the `±1` per-spread tolerance and independent pixel-matched verification matching `gt.json` identically (`0.0000` diff).
+- **Objective GT & Baselines:** Expert clinical cytogeneticist bounding-box annotations (`labels.zip`, SHA-256 `dd5044260d4bde18aa5bbb105baaff9318aa621a47dc71ef1957923fc90ef12d`) from *CRCN-NE Metaphase Dataset* (Zenodo DOI `10.5281/zenodo.15061709`, `CC-BY-4.0`). Blind text-only baseline (`0` images) = `reward 0`; airgapped `Gemini Carbon (High)` (`web_search = 0`) = `reward 0` (`7/14` exact counts, `3` wrong ISCN classes).
 
 ## 2. Upstream Dataset, License & Byte-Exact SHA-256 Provenance
 - **Dataset:** *CRCN-NE Metaphase Dataset* (Centro Regional de Ciencias Nucleares do Nordeste, Recife, Brazil)

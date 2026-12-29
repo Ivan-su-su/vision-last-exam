@@ -62,4 +62,4 @@ Write `/workspace/answer.json` matching the exact JSON schema below:
   - `mean_chromosomes_per_spread`: floating-point arithmetic mean `total_chromosomes / 14` across the 14 spreads (report to 4 decimal places), satisfying inclusive `Decimal` tolerance `|mean_chromosomes_per_spread - gt_mean| <= 0.30`.
   - `class_counts`: exact integer count of spreads belonging to each of `"hypodiploid"`, `"euploid"`, `"hyperdiploid"`, and `"polyploid"` across the 14 spreads.
   - `aneuploid_or_polyploid_spread_ids`: exact list of all spread IDs whose true chromosome count is `!= 46`, sorted in ascending lexicographic order (`"spread_01"` < `"spread_02"` < ... < `"spread_14"`).
-  - `top_3_highest_count_spreads`: exact 3-element list of spread IDs ordered strictly from 1st-highest to 3rd-highest chromosome count (`[highest_id, second_highest_id, third_highest_id]`).
+  - `top_3_highest_count_spreads`: exact 3-element list of spread IDs ordered strictly from 1st-highest to 3rd-highest chromosome count (`[highest_id, second_highest_id, third_highest_id]`; break any equal-count ties by ascending lexicographic `spread_id`).
