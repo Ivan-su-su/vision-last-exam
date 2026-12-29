@@ -1,18 +1,13 @@
 # Provenance, Solvability & Verification Evidence — `bio-root-crossing-topology-001`
 
-## 1. Task Positioning & Originality
-
-- **Domain:** `D03 Life Sciences & Agri-Food`
-- **Capability:** `II. Hyper-Capacity`
-- **Modality:** `multi_image` (`8` grayscale Petri dish photographs, `strict_zero_face`, `audio_removed = true`)
-- **Comparison with Closest Existing `v0.1` Tasks:**
-  - `bio-bioscan-cryptic-001` (`D03 x I. Micro-Perception x multi_image`): few-shot insect specimen visual classification on `256x256` crops without filament topology or continuous geometric arc-length integration.
-  - `bio-cell-tracking-001` (`D03 x II. Hyper-Capacity x silent_video`): temporal migration tracking of 6 isolated cells across video frames rather than static 2D filament crossing disambiguation and hierarchical branching-tree reconstruction.
-  - `bio-root-crossing-topology-001` fills the `0-task` `D03 x II. Hyper-Capacity x multi_image` cell in `v0.1` via botanical root-system architecture reconstruction across 44 entangled *Arabidopsis thaliana* seedlings (225 root branches, 58 queried distal root tips, 232 coupled graded outputs).
+## 1. Executive Summary (`TASK_DESIGN.md §§1–4`)
+- **Matrix & Novelty:** `D03 Life Sciences & Agri-Food` × `II. Hyper-Capacity` × `multi_image` (`0` tasks in `D03 × II × multi_image` in `v0.1`; contrasts with static insect crops `bio-bioscan-cryptic-001` and 6-cell video `bio-cell-tracking-001` via 2D root crossing topology and geodesic lineage across `8` *Arabidopsis* plates, `44` seedlings, `225` branches, `58` query tips).
+- **Solvability Reason:** In `plate_01.png`–`plate_08.png`, every queried root shows continuous dark tubular contrast (`8–12 px` primary, `5–7 px` lateral) from its collar (`C1`–`CK`) to its apex (`Q1`–`QM`). Multi-scale Hessian/Steger centerline extraction + curvature-regularized directed graph search separates 4-way X-crossings (near-zero turning on both roots) from 3-way T/Y lateral junctions (`branching_order = 1` vs. `0`), uniquely recovering `collar_id`, `branching_order`, `insertion_depth_px`, and `collar_to_tip_px` (alternative junctions differ by `>= 51.0 px >= 2.55x` the `±20.0 px` tolerance; two independent estimators match RSML GT `58/58` discretely and within `<= 6.78 px <= 0.339x` tolerance).
+- **Objective GT & Baselines:** Published SmartRoot `.rsml` physiologist tracings (`300 DPI`) from Bouché et al. (*Sci. Rep.* 6:29042, 2016; Zenodo `10.5281/zenodo.50831`, `CC0-1.0`), `1:1` unscaled crops translating RSML by `(-x0, -y0)`. Blind text-only (`0` images) = `reward 0` (`26/58`); airgapped `Gemini Carbon (High)` (`web_search = 0`) = `reward 0` (`57/58`, `plate_01.Q1` X-crossing swap `67.18 px = 3.36x` tol).
 
 ---
 
-## 2. Solvability Reason
+## 2. Detailed Solvability Reason
 
 Across `/workspace/assets/plate_01.png` .. `plate_08.png`, every queried root filament exhibits continuous dark tubular contrast (`8–12 px` primary taproot diameter, `5–7 px` first-order lateral root diameter) against the lighter agar background from its indexed hypocotyl-root collar anchor (`C1`..`CK` in `/workspace/assets/queries.json`) to its unoccluded distal apex (`Q1`..`QM`). Extracting multi-scale dark tubular centerlines (e.g., via Hessian ridge enhancement or Steger analytical subpixel valley crests) and solving a curvature-regularized directed graph search resolves 4-way root-over-root X-crossings—where both intersecting filaments continue smoothly along near-zero turning angles—from genuine 3-way T/Y lateral branching junctions where a child lateral root terminates at a continuous parent primary taproot wall (`branching_order = 1` vs. `0` for the primary taproot apex), uniquely recovering parent `collar_id`, `branching_order`, `insertion_depth_px`, and smoothed Euclidean centerline `collar_to_tip_px`. Global uniqueness is guaranteed because every queried tip is separated by `>= 7.0 px` from neighboring filaments at its apex and every alternative topological docking junction on the same collar differs by `>= 51.0 px` (`>= 2.55x` the `+/-20.0 px` tolerance) or changes discrete `(collar_id, branching_order)`. Across all 58 queried tips (116 continuous lengths), two independent image-only estimators (Sobel-Hessian directional NMS + Gaussian polyline smoothing vs. Steger analytical subpixel Taylor zero-crossing + Savitzky-Golay polynomial smoothing) match expert SmartRoot RSML ground truth identically on `100%` of discrete labels and within `<= 6.39 px` and `<= 6.78 px` (`<= 0.339x` tolerance), well inside the `+/-20.0 px` (`1.69 mm` at `300 DPI`) pass threshold while naive 2D binary skeletonization fails on `47 / 58` queries (`reward = 0`).
 
