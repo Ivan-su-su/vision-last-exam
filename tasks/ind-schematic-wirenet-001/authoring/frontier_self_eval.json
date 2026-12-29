@@ -1,0 +1,31 @@
+{
+  "task_id": "ind-schematic-wirenet-001",
+  "model": "Gemini Carbon (High)",
+  "model_id": "gemini-4-carbon-high",
+  "execution_environment": "Harbor Docker container (--network=none, 4 CPUs, 8 GiB RAM, Python 3.11 + OpenCV/NumPy/SciPy/Pillow + multi-scale visual crop inspection)",
+  "airgapped": true,
+  "web_search_calls": 0,
+  "started_at_utc": "2026-12-29T05:01:23Z",
+  "finished_at_utc": "2026-12-29T05:25:48Z",
+  "duration_sec": 1485,
+  "total_steps": 94,
+  "total_tool_calls": 62,
+  "tool_call_breakdown": {
+    "run_command": 17,
+    "read_file": 44,
+    "send_message": 1
+  },
+  "reward": 0,
+  "schema_valid": true,
+  "verifier_report": {
+    "pass": false,
+    "sheets_clusters_exact": "4/8",
+    "pairs_crossover_ok": "23/30",
+    "pairs_path_length_ok": "23/30",
+    "max_crossover_error": "1",
+    "crossover_count_tolerance": "1",
+    "max_path_length_error_px": "32.0",
+    "path_length_tolerance_px": "55.0"
+  },
+  "observed_failure_summary": "Airgapped Gemini Carbon (High) ran 24.8 min (62 tool calls: 17 Python runs + 44 1x-4x visual crops, web_search=0), outputting valid JSON and solving 4/8 sheets 100% exactly (sheet_02/03/04/07, 16/16 paths within 0.1-25.1 px of GT), confirming unambiguous specification. It scored reward = 0 due to 4 discrete wire-net topology errors (7/30 pairs missed): sheet_01 inverted 3-wire ribbon corner parity between AT89C51 P1.0 (P5) and LCD1 RW (P8, 8 crossovers, 1478.2 px); sheet_05 missed the vertical collector rail P1-P5 (588.9 px); sheet_06 slipped 14 px laterally between ATmega328 GND (P2) and +5V leads, merging P2-P6 and breaking 3-pin GND net [P2,P3,P4]; sheet_08 slipped 14 px between parallel AT89C52 P1.0 and P1.1 (P2->P6, 1052.3 px)."
+}

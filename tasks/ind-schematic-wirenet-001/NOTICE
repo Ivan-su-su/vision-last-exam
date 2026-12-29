@@ -1,0 +1,28 @@
+THIRD-PARTY DATA NOTICE — ind-schematic-wirenet-001
+
+Dataset Title:
+  A Public Ground-Truth Dataset for Handwritten Circuit Diagram Images (CGHD / GTDB-HD, Version 14)
+
+Authors / Curators:
+  Felix Thoma, Johannes Bayer, Yakun Li, Amit Kumar Roy, Shabi Haider, and Andreas Dengel
+  (German Research Center for Artificial Intelligence — DFKI GmbH)
+
+Source Repository & Persistent Identifier:
+  Zenodo Record: https://zenodo.org/records/14042961
+  Concept DOI: https://doi.org/10.5281/zenodo.6385813
+  Version DOI: https://doi.org/10.5281/zenodo.14042961
+
+License:
+  Creative Commons Attribution 4.0 International (CC-BY-4.0)
+  https://creativecommons.org/licenses/by/4.0/
+
+Modifications Made for Vision's Last Exam (VLE):
+  Eight photographs of distinct freehand electrical circuit schematics (selected
+  deterministically as the top eight distinct circuits by annotated wire-crossover
+  count in Version 14) were EXIF-orientation normalized, uniformly scaled so the
+  longest dimension is at most 1600 pixels, stripped of all embedded EXIF/XMP/PNG
+  metadata chunks, and randomly shuffled/renamed to sheet_01.png through
+  sheet_08.png. Ground-truth electrical wire-net equivalence classes, non-connecting
+  crossover traversal counts, and conducting wire centerline arc lengths are derived
+  directly from the dataset's human-curated stroke segmentation masks and refined
+  component/junction/crossover instance polygon annotations.
