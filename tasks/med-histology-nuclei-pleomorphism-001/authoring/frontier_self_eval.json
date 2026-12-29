@@ -1,0 +1,39 @@
+{
+  "task_id": "med-histology-nuclei-pleomorphism-001",
+  "model": "Gemini Carbon (High)",
+  "model_id": "gemini-4-carbon-high",
+  "execution_environment": "Harbor Docker container (vle-pinned-cv413:latest, --network=none, 4 CPUs, 8 GiB RAM, Python 3.11, numpy==2.2.6, scipy==1.15.2, pillow==11.1.0, opencv-python-headless==4.13.0.92)",
+  "airgapped": true,
+  "web_search_calls": 0,
+  "started_at_utc": "2026-12-29T19:27:45Z",
+  "finished_at_utc": "2026-12-29T19:59:02Z",
+  "duration_sec": 1877,
+  "total_steps": 122,
+  "total_tool_calls": 73,
+  "tool_call_breakdown": {
+    "read_file": 41,
+    "run_command": 18,
+    "write_file": 1,
+    "manage_task": 1,
+    "schedule": 1,
+    "swarm_wait": 10,
+    "post_message": 1
+  },
+  "reward": 0,
+  "schema_valid": true,
+  "verifier_report": {
+    "schema_valid": true,
+    "reward": 0,
+    "fields_all_ok": 0,
+    "total_fields": 12,
+    "subchecks_passed": 14,
+    "total_subchecks": 64,
+    "summary_checks": {
+      "total_interior_nuclei_ok": false,
+      "anisokaryotic_field_ids_exact": false,
+      "syncytial_crowded_field_ids_exact": false,
+      "hyperchromatic_field_ids_exact": false
+    }
+  },
+  "observed_failure_summary": "Airgapped Gemini Carbon (High) scored reward=0 (0/12 fields all_ok, 14/64 subchecks: count 3/12, CV 4/12, ecc 2/12, contact 1/12, OD 4/12; total_interior_nuclei=1131 vs 1008): Hessian-EDT watershed + concavity K-means over-split palisading mucosal crypt & molded nuclei into round fragments (field_01 N=116 vs 60 +14.0x, ecc 0.7489 vs 0.8492 -4.56x; field_04 N=112 vs 77 +8.75x, ecc -7.76x; field_08 N=115 vs 60 +13.75x), inflating syncytial contact across adjacent split halves (field_05 0.6129 vs 0.2062 +10.17x) and under-splitting dense parenchymal field_12 (116 vs 133 -4.25x)."
+}

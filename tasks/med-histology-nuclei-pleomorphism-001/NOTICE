@@ -1,0 +1,26 @@
+Dataset Attribution and Public Domain Notice
+============================================
+
+The 12 brightfield solid-organ histopathology tissue micrographs
+(`environment/assets/field_01.png` through `environment/assets/field_12.png`)
+and their human-delineated per-nucleus instance segmentation masks originate
+from the Broad Institute Bioimage Benchmark Collection dataset BBBC038
+(2018 Data Science Bowl):
+
+  Juan C. Caicedo, Allen Goodman, Kyle W. Karhohs, Beth A. Cimini,
+  Jeanelle Ackerman, Marzieh Haghighi, CherKeng Heng, Tim Becker,
+  Minh Doan, Claire McQuin, Mohammad Rohban, Shantanu Singh, and
+  Anne E. Carpenter, "Nucleus segmentation across imaging experiments:
+  the 2018 Data Science Bowl", Nature Methods 16, 1247-1253 (2019).
+  DOI: https://doi.org/10.1038/s41592-019-0612-7
+  Archive: https://bbbc.broadinstitute.org/BBBC038
+
+License: CC0 1.0 Universal (CC0-1.0 Public Domain Dedication).
+To the extent possible under law, the contributors of the BBBC038 imagesets and
+manual annotations created by the Broad Imaging Platform have waived all
+copyright and related or neighboring rights under CC0 1.0.
+
+Modifications for Vision's Last Exam (VLE):
+- Selected 12 dense brightfield solid-organ chromogenic histopathology tissue
+  sections (`field_01.png`..`field_12.png`) and stripped all ancillary PNG
+  metadata chunks (`IHDR`, `IDAT`, `IEND` retained; 100% bit-exact RGB pixels).

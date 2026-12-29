@@ -1,0 +1,128 @@
+{
+  "tolerances": {
+    "interior_nucleus_count": 4,
+    "anisokaryosis_area_cv": 0.032,
+    "median_nuclear_eccentricity": 0.022,
+    "syncytial_contact_fraction": 0.04,
+    "hematoxylin_od_contrast": 0.016,
+    "total_interior_nuclei": 18
+  },
+  "thresholds": {
+    "anisokaryosis_area_cv_min": 0.521,
+    "syncytial_contact_fraction_min": 0.5995,
+    "hematoxylin_od_contrast_min": 0.229
+  },
+  "tissue_fields": {
+    "field_01": {
+      "interior_nucleus_count": 60,
+      "anisokaryosis_area_cv": 0.5932,
+      "median_nuclear_eccentricity": 0.8492,
+      "syncytial_contact_fraction": 0.55,
+      "hematoxylin_od_contrast": 0.2485
+    },
+    "field_02": {
+      "interior_nucleus_count": 97,
+      "anisokaryosis_area_cv": 0.6512,
+      "median_nuclear_eccentricity": 0.8028,
+      "syncytial_contact_fraction": 0.5361,
+      "hematoxylin_od_contrast": 0.2094
+    },
+    "field_03": {
+      "interior_nucleus_count": 76,
+      "anisokaryosis_area_cv": 0.5975,
+      "median_nuclear_eccentricity": 0.7845,
+      "syncytial_contact_fraction": 0.6579,
+      "hematoxylin_od_contrast": 0.2715
+    },
+    "field_04": {
+      "interior_nucleus_count": 77,
+      "anisokaryosis_area_cv": 0.5707,
+      "median_nuclear_eccentricity": 0.8765,
+      "syncytial_contact_fraction": 0.8052,
+      "hematoxylin_od_contrast": 0.1874
+    },
+    "field_05": {
+      "interior_nucleus_count": 97,
+      "anisokaryosis_area_cv": 0.4714,
+      "median_nuclear_eccentricity": 0.8455,
+      "syncytial_contact_fraction": 0.2062,
+      "hematoxylin_od_contrast": 0.1703
+    },
+    "field_06": {
+      "interior_nucleus_count": 94,
+      "anisokaryosis_area_cv": 0.6899,
+      "median_nuclear_eccentricity": 0.893,
+      "syncytial_contact_fraction": 0.6489,
+      "hematoxylin_od_contrast": 0.2068
+    },
+    "field_07": {
+      "interior_nucleus_count": 75,
+      "anisokaryosis_area_cv": 0.4624,
+      "median_nuclear_eccentricity": 0.8216,
+      "syncytial_contact_fraction": 0.68,
+      "hematoxylin_od_contrast": 0.1726
+    },
+    "field_08": {
+      "interior_nucleus_count": 60,
+      "anisokaryosis_area_cv": 0.6552,
+      "median_nuclear_eccentricity": 0.8262,
+      "syncytial_contact_fraction": 0.7333,
+      "hematoxylin_od_contrast": 0.187
+    },
+    "field_09": {
+      "interior_nucleus_count": 69,
+      "anisokaryosis_area_cv": 0.572,
+      "median_nuclear_eccentricity": 0.8832,
+      "syncytial_contact_fraction": 0.4638,
+      "hematoxylin_od_contrast": 0.1643
+    },
+    "field_10": {
+      "interior_nucleus_count": 77,
+      "anisokaryosis_area_cv": 0.5707,
+      "median_nuclear_eccentricity": 0.7956,
+      "syncytial_contact_fraction": 0.4935,
+      "hematoxylin_od_contrast": 0.2629
+    },
+    "field_11": {
+      "interior_nucleus_count": 93,
+      "anisokaryosis_area_cv": 0.6729,
+      "median_nuclear_eccentricity": 0.762,
+      "syncytial_contact_fraction": 0.4946,
+      "hematoxylin_od_contrast": 0.1123
+    },
+    "field_12": {
+      "interior_nucleus_count": 133,
+      "anisokaryosis_area_cv": 0.6098,
+      "median_nuclear_eccentricity": 0.8511,
+      "syncytial_contact_fraction": 0.4887,
+      "hematoxylin_od_contrast": 0.2044
+    }
+  },
+  "cohort_summary": {
+    "total_interior_nuclei": 1008,
+    "anisokaryotic_field_ids": [
+      "field_01",
+      "field_02",
+      "field_03",
+      "field_04",
+      "field_06",
+      "field_08",
+      "field_09",
+      "field_10",
+      "field_11",
+      "field_12"
+    ],
+    "syncytial_crowded_field_ids": [
+      "field_03",
+      "field_04",
+      "field_06",
+      "field_07",
+      "field_08"
+    ],
+    "hyperchromatic_field_ids": [
+      "field_01",
+      "field_03",
+      "field_10"
+    ]
+  }
+}

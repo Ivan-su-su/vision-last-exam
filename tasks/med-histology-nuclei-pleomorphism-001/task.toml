@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/med-histology-nuclei-pleomorphism-001"
+version = "0.1.0"
+description = "Multi-field brightfield solid-organ histopathology nuclear morphometry across dense chromogenic tissue sections: unclipped interior nucleus census, anisokaryosis area coefficient of variation, second-moment nuclear eccentricity, syncytial proximity contact fraction, and Beer-Lambert optical-density hyperchromasia contrast"
+keywords = ["vle", "superhuman-vision", "clinical-medicine", "histopathology", "digital-pathology", "nuclei-segmentation", "pleomorphism", "anisokaryosis", "hyper-capacity", "D02", "med"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D02 Clinical Medicine"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+source_platform = "bbbc"
+source_id = "BBBC038 (doi:10.1038/s41592-019-0612-7)"
+source_license = "CC0-1.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 12
+image_resolution = "320x256..680x512"
+reward_rule = "binary pass/fail {0, 1}: 1 iff across all 12 histopathology tissue fields and cohort_summary (64 graded entries), every field's interior_nucleus_count is within +-4 inclusive, anisokaryosis_area_cv is within +-0.032 inclusive, median_nuclear_eccentricity is within +-0.022 inclusive, syncytial_contact_fraction is within +-0.040 inclusive, hematoxylin_od_contrast is within +-0.016 inclusive, total_interior_nuclei is within +-18 inclusive, and all three thresholded field-ID sets match as exact sets"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
