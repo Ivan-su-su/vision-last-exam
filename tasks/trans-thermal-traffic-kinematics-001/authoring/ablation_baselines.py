@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
-"""Verify negative/shortcut baselines, exact Decimal inclusive/exclusive boundaries across all 4 speed tolerances, oversized-int safety, bulk FFT shortcut failure, and airgapped frontier replay."""
+"""Verify negative/shortcut baselines, exact Decimal inclusive/exclusive boundaries across all 4 speed tolerances,
+exact integer vehicle_count checks, 1e1000000 exponent overflow guard, oversized-int safety, bulk shortcut failure,
+and airgapped frontier model replay.
+
+Portable zero-remap paths:
+  Run directly from anywhere without editing paths, or pass --assets-dir / --workspace.
+"""
 
 from __future__ import annotations
 
+import argparse
 from decimal import Decimal
 import json
 import subprocess
@@ -13,7 +20,23 @@ from pathlib import Path
 TASK_DIR = Path(__file__).resolve().parent.parent
 
 
-def run_eval(pred_bytes: bytes | None) -> tuple[int, dict]:
+def resolve_assets_dir(explicit: str | None) -> Path:
+    candidates: list[Path] = []
+    if explicit:
+        candidates.append(Path(explicit))
+    candidates.extend([
+        TASK_DIR / "environment" / "assets",
+        Path("/workspace"),
+        Path.cwd(),
+    ])
+    for cand in candidates:
+        if (cand / "roadway_calibration.json").is_file() and (cand / "clips").is_dir():
+            return cand.resolve()
+    searched = ", ".join(str(c) for c in candidates)
+    raise FileNotFoundError(f"Could not locate roadway_calibration.json and clips/ in [{searched}].")
+
+
+def run_eval(pred_bytes: bytes | None, gt_path: Path) -> tuple[int, dict]:
     with tempfile.TemporaryDirectory() as td:
         td_p = Path(td)
         pred_p = td_p / "answer.json"
@@ -26,7 +49,7 @@ def run_eval(pred_bytes: bytes | None) -> tuple[int, dict]:
                 sys.executable,
                 str(TASK_DIR / "tests" / "evaluate.py"),
                 "--gt",
-                str(TASK_DIR / "tests" / "gt.json"),
+                str(gt_path),
                 "--pred",
                 str(pred_p),
                 "--reward",
@@ -43,34 +66,66 @@ def run_eval(pred_bytes: bytes | None) -> tuple[int, dict]:
 
 
 def main() -> None:
-    gt = json.loads((TASK_DIR / "tests" / "gt.json").read_text(encoding="utf-8"))
+    ap = argparse.ArgumentParser(description="Verifier robustness, boundary, and shortcut ablation checks.")
+    ap.add_argument("--assets-dir", "--workspace", dest="assets_dir", default=None,
+                    help="Optional path to assets/workspace dir (auto-detected if omitted).")
+    ap.add_argument("--gt", default=str(TASK_DIR / "tests" / "gt.json"), help="Path to tests/gt.json")
+    args = ap.parse_args()
+
+    assets_dir = resolve_assets_dir(args.assets_dir)
+    cal = json.loads((assets_dir / "roadway_calibration.json").read_text(encoding="utf-8"))
+    gt_path = Path(args.gt)
+    gt = json.loads(gt_path.read_text(encoding="utf-8"))
+    assert sorted(cal["clips"].keys()) == sorted(gt["clips"].keys()), "Calibration and GT clip IDs must match"
     gt_clean = {"clips": gt["clips"], "fastest_clip": gt["fastest_clip"]}
     tols = gt["tolerances"]
     cids = sorted(gt["clips"].keys())
 
     # 0. Exact GT sanity check
-    assert run_eval(json.dumps(gt_clean).encode())[0] == 1
+    r0, rep0 = run_eval(json.dumps(gt_clean).encode(), gt_path)
+    assert r0 == 1 and rep0["passed_checks"] == rep0["total_checks"] == 7 * len(cids) + 1, f"Exact GT failed: {rep0}"
 
-    # 1. Missing / malformed / duplicate JSON
-    assert run_eval(None)[0] == 0
-    assert run_eval(b"{bad")[0] == 0
-    assert run_eval(b'{"clips": {}, "fastest_clip": "highway_04"}')[0] == 0
-    r_dup, rep_dup = run_eval(b'{"clips": {}, "clips": {}, "fastest_clip": "highway_04"}')
+    # 1. Missing / malformed / duplicate / whitespace-colliding JSON
+    assert run_eval(None, gt_path)[0] == 0
+    assert run_eval(b"{bad", gt_path)[0] == 0
+    assert run_eval(b'{"clips": {}, "fastest_clip": "highway_04"}', gt_path)[0] == 0
+    r_dup, rep_dup = run_eval(b'{"clips": {}, "clips": {}, "fastest_clip": "highway_04"}', gt_path)
     assert r_dup == 0 and "duplicate" in (rep_dup.get("error") or "")
+    r_ws, rep_ws = run_eval(b'{"clips": {}, " clips ": {}, "fastest_clip": "highway_04"}', gt_path)
+    assert r_ws == 0 and "whitespace" in (rep_ws.get("error") or "")
 
-    # 2. Boolean masquerading as number
+    # 2. Extreme exponent overflow (1e1000000) & NaN/Infinity & oversized 5000-digit int & surrogate
+    first_spd = str(gt_clean["clips"]["highway_01"]["traffic_ground_speed_kmh"])
+    for label, tok in [
+        ("exp_1e1000000", "1e1000000"),
+        ("exp_neg_1e9999999", "-1e9999999"),
+        ("nan", "NaN"),
+        ("inf", "Infinity"),
+        ("int5000", "9" * 5000),
+    ]:
+        bad_raw = json.dumps(gt_clean).replace(first_spd, tok, 1)
+        r_bad, rep_bad = run_eval(bad_raw.encode(), gt_path)
+        assert r_bad == 0 and rep_bad.get("error"), f"{label} must fail cleanly with error, got {rep_bad}"
+
+    sur_raw = json.dumps(gt_clean).replace('"highway_04"', '"highway_04\\ud800"', 1)
+    assert run_eval(sur_raw.encode(), gt_path)[0] == 0
+
+    # 3. Exact integer vehicle_count guards (off-by-one, float, bool, string, negative)
+    for bad_vc in (gt_clean["clips"]["highway_01"]["vehicle_count"] + 1,
+                   gt_clean["clips"]["highway_01"]["vehicle_count"] - 1,
+                   float(gt_clean["clips"]["highway_01"]["vehicle_count"]),
+                   True, "3", -1):
+        vc_pred = json.loads(json.dumps(gt_clean))
+        vc_pred["clips"]["highway_01"]["vehicle_count"] = bad_vc
+        assert run_eval(json.dumps(vc_pred).encode(), gt_path)[0] == 0, f"Bad vehicle_count={bad_vc!r} must score 0"
+
+    # 4. Boolean masquerading as speed number
     bool_c = json.loads(json.dumps(gt_clean))
     bool_c["clips"]["highway_01"]["drone_speed_kmh"] = True
-    r_bool, rep_bool = run_eval(json.dumps(bool_c).encode())
+    r_bool, rep_bool = run_eval(json.dumps(bool_c).encode(), gt_path)
     assert r_bool == 0 and "finite numbers" in (rep_bool.get("error") or "")
 
-    # 3. Oversized 351-digit integer -> reward = 0 without OverflowError crash
-    first_spd = str(gt_clean["clips"]["highway_01"]["traffic_ground_speed_kmh"])
-    big_int_raw = json.dumps(gt_clean).replace(first_spd, "9" * 351, 1)
-    r_big, rep_big = run_eval(big_int_raw.encode())
-    assert r_big == 0 and "finite numbers" in (rep_big.get("error") or "")
-
-    # 4. Exact Decimal inclusive/exclusive boundaries across all 4 tolerances
+    # 5. Exact Decimal inclusive/exclusive boundaries across all 4 tolerances
     d_tol = Decimal(str(tols["drone_speed_abs_kmh"]))
     t_tol = Decimal(str(tols["traffic_speed_abs_kmh"]))
     f_tol = Decimal(str(tols["fastest_vehicle_speed_abs_kmh"]))
@@ -84,7 +139,7 @@ def main() -> None:
             c0["traffic_ground_speed_kmh"] = float(Decimal(str(c0["traffic_ground_speed_kmh"])) + sgn_mult * t_tol)
             c0["fastest_vehicle_speed_kmh"] = float(Decimal(str(c0["fastest_vehicle_speed_kmh"])) + sgn_mult * f_tol)
             c0["slowest_vehicle_speed_kmh"] = float(Decimal(str(c0["slowest_vehicle_speed_kmh"])) + sgn_mult * s_tol)
-        r_bnd, rep_bnd = run_eval(json.dumps(exact_bnd).encode())
+        r_bnd, rep_bnd = run_eval(json.dumps(exact_bnd).encode(), gt_path)
         assert r_bnd == 1, f"Exact inclusive boundary ({sgn_mult:+d}*tol) must score 1, got {rep_bnd}"
 
     for field, tol_d in [
@@ -96,41 +151,43 @@ def main() -> None:
         outside = json.loads(json.dumps(gt_clean))
         base_d = Decimal(str(outside["clips"]["highway_01"][field]))
         outside["clips"]["highway_01"][field] = float(base_d + tol_d + Decimal("0.0001"))
-        assert run_eval(json.dumps(outside).encode())[0] == 0, f"Outside boundary on {field} must score 0"
+        assert run_eval(json.dumps(outside).encode(), gt_path)[0] == 0, f"Outside boundary on {field} must score 0"
 
-    # 5. Bulk single-mode shortcut (ignoring intra-clip speed spread & cool-roofed fast cars) -> reward = 0
+    # 6. Bulk single-mode shortcut (ignoring intra-clip speed spread & cool-roofed fast cars) -> reward = 0
     bulk_pred = json.loads(json.dumps(gt_clean))
     for cid in cids:
         e = bulk_pred["clips"][cid]["traffic_ground_speed_kmh"]
         bulk_pred["clips"][cid]["fastest_vehicle_speed_kmh"] = e
         bulk_pred["clips"][cid]["slowest_vehicle_speed_kmh"] = e
-    assert run_eval(json.dumps(bulk_pred).encode())[0] == 0
+    assert run_eval(json.dumps(bulk_pred).encode(), gt_path)[0] == 0
 
-    # 6. Zero ego-motion compensation shortcut (ignoring +-13.5..17.1 km/h drone speed) -> reward = 0
+    # 7. Zero ego-motion compensation shortcut (ignoring +-13.5..17.3 km/h drone speed) -> reward = 0
     no_ego = json.loads(json.dumps(gt_clean))
     for cid in cids:
         no_ego["clips"][cid]["drone_speed_kmh"] = 0.0
-    assert run_eval(json.dumps(no_ego).encode())[0] == 0
+    assert run_eval(json.dumps(no_ego).encode(), gt_path)[0] == 0
 
-    # 7. Replay recorded airgapped frontier model self-evaluation prediction if present
+    # 8. Replay recorded airgapped frontier model self-evaluation prediction if updated to current schema
     fe_path = TASK_DIR / "authoring" / "frontier_self_eval.json"
     if fe_path.is_file():
         feval = json.loads(fe_path.read_text(encoding="utf-8"))
-        if "slowest_vehicle_speed_kmh" in feval["prediction"]["clips"].get("highway_01", {}):
-            r_fe, rep_fe = run_eval(json.dumps(feval["prediction"]).encode())
+        pred_clips = feval.get("prediction", {}).get("clips", {})
+        if "vehicle_count" in pred_clips.get("highway_01", {}):
+            r_fe, rep_fe = run_eval(json.dumps(feval["prediction"]).encode(), gt_path)
             expected_r = int(feval["verifier_report"]["reward"])
-            assert r_fe == expected_r, f"Frontier self-eval replay mismatch: got {r_fe}, expected {expected_r} ({rep_fe})"
-            hb = feval.get("harbor_budget_outcome", {})
-            assert hb.get("reward_within_timeout") == 0, f"Expected reward_within_timeout=0, got {hb}"
+            assert r_fe == expected_r == 0, f"Frontier self-eval replay must score 0, got {r_fe} ({rep_fe})"
             print(
-                f"Frontier self-eval replay verified: harbor_7200s_reward = {hb.get('reward_within_timeout')}, "
-                f"unbounded_14753s_reward = {r_fe} ({rep_fe['passed_checks']}/{rep_fe['total_checks']}, "
-                f"continuous_score = {rep_fe['continuous_score']})"
+                f"Frontier self-eval replay verified: reward={r_fe}, "
+                f"clips_failed={rep_fe['clips_failed']}/{len(cids)}, "
+                f"checks={rep_fe['passed_checks']}/{rep_fe['total_checks']} "
+                f"(continuous_score={rep_fe['continuous_score']})"
             )
 
-    pv_script = TASK_DIR / "authoring" / "per_vehicle_validation.py"
-    assert pv_script.is_file(), "Missing authoring/per_vehicle_validation.py"
-    print("All negative baselines, exact +-Decimal inclusive/exclusive boundaries across all 4 tolerances, bulk-mode/no-ego shortcuts, and oversized-int guard PASSED.")
+    assert (TASK_DIR / "authoring" / "per_vehicle_validation.py").is_file()
+    print(
+        f"All negative baselines, exact +-Decimal inclusive/exclusive boundaries ({d_tol}/{t_tol}/{f_tol}/{s_tol} km/h), "
+        "exact integer vehicle_count checks, 1e1000000 exponent overflow guard, and shortcut ablations PASSED."
+    )
 
 
 if __name__ == "__main__":

@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Verifier for trans-thermal-traffic-kinematics-001 (12 silent LWIR clips, 73 simultaneous checks)."""
+"""Hardened binary verifier for trans-thermal-traffic-kinematics-001.
+
+Enforces exact Decimal inclusive boundaries, exact integer vehicle_count, strict schema,
+duplicate/whitespace-colliding JSON key rejection, NaN/Inf rejection, 1e1000000 exponent
+overflow guard, oversized-integer guard, and unpaired UTF-16 surrogate guard.
+"""
 
 from __future__ import annotations
 
 import argparse
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, DecimalException
 import json
 import math
 from pathlib import Path
@@ -16,10 +21,26 @@ VALID_DIRECTIONS = {"left_to_right", "right_to_left"}
 VALID_REGIMES = {"queued_jam", "moderate_flow", "free_flow"}
 
 
+def _has_surrogate_str(s: str) -> bool:
+    return any(0xD800 <= ord(ch) <= 0xDFFF for ch in s)
+
+
+def _has_surrogate(obj: Any) -> bool:
+    if isinstance(obj, str):
+        return _has_surrogate_str(obj)
+    if isinstance(obj, dict):
+        return any(_has_surrogate_str(k) or _has_surrogate(v) for k, v in obj.items())
+    if isinstance(obj, list):
+        return any(_has_surrogate(v) for v in obj)
+    return False
+
+
 def _reject_dup_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     out: dict[str, Any] = {}
     seen_stripped: set[str] = set()
     for k, v in pairs:
+        if _has_surrogate_str(k):
+            raise ValueError("unpaired UTF-16 surrogate in JSON key")
         if k in out:
             raise ValueError(f"duplicate JSON key: {k!r}")
         sk = k.strip()
@@ -30,18 +51,41 @@ def _reject_dup_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return out
 
 
+def _reject_constant(token: str) -> Any:
+    raise ValueError(f"non-standard JSON numeric constant: {token!r}")
+
+
+def _parse_decimal_safe(tok: str) -> Decimal:
+    if len(tok) > 128:
+        raise ValueError("numeric literal exceeds safe length")
+    try:
+        d = Decimal(tok)
+    except DecimalException as exc:
+        raise ValueError(f"invalid decimal literal: {exc}") from exc
+    if not d.is_finite() or abs(d.adjusted()) > 200:
+        raise ValueError("decimal literal out of finite safe exponent range")
+    return d
+
+
+def _parse_int_safe(tok: str) -> int:
+    if len(tok) > 32:
+        raise ValueError("integer literal exceeds safe digit limit")
+    return int(tok)
+
+
 def _as_finite_decimal(val: Any) -> Decimal | None:
-    if isinstance(val, bool) or not isinstance(val, (int, float)):
+    if isinstance(val, bool) or not isinstance(val, (int, float, Decimal)):
         return None
     if isinstance(val, float) and not math.isfinite(val):
         return None
+    if isinstance(val, int) and val.bit_length() > 64:
+        return None
     try:
-        d = Decimal(str(val))
-    except (InvalidOperation, ValueError):
+        d = val if isinstance(val, Decimal) else Decimal(str(val))
+    except (DecimalException, ValueError):
         return None
-    if not d.is_finite():
+    if not d.is_finite() or abs(d.adjusted()) > 200:
         return None
-    # Guard against oversized integers that cannot be converted to float
     try:
         f = float(d)
     except OverflowError:
@@ -51,10 +95,19 @@ def _as_finite_decimal(val: Any) -> Decimal | None:
     return d
 
 
+def _as_strict_int(val: Any) -> int | None:
+    if isinstance(val, bool) or not isinstance(val, int):
+        return None
+    if val < 0 or val > 10_000:
+        return None
+    return val
+
+
 def evaluate(gt: dict[str, Any], pred: Any) -> tuple[int, dict[str, Any]]:
     report: dict[str, Any] = {
         "task": "vle/trans-thermal-traffic-kinematics-001",
         "valid_format": False,
+        "vehicle_count_passes": 0,
         "drone_speed_passes": 0,
         "traffic_speed_passes": 0,
         "fastest_speed_passes": 0,
@@ -62,12 +115,18 @@ def evaluate(gt: dict[str, Any], pred: Any) -> tuple[int, dict[str, Any]]:
         "direction_passes": 0,
         "regime_passes": 0,
         "fastest_clip_match": False,
+        "clips_passed": 0,
+        "clips_failed": 0,
         "per_clip": {},
         "continuous_score": 0.0,
         "passed": False,
         "reward": 0,
         "error": None,
     }
+
+    if _has_surrogate(pred):
+        report["error"] = "unpaired UTF-16 surrogate in JSON string"
+        return 0, report
 
     if not isinstance(pred, dict):
         report["error"] = "root JSON must be an object"
@@ -97,6 +156,7 @@ def evaluate(gt: dict[str, Any], pred: Any) -> tuple[int, dict[str, Any]]:
     tol_slow = Decimal(str(gt["tolerances"]["slowest_vehicle_speed_abs_kmh"]))
 
     req_fields = {
+        "vehicle_count",
         "drone_speed_kmh",
         "traffic_ground_speed_kmh",
         "fastest_vehicle_speed_kmh",
@@ -105,11 +165,17 @@ def evaluate(gt: dict[str, Any], pred: Any) -> tuple[int, dict[str, Any]]:
         "regime",
     }
 
-    drone_pass = traffic_pass = fast_pass = slow_pass = dir_pass = reg_pass = 0
+    cnt_pass = drone_pass = traffic_pass = fast_pass = slow_pass = dir_pass = reg_pass = 0
+    clips_passed = 0
     for cid in expected_ids:
         entry = clips_pred[cid]
         if not isinstance(entry, dict) or set(entry.keys()) != req_fields:
             report["error"] = f"{cid} must be an object with exact keys {sorted(req_fields)}"
+            return 0, report
+
+        p_cnt = _as_strict_int(entry["vehicle_count"])
+        if p_cnt is None:
+            report["error"] = f"{cid} vehicle_count must be a non-negative integer (non-boolean, non-float)"
             return 0, report
 
         p_drone = _as_finite_decimal(entry["drone_speed_kmh"])
@@ -129,10 +195,15 @@ def evaluate(gt: dict[str, Any], pred: Any) -> tuple[int, dict[str, Any]]:
             return 0, report
 
         g = gt_clips[cid]
-        d_err = abs(p_drone - Decimal(str(g["drone_speed_kmh"])))
-        t_err = abs(p_traf - Decimal(str(g["traffic_ground_speed_kmh"])))
-        f_err = abs(p_fast - Decimal(str(g["fastest_vehicle_speed_kmh"])))
-        s_err = abs(p_slow - Decimal(str(g["slowest_vehicle_speed_kmh"])))
+        c_ok = p_cnt == int(g["vehicle_count"])
+        try:
+            d_err = abs(p_drone - Decimal(str(g["drone_speed_kmh"])))
+            t_err = abs(p_traf - Decimal(str(g["traffic_ground_speed_kmh"])))
+            f_err = abs(p_fast - Decimal(str(g["fastest_vehicle_speed_kmh"])))
+            s_err = abs(p_slow - Decimal(str(g["slowest_vehicle_speed_kmh"])))
+        except DecimalException:
+            report["error"] = f"{cid} speed field caused decimal arithmetic overflow"
+            return 0, report
 
         d_ok = d_err <= tol_drone
         t_ok = t_err <= tol_traffic
@@ -141,6 +212,9 @@ def evaluate(gt: dict[str, Any], pred: Any) -> tuple[int, dict[str, Any]]:
         dir_ok = p_dir == g["traffic_direction"]
         reg_ok = p_reg == g["regime"]
 
+        clip_ok = c_ok and d_ok and t_ok and f_ok and s_ok and dir_ok and reg_ok
+        clips_passed += int(clip_ok)
+        cnt_pass += int(c_ok)
         drone_pass += int(d_ok)
         traffic_pass += int(t_ok)
         fast_pass += int(f_ok)
@@ -149,6 +223,9 @@ def evaluate(gt: dict[str, Any], pred: Any) -> tuple[int, dict[str, Any]]:
         reg_pass += int(reg_ok)
 
         report["per_clip"][cid] = {
+            "vehicle_count_pred": p_cnt,
+            "vehicle_count_gt": int(g["vehicle_count"]),
+            "vehicle_count_ok": c_ok,
             "drone_err_kmh": round(float(d_err), 4),
             "drone_ok": d_ok,
             "traffic_err_kmh": round(float(t_err), 4),
@@ -159,15 +236,17 @@ def evaluate(gt: dict[str, Any], pred: Any) -> tuple[int, dict[str, Any]]:
             "slowest_ok": s_ok,
             "direction_ok": dir_ok,
             "regime_ok": reg_ok,
+            "clip_passed": clip_ok,
         }
 
     fc_ok = fc_pred == gt["fastest_clip"]
     n_clips = len(expected_ids)
-    total_checks = 6 * n_clips + 1
-    passed_checks = drone_pass + traffic_pass + fast_pass + slow_pass + dir_pass + reg_pass + int(fc_ok)
+    total_checks = 7 * n_clips + 1
+    passed_checks = cnt_pass + drone_pass + traffic_pass + fast_pass + slow_pass + dir_pass + reg_pass + int(fc_ok)
     all_ok = passed_checks == total_checks
 
     report["valid_format"] = True
+    report["vehicle_count_passes"] = cnt_pass
     report["drone_speed_passes"] = drone_pass
     report["traffic_speed_passes"] = traffic_pass
     report["fastest_speed_passes"] = fast_pass
@@ -175,6 +254,8 @@ def evaluate(gt: dict[str, Any], pred: Any) -> tuple[int, dict[str, Any]]:
     report["direction_passes"] = dir_pass
     report["regime_passes"] = reg_pass
     report["fastest_clip_match"] = fc_ok
+    report["clips_passed"] = clips_passed
+    report["clips_failed"] = n_clips - clips_passed
     report["passed_checks"] = passed_checks
     report["total_checks"] = total_checks
     report["continuous_score"] = round(passed_checks / float(total_checks), 4)
@@ -212,7 +293,13 @@ def main() -> int:
         else:
             try:
                 text = raw.decode("utf-8")
-                pred = json.loads(text, object_pairs_hook=_reject_dup_keys)
+                pred = json.loads(
+                    text,
+                    object_pairs_hook=_reject_dup_keys,
+                    parse_constant=_reject_constant,
+                    parse_float=_parse_decimal_safe,
+                    parse_int=_parse_int_safe,
+                )
             except Exception as exc:
                 report["error"] = f"invalid JSON: {exc}"
             else:
@@ -221,8 +308,8 @@ def main() -> int:
     Path(args.reward).parent.mkdir(parents=True, exist_ok=True)
     Path(args.reward).write_text(f"{reward}\n", encoding="utf-8")
     Path(args.report).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.report).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(report))
+    Path(args.report).write_text(json.dumps(report, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+    print(json.dumps(report, ensure_ascii=True))
     return 0
 
 

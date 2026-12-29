@@ -21,12 +21,13 @@ You are given twelve silent `6.0`-second (`150` frames at `25 fps`, `640x512`) a
      - Positive (`> 0`): the drone flies left-to-right over the ground (stationary ground features drift leftward in the image, `dx_bg < 0`).
      - Negative (`< 0`): the drone flies right-to-left over the ground (stationary ground features drift rightward in the image, `dx_bg > 0`).
 
-3. **Physical-Vehicle Edie Space-Mean (`traffic_ground_speed_kmh`), Extremes (`fastest_vehicle_speed_kmh`, `slowest_vehicle_speed_kmh`), & Direction (`traffic_direction`):**
+3. **Physical-Vehicle Count (`vehicle_count`), Edie Space-Mean (`traffic_ground_speed_kmh`), Extremes (`fastest_vehicle_speed_kmh`, `slowest_vehicle_speed_kmh`), & Direction (`traffic_direction`):**
    - Define the **active full-traversal physical vehicle set** $\mathcal{V}$ of a clip as all distinct moving physical vehicles inside `roadway_roi_xyxy` whose observed horizontal centroid inside `roadway_roi_xyxy` traverses at least `50%` of the ROI width (`|x_end - x_start| >= 0.5 * (x2 - x1)` in raw image pixels).
-     - Each rigid vehicle chassis or coupled multi-unit combination (tractor-trailer, pickup-utility/boat trailer) counts as **one** physical vehicle (do not double-count separate hot engine/exhaust/bumper sub-features on the same vehicle, and do not miss low-contrast cool-roofed dark vehicles).
+     - Each rigid vehicle chassis or coupled multi-unit combination (tractor-trailer, pickup-utility/boat trailer) counts as **one** physical vehicle (do not double-count separate hot engine/exhaust/bumper sub-features on the same vehicle, do not merge staggered vehicles in adjacent lanes, and do not miss low-contrast cool-roofed dark vehicles).
    - For each distinct physical vehicle $i \in \mathcal{V}$ observed inside `roadway_roi_xyxy` from frame $t_{\text{start}, i}$ to $t_{\text{end}, i}$ (residence duration $\tau_i = t_{\text{end}, i} - t_{\text{start}, i} + 1$ frames) with mean apparent horizontal image-plane velocity $v_{\text{img}, i}$ (`px/frame`), subtracting the target-carriageway ground-plane background drift $dx_{\text{bg}}$ gives its ground-referenced signed horizontal velocity $v_{\text{gnd}, i} = v_{\text{img}, i} - dx_{\text{bg}}$ (`px/frame`) and non-negative ground speed:
      $$s_i = |v_{\text{gnd}, i}| \cdot \text{fps} \cdot \text{meters\_per\_pixel} \cdot 3.6 \quad (\text{in km/h}).$$
    - Report for each clip:
+     - `vehicle_count`: exact integer cardinality $|\mathcal{V}|$ of distinct active full-traversal physical vehicles inside `roadway_roi_xyxy`;
      - `traffic_ground_speed_kmh`: **Edie's generalized physical-vehicle duration-weighted space-mean speed** across $\mathcal{V}$:
        $$\text{traffic\_ground\_speed\_kmh} = \frac{\sum_{i \in \mathcal{V}} s_i\,\tau_i}{\sum_{i \in \mathcal{V}} \tau_i}$$
        (note that thermal-intensity-weighted bulk cross-correlation over-weights bright slow vehicles relative to cool-roofed fast vehicles and does not equal the physical-vehicle space-mean speed);
@@ -49,6 +50,7 @@ Write UTF-8 JSON (without duplicate or whitespace-colliding keys, `<= 256 KiB`) 
 {
   "clips": {
     "highway_01": {
+      "vehicle_count": 5,
       "drone_speed_kmh": 10.0,
       "traffic_ground_speed_kmh": 45.0,
       "fastest_vehicle_speed_kmh": 52.0,
@@ -72,12 +74,13 @@ Write UTF-8 JSON (without duplicate or whitespace-colliding keys, `<= 256 KiB`) 
 }
 ```
 
-Scoring is strictly binary (`{0, 1}`). Your submission scores `1` if and only if **all** of the following `73` checks hold simultaneously (evaluated via exact decimal arithmetic with inclusive boundaries):
+Scoring is strictly binary (`{0, 1}`). Your submission scores `1` if and only if **all** of the following `85` checks hold simultaneously (evaluated via exact decimal arithmetic with inclusive boundaries):
 - For every clip `highway_01`..`highway_12`:
-  - `|drone_speed_kmh - gt_drone_speed_kmh| <= 2.0` km/h;
-  - `|traffic_ground_speed_kmh - gt_traffic_ground_speed_kmh| <= 3.2` km/h;
-  - `|fastest_vehicle_speed_kmh - gt_fastest_vehicle_speed_kmh| <= 4.0` km/h;
-  - `|slowest_vehicle_speed_kmh - gt_slowest_vehicle_speed_kmh| <= 4.0` km/h;
+  - `vehicle_count == gt_vehicle_count` (exact non-negative integer, `12 / 12`);
+  - `|drone_speed_kmh - gt_drone_speed_kmh| <= 1.6` km/h;
+  - `|traffic_ground_speed_kmh - gt_traffic_ground_speed_kmh| <= 2.4` km/h;
+  - `|fastest_vehicle_speed_kmh - gt_fastest_vehicle_speed_kmh| <= 3.0` km/h;
+  - `|slowest_vehicle_speed_kmh - gt_slowest_vehicle_speed_kmh| <= 3.0` km/h;
   - `traffic_direction` matches ground truth (`12 / 12` exact);
   - `regime` matches ground truth (`12 / 12` exact);
 - `fastest_clip` matches the exact ground-truth highest-speed clip ID.
