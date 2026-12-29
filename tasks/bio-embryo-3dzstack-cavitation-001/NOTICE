@@ -1,0 +1,26 @@
+Dataset Attribution and License Notice
+======================================
+
+The 10 volumetric 3D live-cell mouse embryogenesis Z-stack videos
+(`environment/assets/embryo_01.mp4`..`embryo_10.mp4`) and their manual 3D
+nuclear instance annotations (`GroundTruth_QCANet`) originate from Broad
+Institute Bioimage Benchmark Collection dataset BBBC050 (Version 2):
+
+  Yuta Tokuoka, Takahiro G. Yamada, Daisuke Mashiko, Zenki Ikeda,
+  Noriko F. Hiroi, Tetsuya J. Kobayashi, Kazuo Yamagata, and Akira Funahashi,
+  "3D convolutional neural networks-based segmentation to acquire quantitative
+  criteria of the nucleus during mouse embryogenesis",
+  npj Systems Biology and Applications 6, 32 (2020).
+  DOI: https://doi.org/10.1038/s41540-020-00152-8
+  Archive: https://bbbc.broadinstitute.org/BBBC050
+  Copyright holder: Akira Funahashi (Keio University).
+
+License: Creative Commons Attribution 3.0 Unported (CC-BY-3.0; commercial use
+explicitly permitted).
+
+Modifications for Vision's Last Exam (VLE):
+- Selected 10 distinct mouse embryos (`Emb01`..`Emb09`, `Emb11` at `t501`, 51
+  Z-sections at 0.80 x 0.80 x 1.75 um/voxel), suppressed 3x3 hot-pixel spikes,
+  applied [1.0, 99.95] percentile 8-bit scaling, zero-padded onto uniform
+  160x160 frames without spatial resampling, and encoded metadata-stripped
+  silent H.264 MP4 Z-stack videos (`10 fps`, `0` audio streams).

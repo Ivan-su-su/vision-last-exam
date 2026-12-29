@@ -1,0 +1,42 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/bio-embryo-3dzstack-cavitation-001"
+version = "0.1.0"
+description = "Volumetric 3D fluorescence Z-stack morphometry of live mammalian pre-implantation embryogenesis across silent optical-section sweeps: 3D blastomere census, axially stacked Z-occlusion pair enumeration, physical nuclear volume, 3D blastocoel cavitation dipole asymmetry, and trophectoderm radial shell dispersion"
+keywords = ["vle", "superhuman-vision", "life-sciences", "developmental-biology", "embryogenesis", "blastocyst", "3d-microscopy", "z-stack", "hyper-capacity", "D03", "bio"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D03 Life Sciences & Agri-Food"
+capability = "II. Hyper-Capacity"
+modality = "silent_video"
+source_platform = "bbbc"
+source_id = "BBBC050 (doi:10.1038/s41540-020-00152-8)"
+source_license = "CC-BY-3.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "160x160"
+video_fps = 10
+video_duration_sec = 5.1
+reward_rule = "binary pass/fail {0, 1}: 1 iff across all 10 3D embryo Z-stack videos and cohort_summary (54 graded entries), every embryo's blastomere_3d_count is within +-2 inclusive, z_stacked_occlusion_pair_count is within +-3 inclusive, median_nuclear_volume_um3 is within +-78.0 inclusive, blastocoel_cavity_dipole_um is within +-0.50 inclusive, trophectoderm_shell_radial_cv is within +-0.0125 inclusive, total_blastomere_3d_count is within +-10 inclusive, and all three thresholded embryo-ID sets match as exact sets"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

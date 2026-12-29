@@ -1,0 +1,124 @@
+{
+  "calibration": {
+    "dx_um": 0.8,
+    "dy_um": 0.8,
+    "dz_um": 1.75,
+    "min_volume_um3": 120.0,
+    "min_voxels": 108,
+    "z_occlusion_r_xy_max_um": 7.55,
+    "z_occlusion_dz_min_um": 5.25
+  },
+  "tolerances": {
+    "blastomere_3d_count": 2,
+    "z_stacked_occlusion_pair_count": 3,
+    "median_nuclear_volume_um3": 78.0,
+    "blastocoel_cavity_dipole_um": 0.5,
+    "trophectoderm_shell_radial_cv": 0.0125,
+    "total_blastomere_3d_count": 10
+  },
+  "thresholds": {
+    "median_nuclear_volume_um3_min": 1597.4,
+    "blastocoel_cavity_dipole_um_min": 6.4913,
+    "trophectoderm_shell_radial_cv_min": 0.1816
+  },
+  "embryos": {
+    "embryo_01": {
+      "blastomere_3d_count": 48,
+      "z_stacked_occlusion_pair_count": 35,
+      "median_nuclear_volume_um3": 1439.76,
+      "blastocoel_cavity_dipole_um": 7.7807,
+      "trophectoderm_shell_radial_cv": 0.2902
+    },
+    "embryo_02": {
+      "blastomere_3d_count": 42,
+      "z_stacked_occlusion_pair_count": 9,
+      "median_nuclear_volume_um3": 2142.56,
+      "blastocoel_cavity_dipole_um": 8.208,
+      "trophectoderm_shell_radial_cv": 0.1465
+    },
+    "embryo_03": {
+      "blastomere_3d_count": 19,
+      "z_stacked_occlusion_pair_count": 7,
+      "median_nuclear_volume_um3": 1218.56,
+      "blastocoel_cavity_dipole_um": 7.4651,
+      "trophectoderm_shell_radial_cv": 0.2786
+    },
+    "embryo_04": {
+      "blastomere_3d_count": 49,
+      "z_stacked_occlusion_pair_count": 16,
+      "median_nuclear_volume_um3": 1428.0,
+      "blastocoel_cavity_dipole_um": 10.6094,
+      "trophectoderm_shell_radial_cv": 0.1094
+    },
+    "embryo_05": {
+      "blastomere_3d_count": 23,
+      "z_stacked_occlusion_pair_count": 9,
+      "median_nuclear_volume_um3": 1924.16,
+      "blastocoel_cavity_dipole_um": 15.093,
+      "trophectoderm_shell_radial_cv": 0.1659
+    },
+    "embryo_06": {
+      "blastomere_3d_count": 39,
+      "z_stacked_occlusion_pair_count": 19,
+      "median_nuclear_volume_um3": 1429.12,
+      "blastocoel_cavity_dipole_um": 5.1662,
+      "trophectoderm_shell_radial_cv": 0.1974
+    },
+    "embryo_07": {
+      "blastomere_3d_count": 36,
+      "z_stacked_occlusion_pair_count": 24,
+      "median_nuclear_volume_um3": 2017.68,
+      "blastocoel_cavity_dipole_um": 5.5175,
+      "trophectoderm_shell_radial_cv": 0.2075
+    },
+    "embryo_08": {
+      "blastomere_3d_count": 37,
+      "z_stacked_occlusion_pair_count": 12,
+      "median_nuclear_volume_um3": 2116.8,
+      "blastocoel_cavity_dipole_um": 9.6326,
+      "trophectoderm_shell_radial_cv": 0.1646
+    },
+    "embryo_09": {
+      "blastomere_3d_count": 33,
+      "z_stacked_occlusion_pair_count": 12,
+      "median_nuclear_volume_um3": 1755.04,
+      "blastocoel_cavity_dipole_um": 8.495,
+      "trophectoderm_shell_radial_cv": 0.2558
+    },
+    "embryo_10": {
+      "blastomere_3d_count": 44,
+      "z_stacked_occlusion_pair_count": 8,
+      "median_nuclear_volume_um3": 1888.32,
+      "blastocoel_cavity_dipole_um": 10.1917,
+      "trophectoderm_shell_radial_cv": 0.1069
+    }
+  },
+  "cohort_summary": {
+    "total_blastomere_3d_count": 370,
+    "large_nucleus_embryo_ids": [
+      "embryo_02",
+      "embryo_05",
+      "embryo_07",
+      "embryo_08",
+      "embryo_09",
+      "embryo_10"
+    ],
+    "eccentric_blastocoel_embryo_ids": [
+      "embryo_01",
+      "embryo_02",
+      "embryo_03",
+      "embryo_04",
+      "embryo_05",
+      "embryo_08",
+      "embryo_09",
+      "embryo_10"
+    ],
+    "high_radial_dispersion_embryo_ids": [
+      "embryo_01",
+      "embryo_03",
+      "embryo_06",
+      "embryo_07",
+      "embryo_09"
+    ]
+  }
+}

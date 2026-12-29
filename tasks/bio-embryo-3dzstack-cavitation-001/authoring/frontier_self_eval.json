@@ -1,0 +1,37 @@
+{
+  "task_id": "bio-embryo-3dzstack-cavitation-001",
+  "model": "Gemini Carbon (High)",
+  "model_id": "gemini-4-carbon-high",
+  "execution_environment": "Harbor Docker container (vle-pinned-cv413:latest, --network=none, 4 CPUs, 8 GiB RAM, Python 3.11, numpy==2.2.6, scipy==1.15.2, pillow==11.1.0, opencv-python-headless==4.13.0.92)",
+  "airgapped": true,
+  "web_search_calls": 0,
+  "started_at_utc": "2026-12-29T21:38:48Z",
+  "finished_at_utc": "2026-12-29T22:10:46Z",
+  "duration_sec": 1918,
+  "total_steps": 113,
+  "total_tool_calls": 50,
+  "tool_call_breakdown": {
+    "read_file": 16,
+    "run_command": 27,
+    "manage_task": 5,
+    "post_message": 1,
+    "swarm_wait": 1
+  },
+  "reward": 0,
+  "schema_valid": true,
+  "verifier_report": {
+    "schema_valid": true,
+    "reward": 0,
+    "embryos_all_ok": 0,
+    "total_embryos": 10,
+    "subchecks_passed": 23,
+    "total_subchecks": 54,
+    "summary_checks": {
+      "total_blastomere_3d_count_ok": true,
+      "large_nucleus_embryo_ids_exact": false,
+      "eccentric_blastocoel_embryo_ids_exact": false,
+      "high_radial_dispersion_embryo_ids_exact": true
+    }
+  },
+  "observed_failure_summary": "Airgapped Gemini Carbon (High) scored reward=0 (0/10 videos all_ok, 23/54 subchecks: count 5/10, Z-pairs 6/10, dipole 4/10, radial_CV 6/10, total_count=374 vs 370 ok, high_radial_dispersion_ids 5/5 exact): 3D Wiener axial PSF de-coning + spherical Otsu shaved axial Z-caps off interphase/prophase nuclei (0/10 median_nuclear_volume_um3: embryo_02 1150.2 vs 2142.6 -12.72x, embryo_08 1191.7 vs 2116.8 -11.86x), still merged stacked ICM blastomeres in embryo_01 (Z-pairs 21 vs 35 -4.67x, N=44 vs 48), and over-split large blastomeres in embryo_08 (N=45 vs 37 +4.00x)."
+}
