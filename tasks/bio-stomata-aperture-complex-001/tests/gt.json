@@ -1,0 +1,132 @@
+{
+  "stomata_count_rel_tolerance": 0.06,
+  "stomata_count_min_abs_tolerance": 3,
+  "open_pore_count_rel_tolerance": 0.08,
+  "open_pore_count_min_abs_tolerance": 2,
+  "guard_ratio_abs_tolerance": 0.04,
+  "pore_pct_rel_tolerance": 0.12,
+  "pore_pct_min_abs_tolerance": 0.45,
+  "axis_deg_abs_tolerance": 4.5,
+  "micrographs": {
+    "micrograph_01": {
+      "width": 2592,
+      "height": 1944,
+      "active_fov_height": 1896,
+      "unclipped_stomata_count": 54,
+      "open_pore_stomata_count": 0,
+      "median_guard_to_complex_ratio": 0.4802,
+      "mean_open_pore_to_complex_pct": 0.0,
+      "dominant_stomatal_axis_deg": 86.5
+    },
+    "micrograph_02": {
+      "width": 2560,
+      "height": 2048,
+      "active_fov_height": 1997,
+      "unclipped_stomata_count": 64,
+      "open_pore_stomata_count": 54,
+      "median_guard_to_complex_ratio": 0.5186,
+      "mean_open_pore_to_complex_pct": 5.092,
+      "dominant_stomatal_axis_deg": 84.29
+    },
+    "micrograph_03": {
+      "width": 2592,
+      "height": 1944,
+      "active_fov_height": 1896,
+      "unclipped_stomata_count": 55,
+      "open_pore_stomata_count": 1,
+      "median_guard_to_complex_ratio": 0.3843,
+      "mean_open_pore_to_complex_pct": 0.688,
+      "dominant_stomatal_axis_deg": 98.23
+    },
+    "micrograph_04": {
+      "width": 2560,
+      "height": 2048,
+      "active_fov_height": 1997,
+      "unclipped_stomata_count": 78,
+      "open_pore_stomata_count": 0,
+      "median_guard_to_complex_ratio": 0.3868,
+      "mean_open_pore_to_complex_pct": 0.0,
+      "dominant_stomatal_axis_deg": 93.23
+    },
+    "micrograph_05": {
+      "width": 2592,
+      "height": 1944,
+      "active_fov_height": 1896,
+      "unclipped_stomata_count": 47,
+      "open_pore_stomata_count": 43,
+      "median_guard_to_complex_ratio": 0.5357,
+      "mean_open_pore_to_complex_pct": 6.134,
+      "dominant_stomatal_axis_deg": 78.09
+    },
+    "micrograph_06": {
+      "width": 2592,
+      "height": 1944,
+      "active_fov_height": 1896,
+      "unclipped_stomata_count": 45,
+      "open_pore_stomata_count": 36,
+      "median_guard_to_complex_ratio": 0.5695,
+      "mean_open_pore_to_complex_pct": 5.099,
+      "dominant_stomatal_axis_deg": 90.71
+    },
+    "micrograph_07": {
+      "width": 2592,
+      "height": 1944,
+      "active_fov_height": 1896,
+      "unclipped_stomata_count": 53,
+      "open_pore_stomata_count": 26,
+      "median_guard_to_complex_ratio": 0.4454,
+      "mean_open_pore_to_complex_pct": 3.844,
+      "dominant_stomatal_axis_deg": 94.8
+    },
+    "micrograph_08": {
+      "width": 2560,
+      "height": 2048,
+      "active_fov_height": 1997,
+      "unclipped_stomata_count": 45,
+      "open_pore_stomata_count": 34,
+      "median_guard_to_complex_ratio": 0.4314,
+      "mean_open_pore_to_complex_pct": 3.01,
+      "dominant_stomatal_axis_deg": 88.5
+    },
+    "micrograph_09": {
+      "width": 2592,
+      "height": 1944,
+      "active_fov_height": 1896,
+      "unclipped_stomata_count": 57,
+      "open_pore_stomata_count": 6,
+      "median_guard_to_complex_ratio": 0.4546,
+      "mean_open_pore_to_complex_pct": 1.496,
+      "dominant_stomatal_axis_deg": 43.49
+    },
+    "micrograph_10": {
+      "width": 2592,
+      "height": 1944,
+      "active_fov_height": 1896,
+      "unclipped_stomata_count": 50,
+      "open_pore_stomata_count": 0,
+      "median_guard_to_complex_ratio": 0.3703,
+      "mean_open_pore_to_complex_pct": 0.0,
+      "dominant_stomatal_axis_deg": 50.05
+    },
+    "micrograph_11": {
+      "width": 2592,
+      "height": 1944,
+      "active_fov_height": 1896,
+      "unclipped_stomata_count": 78,
+      "open_pore_stomata_count": 36,
+      "median_guard_to_complex_ratio": 0.5179,
+      "mean_open_pore_to_complex_pct": 3.739,
+      "dominant_stomatal_axis_deg": 118.01
+    },
+    "micrograph_12": {
+      "width": 2592,
+      "height": 1944,
+      "active_fov_height": 1896,
+      "unclipped_stomata_count": 44,
+      "open_pore_stomata_count": 0,
+      "median_guard_to_complex_ratio": 0.5501,
+      "mean_open_pore_to_complex_pct": 0.0,
+      "dominant_stomatal_axis_deg": 100.82
+    }
+  }
+}

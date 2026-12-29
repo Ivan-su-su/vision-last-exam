@@ -1,0 +1,21 @@
+Third-Party Dataset Attribution Notice
+======================================
+
+Task: vle/bio-stomata-aperture-complex-001
+
+Source Dataset:
+  Title:    StomataSeg: Multi-part Instance Segmentation Dataset of Grass Stomatal Complexes in Sorghum bicolor
+  Authors:  G. Huang et al. (StomataSeg benchmark release, original_images/test split)
+  Platform: Zenodo
+  DOI:      https://doi.org/10.5281/zenodo.18216859
+  Record:   https://zenodo.org/records/18216859
+  License:  Creative Commons Attribution 4.0 International (CC BY 4.0)
+            https://creativecommons.org/licenses/by/4.0/
+
+Modifications Performed for VLE Packaging:
+  - Selected a deterministic 12-micrograph cohort from original_images/test/test.json
+    (all 8 border-invariant open-pore micrographs with >= 44 unclipped complexes plus
+    the highest-density closed-pore control micrograph from each of the 4 Sorghum genotypes),
+    and renamed files to anonymized neutral identifiers micrograph_01.jpg through micrograph_12.jpg.
+  - Losslessly stripped JPEG APP0..APP15 (JFIF/EXIF) and COM metadata segments without
+    re-encoding the DCT scan bitstream (100% bit-exact decoded RGB pixel identity preserved).

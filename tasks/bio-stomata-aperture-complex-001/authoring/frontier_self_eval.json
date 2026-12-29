@@ -1,0 +1,30 @@
+{
+  "task_id": "bio-stomata-aperture-complex-001",
+  "model": "Gemini Carbon (High)",
+  "model_id": "gemini-4-carbon-high",
+  "execution_environment": "Harbor Docker container (vle-pinned-cv413:latest, --network=none, 4 CPUs, 8 GiB RAM, Python 3.11, numpy==2.2.6, scipy==1.15.2, pillow==11.1.0, opencv-python-headless==4.13.0.92)",
+  "airgapped": true,
+  "web_search_calls": 0,
+  "started_at_utc": "2026-12-29T12:52:30Z",
+  "finished_at_utc": "2026-12-29T14:46:41Z",
+  "duration_sec": 6851,
+  "total_steps": 165,
+  "total_tool_calls": 101,
+  "tool_call_breakdown": {
+    "run_command": 26,
+    "read_file": 63,
+    "manage_task": 9,
+    "schedule": 1,
+    "post_message": 1,
+    "swarm_wait": 1
+  },
+  "reward": 0,
+  "schema_valid": true,
+  "verifier_report": {
+    "pass": false,
+    "reward": 0,
+    "micrographs_passed": 1,
+    "micrographs_total": 12
+  },
+  "observed_failure_summary": "Airgapped Gemini Carbon (High) finished cleanly in 114.2 min (<120 min Harbor timeout, web_search=0) and wrote valid /workspace/answer.json, solving micrograph_01 100% end-to-end (5/5 metrics: N=53/54, open=0/0, G/C=0.4658/0.4802, axis=86.19/86.50 deg) and passing 10/12 dominant_stomatal_axis_deg checks (0.12-3.11 deg err) + 6/12 open-pore counts, confirming unambiguous FOV, orientation, and schema rules. It scored reward = 0 (1/12 micrographs exact [8.3%], 27/60 subchecks) due to dense epidermal distractors and nested wall contrast bottlenecks: cork-silica/pavement cell pairs triggered severe false-positive complex counts on micrograph_10 (132/50 [27.3x tol]), micrograph_12 (94/44 [16.7x]), and micrograph_09 (106/57 [14.3x]); narrow slit pores were missed on micrograph_07 (0/26 [12.5x]) while refractive closed seams were over-counted as open on micrograph_06/08/11 (2.8x-3.8x) and open-pore area % was underestimated (micrograph_02/05 3.3x-3.8x); and faint lateral subsidiary walls failed 8/12 G/C ratios (up to 3.44x tol on micrograph_03)."
+}

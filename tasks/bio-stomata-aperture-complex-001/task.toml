@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/bio-stomata-aperture-complex-001"
+version = "0.1.0"
+description = "Dense multi-image epidermal morphometry of 670 unclipped 4-cell grass stomatal complexes and 236 physiologically open stomatal pores across 12 Sorghum bicolor optical micrographs (5 MP each): per-micrograph unclipped complex census, open-pore turgor census, nested guard-to-complex area ratio, open-pore aperture percentage, and 180-degree axial stomatal file orientation"
+keywords = ["vle", "superhuman-vision", "life-sciences", "agri-food", "plant-physiology", "stomata", "guard-cells", "microscopy", "hyper-capacity", "D03", "bio"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D03 Life Sciences & Agri-Food"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+source_platform = "zenodo"
+source_id = "10.5281/zenodo.18216859"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 12
+image_resolution = "2560x2048..2592x1944"
+reward_rule = "binary pass/fail {0, 1}: 1 iff across all 12 Sorghum bicolor epidermal micrographs (60 graded entries), every micrograph's unclipped_stomata_count is within +-max(3, 0.06*gt) inclusive, open_pore_stomata_count is within +-max(2, 0.08*gt) inclusive, median_guard_to_complex_ratio is within +-0.04 inclusive, mean_open_pore_to_complex_pct is within +-max(0.45, 0.12*gt) inclusive, and 180-degree wraparound dominant_stomatal_axis_deg error min(|pred-gt|, 180-|pred-gt|) is <= 4.5 deg inclusive"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
