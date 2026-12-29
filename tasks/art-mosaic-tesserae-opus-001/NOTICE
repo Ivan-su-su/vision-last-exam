@@ -1,0 +1,12 @@
+Third-Party Data Attribution and License Notice
+===============================================
+
+Task ID: art-mosaic-tesserae-opus-001
+
+1. Mosaic Tesserae Photographs and Human-Annotated Ground-Truth Segmentation Masks
+   - Dataset Title: Mosaics Images Dataset (ckapelonis02/mosaics-images)
+   - Authors: Charilaos Kapelonis, Marios Antonakakis, Konstantinos Politof, Aristomenis Antoniadis, and Michalis Zervakis (Technical University of Crete)
+   - Repository URL: https://huggingface.co/datasets/ckapelonis02/mosaics-images
+   - Associated Publication: Kapelonis, C., Antonakakis, M., Politof, K., Antoniadis, A., & Zervakis, M. (2025). "Automated Mosaic Tesserae Segmentation via Deep Learning Techniques." 2025 IEEE International Conference on Imaging Systems and Techniques (IST) / arXiv:2512.18406.
+   - License: MIT License
+   - Modifications for Evaluation: Ten high-resolution mosaic photographs (butterfly, chicken, duck_2, pattern_3, pattern_5, pattern_6, pattern_7, pattern_8, pattern_9, pattern_10) were losslessly stripped of EXIF/XMP/comment metadata segments while preserving 100% bit-exact decoded RGB pixel values and shuffled into mosaic_01.jpg through mosaic_10.jpg.

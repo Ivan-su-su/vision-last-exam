@@ -1,0 +1,38 @@
+{
+  "task_id": "art-mosaic-tesserae-opus-001",
+  "model": "Gemini Carbon (High)",
+  "model_id": "gemini-4-carbon-high",
+  "execution_environment": "Harbor Docker (vle-pinned-cv413:latest, --network=none, 4 CPUs, 8 GiB RAM, Python 3.11, numpy==2.2.6, scipy==1.15.2, pillow==11.1.0, opencv-python-headless==4.13.0.92 + 1:1 visual crop inspection)",
+  "airgapped": true,
+  "web_search_calls": 0,
+  "started_at_utc": "2026-12-29T14:17:24Z",
+  "answer_written_at_utc": "2026-12-29T15:17:06Z",
+  "duration_sec": 3582,
+  "total_steps": 123,
+  "total_tool_calls": 68,
+  "tool_call_breakdown": {
+    "read_file": 41,
+    "run_command": 23,
+    "manage_task": 4
+  },
+  "reward": 0,
+  "schema_valid": true,
+  "verifier_report": {
+    "pass": false,
+    "mosaics_all_ok": "2/10",
+    "mosaics_count_ok": "5/10",
+    "mosaics_packing_ok": "3/10",
+    "mosaics_aspect_ratio_ok": "6/10",
+    "mosaics_r4_ok": "8/10",
+    "mosaics_luma_iqr_ok": "7/10",
+    "total_tesserae_ok": true,
+    "polychrome_ids_exact": true,
+    "rectilinear_ids_exact": true,
+    "max_count_tol_ratio": "2.0833",
+    "max_packing_error": "0.100539",
+    "max_aspect_ratio_error": "0.118402",
+    "max_r4_error": "0.0883",
+    "max_luma_iqr_error": "8.8075"
+  },
+  "observed_failure_summary": "Airgapped Gemini Carbon (High) used 1:1 crop inspection + LAB/RGB mortar modeling, tophat/blackhat joints, and 4-connected watershed, writing schema-valid /workspace/answer.json in 3,582s and scoring reward=0 (2/10 panels exact: mosaic_04, mosaic_08; 8/10 failed). All 3 cohort_summary fields passed (total=7427 vs 7346; polychrome & rectilinear IDs exact), proving zero spec ambiguity, while stone-vs-mortar segmentation failed: count 5/10 (over-split veined mosaic_01: 897 vs 797, 2.08x tol; merged hairline joints on mosaic_06: 1343 vs 1437 & mosaic_05: 364 vs 394), packing 3/10 (up to 4.02x tol on mosaic_10: 0.7316 vs 0.8321), aspect ratio 6/10 (2.15x tol on mosaic_05), R4 8/10, luma IQR 7/10."
+}

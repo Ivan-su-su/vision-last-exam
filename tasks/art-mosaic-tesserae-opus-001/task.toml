@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = ["/workspace/answer.json"]
+
+[task]
+name = "vle/art-mosaic-tesserae-opus-001"
+version = "1.0.0"
+description = "Segment 7,346 dense stone and glass mosaic tesserae across 10 figurative and pavement mosaics to recover unclipped tessera counts, stone-to-bed packing fractions, inertia aspect ratios, 4-fold andamento course-alignment order R4, and polychrome luminance diversity."
+keywords = ["mosaic", "tesserae", "cultural-heritage", "opus-tessellatum", "opus-vermiculatum", "andamento", "hyper-capacity"]
+
+[metadata]
+domain = "D10 Arts & Media"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+audio_removed = true
+image_count = 10
+image_resolution = "variable"
+source_platform = "huggingface"
+source_id = "ckapelonis02/mosaics-images"
+source_license = "MIT"
+face_policy = "strict_zero_face"
+reward_rule = "binary"
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 180

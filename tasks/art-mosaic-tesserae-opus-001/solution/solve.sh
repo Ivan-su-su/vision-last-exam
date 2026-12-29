@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+workspace="${VLE_WORKSPACE_DIR:-/workspace}"
+py="${VLE_PYTHON:-python3}"
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+"$py" "$script_dir/solve_mosaic.py" --workspace "$workspace"
