@@ -1,0 +1,158 @@
+{
+  "vertical_rel_tolerance": 0.08,
+  "vertical_min_abs_tolerance": 3,
+  "horizontal_rel_tolerance": 0.08,
+  "horizontal_min_abs_tolerance": 3,
+  "oblique_rel_tolerance": 0.12,
+  "oblique_min_abs_tolerance": 3,
+  "winkelhaken_rel_tolerance": 0.15,
+  "winkelhaken_min_abs_tolerance": 2,
+  "target_sign_bbox_min_iou": 0.65,
+  "target_sign_wedge_abs_tolerance": 1,
+  "tablets": {
+    "tablet_01": {
+      "width": 999,
+      "height": 1105,
+      "target_line": 2,
+      "target_sign_from_left": 1,
+      "target_description": "Line 2 from top, 1st (leftmost) sign",
+      "vertical_wedge_count": 60,
+      "horizontal_wedge_count": 85,
+      "oblique_wedge_count": 40,
+      "winkelhaken_count": 31,
+      "target_sign_bbox": [
+        86.6,
+        202.0,
+        223.9,
+        416.6
+      ],
+      "target_sign_wedge_count": 7
+    },
+    "tablet_02": {
+      "width": 830,
+      "height": 953,
+      "target_line": 1,
+      "target_sign_from_left": 2,
+      "target_description": "Line 1 from top, 2nd sign from left",
+      "vertical_wedge_count": 47,
+      "horizontal_wedge_count": 48,
+      "oblique_wedge_count": 27,
+      "winkelhaken_count": 4,
+      "target_sign_bbox": [
+        158.4,
+        63.9,
+        335.7,
+        226.6
+      ],
+      "target_sign_wedge_count": 11
+    },
+    "tablet_03": {
+      "width": 928,
+      "height": 956,
+      "target_line": 4,
+      "target_sign_from_left": 3,
+      "target_description": "Line 4 from top, 3rd (rightmost) sign",
+      "vertical_wedge_count": 45,
+      "horizontal_wedge_count": 44,
+      "oblique_wedge_count": 21,
+      "winkelhaken_count": 6,
+      "target_sign_bbox": [
+        583.2,
+        610.2,
+        881.4,
+        810.2
+      ],
+      "target_sign_wedge_count": 11
+    },
+    "tablet_04": {
+      "width": 919,
+      "height": 1044,
+      "target_line": 3,
+      "target_sign_from_left": 1,
+      "target_description": "Line 3 from top, 1st (leftmost) sign",
+      "vertical_wedge_count": 45,
+      "horizontal_wedge_count": 52,
+      "oblique_wedge_count": 29,
+      "winkelhaken_count": 7,
+      "target_sign_bbox": [
+        63.4,
+        357.8,
+        327.0,
+        546.0
+      ],
+      "target_sign_wedge_count": 7
+    },
+    "tablet_05": {
+      "width": 894,
+      "height": 1027,
+      "target_line": 5,
+      "target_sign_from_left": 2,
+      "target_description": "Line 5 from top, 2nd sign from left",
+      "vertical_wedge_count": 41,
+      "horizontal_wedge_count": 59,
+      "oblique_wedge_count": 40,
+      "winkelhaken_count": 10,
+      "target_sign_bbox": [
+        217.8,
+        632.5,
+        448.7,
+        774.3
+      ],
+      "target_sign_wedge_count": 9
+    },
+    "tablet_06": {
+      "width": 919,
+      "height": 1044,
+      "target_line": 1,
+      "target_sign_from_left": 1,
+      "target_description": "Line 1 from top, 1st (leftmost) sign",
+      "vertical_wedge_count": 56,
+      "horizontal_wedge_count": 112,
+      "oblique_wedge_count": 41,
+      "winkelhaken_count": 21,
+      "target_sign_bbox": [
+        34.9,
+        12.8,
+        279.8,
+        131.9
+      ],
+      "target_sign_wedge_count": 9
+    },
+    "tablet_07": {
+      "width": 982,
+      "height": 1075,
+      "target_line": 3,
+      "target_sign_from_left": 2,
+      "target_description": "Line 3 from top, 2nd sign from left",
+      "vertical_wedge_count": 57,
+      "horizontal_wedge_count": 84,
+      "oblique_wedge_count": 37,
+      "winkelhaken_count": 7,
+      "target_sign_bbox": [
+        251.6,
+        352.9,
+        489.8,
+        502.9
+      ],
+      "target_sign_wedge_count": 9
+    },
+    "tablet_08": {
+      "width": 982,
+      "height": 1075,
+      "target_line": 4,
+      "target_sign_from_left": 2,
+      "target_description": "Line 4 from top, 2nd sign from left",
+      "vertical_wedge_count": 71,
+      "horizontal_wedge_count": 66,
+      "oblique_wedge_count": 33,
+      "winkelhaken_count": 18,
+      "target_sign_bbox": [
+        193.1,
+        455.8,
+        514.0,
+        598.5
+      ],
+      "target_sign_wedge_count": 12
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "task_id": "comm-cuneiform-raking-wedges-001",
+  "model": "Gemini Carbon (High)",
+  "model_id": "gemini-4-carbon-high",
+  "execution_environment": "Harbor Docker container (vle-pinned-cv413:latest, --network=none, 4 CPUs, 8 GiB RAM, Python 3.11, numpy==2.2.6, scipy==1.15.2, pillow==11.1.0, opencv-python-headless==4.13.0.92)",
+  "airgapped": true,
+  "web_search_calls": 0,
+  "started_at_utc": "2026-12-29T10:52:06Z",
+  "finished_at_utc": "2026-12-29T11:17:44Z",
+  "duration_sec": 1538,
+  "total_steps": 107,
+  "total_tool_calls": 85,
+  "tool_call_breakdown": {
+    "run_command": 15,
+    "read_file": 67,
+    "manage_task": 1,
+    "post_message": 1,
+    "swarm_wait": 1
+  },
+  "reward": 0,
+  "schema_valid": true,
+  "verifier_report": {
+    "pass": false,
+    "reward": 0,
+    "tablets_passed": 0,
+    "tablets_total": 8
+  },
+  "observed_failure_summary": "Airgapped Gemini Carbon (High) finished cleanly in 25.8 min and wrote valid /workspace/answer.json (web_search=0), localizing 7/8 target_sign_bbox targets with IoU 0.721-0.907 (>=0.65) and passing 3/8 target_sign_wedge_count checks (tablet_04/05/07) plus tablet_03/07 Winkelhaken & tablet_01 oblique counts, confirming unambiguous row/sign indexing and schema rules. It scored reward = 0 (0/8 tablets exact, 13/48 subchecks) due to 3D micro-relief & raking-azimuth bottlenecks: fused parallel fine vertical/horizontal comb wedges inside compound signs (V=37/60 [4.79x tol] on tablet_01, V=44/71 [4.75x] & pitted-clay bbox IoU=0.554 [nw=5/12] on tablet_08, H=83/112 [3.24x] on tablet_06, H=39/59 [4.24x] on tablet_05) and misclassified azimuth-aligned short oblique shafts as Winkelhaken impressions (tablet_02 O=9/27 [5.56x] vs W=16/4 [6.00x]; tablet_05 O=19/40 [4.38x] vs W=22/10 [6.00x]; tablet_06 O=12/41 [5.89x])."
+}

@@ -1,0 +1,19 @@
+Third-Party Dataset Attribution & License Notice (`comm-cuneiform-raking-wedges-001`)
+=====================================================================================
+
+1. 3D Raking-Light & Multi-Scale Curvature Tablet Renderings (`HeiCuBeDa`):
+   - Title: Heidelberg Cuneiform Benchmark Dataset for the Hilprecht Collection (`HeiCuBeDa`)
+   - Authors: Hubert Mara and Timo Homburg (Heidelberg University / Mainz University of Applied Sciences)
+   - Persistent DOI: https://doi.org/10.11588/DATA/IE8CCN (heiDATA)
+   - Artifact Collection: Hilprecht Collection of Babylonian Antiquities, Friedrich Schiller University Jena (`HS_1001`, `HS_1002`, `HS_1006`, `HS_1010`, `HS_1013`, `HS_1014`)
+   - License: Creative Commons Attribution 4.0 International (`CC-BY-4.0`) / `CC-BY-SA-4.0` (`heidIcon` mixed MSII renderings)
+
+2. Human Assyriologist Sign & Wedge-Constellation Annotations (`MaiCuBeDa` / TACUME):
+   - Title: Mainz Cuneiform Benchmark Dataset (`MaiCuBeDa`) & Cuneiform Wedge-Constellation Benchmark
+   - Authors: Timo Homburg, Hubert Mara, Ernst Stötzner, and Jan Bullenkamp
+   - Persistent DOIs: https://doi.org/10.11588/DATA/QSNIQ2 and https://doi.org/10.2312/gch.20231157 (*"CNN based Cuneiform Sign Detection Learned from Annotated 3D Renderings and Mapped Photographs with Illumination Augmentation"*, Eurographics Workshop on Graphics and Cultural Heritage, 2023)
+   - Canonical Repository: https://gitlab.com/tacume/maicubeda
+   - License: Creative Commons Attribution-ShareAlike 4.0 International (`CC-BY-SA-4.0`, https://creativecommons.org/licenses/by-sa/4.0/)
+
+Redistribution Notes:
+- All 16 images in `environment/assets/tablets/` (`tablet_01_raking.png`, `tablet_01_relief.png` .. `tablet_08_raking.png`, `tablet_08_relief.png`) are pixel-registered lossless stripped PNG derivatives redistributed under `CC-BY-SA-4.0` with full creator and DOI attribution above.
