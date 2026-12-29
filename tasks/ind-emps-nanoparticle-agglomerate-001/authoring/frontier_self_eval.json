@@ -1,0 +1,30 @@
+{
+  "task_id": "ind-emps-nanoparticle-agglomerate-001",
+  "model": "Gemini Carbon (High)",
+  "model_id": "gemini-4-carbon-high",
+  "execution_environment": "Harbor Docker container (vle-pinned-cv413:latest, --network=none, 4 CPUs, 8 GiB RAM, Python 3.11, numpy==2.2.6, scipy==1.15.2, pillow==11.1.0, opencv-python-headless==4.13.0.92)",
+  "airgapped": true,
+  "web_search_calls": 0,
+  "started_at_utc": "2026-12-29T08:23:37Z",
+  "finished_at_utc": "2026-12-29T09:12:43Z",
+  "duration_sec": 2946,
+  "total_steps": 124,
+  "total_tool_calls": 85,
+  "tool_call_breakdown": {
+    "run_command": 18,
+    "read_file": 62,
+    "swarm_wait": 4,
+    "post_message": 1
+  },
+  "reward": 0,
+  "schema_valid": true,
+  "verifier_report": {
+    "pass": false,
+    "micrographs_exact": "4/12",
+    "subchecks_passed": "43/60",
+    "max_count_tol_ratio": "9.8246",
+    "max_scale_rel_error": "0.0202",
+    "max_diameter_rel_error": "2.5979"
+  },
+  "observed_failure_summary": "Airgapped Gemini Carbon (High) finished cleanly and wrote valid /workspace/answer.json (web_search=0), passing 12/12 physical scale-bar calibrations (max error 2.02% vs +-6.5% tol) and solving 4/12 micrographs 100% exactly (micrograph_01/02/06/07; N=69/69, 177/176, 83/87, 165/165), confirming unambiguous specification. It scored reward = 0 (4/12 panels exact, 43/60 subchecks) due to 3D amodal occlusion & sintering bottlenecks across 8 panels: micrograph_05 hallucinated interstitial triple-junction pockets (N=170 vs 114, 9.82x count tol; D10 4.40x tol), micrograph_12 missed bimodal small occluded spheres (N=27 vs 42, 7.14x count tol; D10=354.22 vs 98.45 nm, 34.64x tol), micrograph_03 missed deep lower-layer spheres (D10=370.27 vs 214.42 nm, 9.69x tol), micrograph_09 fused sintered alloy satellites (N=28 vs 31, 1.50x tol; D10 1.82x tol), micrograph_04/08 visible-chord truncation underestimated D10 (1.14x/1.52x tol), micrograph_10 Bragg-contrast split D10 (1.24x tol), and micrograph_11 over-split touching SEM dimers (N=92 vs 87, 1.15x tol)."
+}

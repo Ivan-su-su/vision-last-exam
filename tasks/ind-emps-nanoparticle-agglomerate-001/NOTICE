@@ -1,0 +1,41 @@
+THIRD-PARTY DATA NOTICE — ind-emps-nanoparticle-agglomerate-001
+
+Dataset Title:
+  Electron Microscopy Particle Segmentation (EMPS) Dataset
+
+Authors / Institution:
+  Batuhan Yildirim and Jacqueline M. Cole
+  (Cavendish Laboratory, University of Cambridge; ISIS Neutron and Muon Source,
+  STFC Rutherford Appleton Laboratory)
+
+Primary Publication & Source Repository:
+  Publication: B. Yildirim and J. M. Cole, "Bayesian Particle Instance Segmentation
+  for Electron Microscopy Image Quantification", Journal of Chemical Information
+  and Modeling (2021), DOI: https://doi.org/10.1021/acs.jcim.0c01455
+  Repository: https://github.com/by256/emps
+
+License:
+  MIT License (Copyright (c) 2020 Batuhan Yildirim)
+  https://github.com/by256/emps/blob/main/LICENSE
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+Modifications Made for Vision's Last Exam (VLE):
+  Twelve distinct-publication TEM and SEM micrographs of sintered, stacked, and
+  overlapping nanoparticle/microparticle agglomerates containing uncropped
+  printed physical scale bars (20 nm to 10 um) were stripped of all embedded
+  PNG text/profile metadata chunks and deterministically shuffled/renamed to
+  micrographs/micrograph_01.png through micrographs/micrograph_12.png (seed
+  20260451). Ground-truth ISO 13322-1 unclipped interior amodal particle counts
+  (1,021 unclipped particles out of 1,238 total human-annotated polygons),
+  physical scale-bar calibrations (nm/px), and area-equivalent circular diameter
+  quantiles (D10, D50, D90 in nm) are derived directly from the dataset's
+  human-annotated VGG Image Annotator (VIA) particle contour polygons and
+  16-bit instance segmentation maps.

@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/ind-emps-nanoparticle-agglomerate-001"
+version = "0.1.0"
+description = "ISO 13322-1 unclipped amodal nanoparticle enumeration, physical scale-bar calibration, and equivalent-diameter quantile recovery (D10/D50/D90 in nm) across 12 dense 3D sintered/overlapping TEM and SEM micrographs (1,021 unclipped interior particles)"
+keywords = ["vle", "superhuman-vision", "industrial-engineering", "electron-microscopy", "nanoparticles", "agglomerate-segmentation", "metrology", "hyper-capacity", "D04", "ind"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D04 Industrial Engineering"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+source_platform = "github+acs-jcim"
+source_id = "10.1021/acs.jcim.0c01455+github.com/by256/emps"
+source_license = "MIT"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 12
+image_resolution = "512x513..775x512"
+reward_rule = "binary pass/fail {0, 1}: 1 iff across all 12 TEM/SEM nanoparticle agglomerate micrographs (60 graded values), every micrograph's ISO 13322-1 unclipped interior amodal particle count is within +-max(2, 0.05*gt) inclusive, physical scale-bar calibration (nm/px) is within +-6.5% inclusive, and area-equivalent circular diameter quantiles D10/D50/D90 (nm) satisfy D10<=D50<=D90 and each lie within +-7.5% of ground truth inclusive"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
