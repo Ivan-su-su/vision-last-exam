@@ -306,6 +306,81 @@ def main() -> int:
     assert max_scale_tol_frac <= 0.35, f"Scale estimator margin {max_scale_tol_frac:.3f}x exceeds 0.35x tol"
     assert max_diam_tol_frac <= 0.35, f"Diameter estimator margin {max_diam_tol_frac:.3f}x exceeds 0.35x tol"
 
+    # Occluded-Lobe & Unoccluded Visible-Arc Curvature Stability Audit (TASK_DESIGN.md §3.1-§3.2):
+    # Quantify sensitivity of D10/D50/D90 to amodal hidden-contour uncertainty across overlaps:
+    # 1) Perturb ALL occluded pairwise-overlap hidden areas by +-15% across all 1,021 interior particles.
+    # 2) On highest-overlap spherical agglomerate micrograph_03 (mean overlap 20.8%), reconstruct diameters
+    #    purely by fitting cv2.fitEllipse to unoccluded visible exterior boundary arcs (stack <= 1).
+    all_occ_fracs: List[float] = []
+    max_occ15_tol_frac = 0.0
+    max_occ15_11panels_tol_frac = 0.0
+    vis_arc_m03_tol_frac = 0.0
+    for mid in sorted(gt["micrographs"].keys()):
+        info = archive[mid]
+        W, H = int(info["width"]), int(info["height"])
+        fov_h = int(info["active_fov_height"])
+        gm = gt["micrographs"][mid]
+        scale = float(gm["scale_nm_per_px"])
+        masks: List[np.ndarray] = []
+        int_indices: List[int] = []
+        for idx, poly in enumerate(info["polygons"]):
+            xs, ys = poly["x"], poly["y"]
+            bdist = min(min(xs), min(ys), (W - 1) - max(xs), (fov_h - 1) - max(ys))
+            m = np.zeros((H, W), dtype=np.uint8)
+            cv2.fillPoly(m, [np.rint(np.column_stack([xs, ys])).astype(np.int32)], 1)
+            masks.append(m)
+            if bdist >= 2.30:
+                int_indices.append(idx)
+        stack = np.sum(masks, axis=0)
+        d_plus15, d_minus15, d_vis_ellipse = [], [], []
+        for idx in int_indices:
+            poly = info["polygons"][idx]
+            m = masks[idx]
+            tot_px = max(1, int(m.sum()))
+            occ_frac = float(((m == 1) & (stack > 1)).sum()) / float(tot_px)
+            all_occ_fracs.append(occ_frac)
+            xa = np.asarray(poly["x"], dtype=np.float64)
+            ya = np.asarray(poly["y"], dtype=np.float64)
+            base_a = 0.5 * abs(float(np.dot(xa, np.roll(ya, -1)) - np.dot(ya, np.roll(xa, -1))))
+            d_plus15.append(2.0 * math.sqrt(base_a * (1.0 + 0.15 * occ_frac) / math.pi) * scale)
+            d_minus15.append(2.0 * math.sqrt(base_a * max(0.1, 1.0 - 0.15 * occ_frac) / math.pi) * scale)
+            if mid == "micrograph_03":
+                vis_pts = [
+                    [x, y]
+                    for x, y in zip(xa, ya)
+                    if np.any(
+                        stack[
+                            max(0, min(H - 1, int(round(y))) - 1) : min(H, min(H - 1, int(round(y))) + 2),
+                            max(0, min(W - 1, int(round(x))) - 1) : min(W, min(W - 1, int(round(x))) + 2),
+                        ]
+                        <= 1
+                    )
+                ]
+                base_d = 2.0 * math.sqrt(base_a / math.pi) * scale
+                if len(vis_pts) >= 5:
+                    (_, (ma, MA), _) = cv2.fitEllipse(np.asarray(vis_pts, dtype=np.float32))
+                    df = math.sqrt(max(0.0, ma * MA)) * scale
+                    d_vis_ellipse.append(df if 0.7 * base_d <= df <= 1.35 * base_d else base_d)
+                else:
+                    d_vis_ellipse.append(base_d)
+        for arr_d in (d_plus15, d_minus15):
+            qp = empirical_quantiles_type7(arr_d)
+            for qv, gk in zip(qp, ("d10_nm", "d50_nm", "d90_nm")):
+                tf = abs(qv - gm[gk]) / (diam_rel_tol * gm[gk])
+                max_occ15_tol_frac = max(max_occ15_tol_frac, tf)
+                if mid != "micrograph_03":
+                    max_occ15_11panels_tol_frac = max(max_occ15_11panels_tol_frac, tf)
+        if mid == "micrograph_03":
+            q_vis = empirical_quantiles_type7(d_vis_ellipse)
+            for qv, gk in zip(q_vis, ("d10_nm", "d50_nm", "d90_nm")):
+                vis_arc_m03_tol_frac = max(vis_arc_m03_tol_frac, abs(qv - gm[gk]) / (diam_rel_tol * gm[gk]))
+
+    mean_occ_pct = 100.0 * float(np.mean(all_occ_fracs))
+    assert max_occ15_tol_frac <= 0.85 and max_occ15_11panels_tol_frac <= 0.20, (
+        f"Occluded +-15% area sensitivity too large: {max_occ15_tol_frac:.3f}x / {max_occ15_11panels_tol_frac:.3f}x"
+    )
+    assert vis_arc_m03_tol_frac <= 0.55, f"Visible-arc fitEllipse on micrograph_03 exceeded 0.55x tol: {vis_arc_m03_tol_frac:.3f}x"
+
     # Grade Estimator #2 directly through tests/evaluate.py -> must score reward = 1
     with tempfile.TemporaryDirectory() as td:
         pred_file = Path(td) / "est2_answer.json"

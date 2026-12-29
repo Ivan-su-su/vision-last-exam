@@ -2,7 +2,7 @@ You are given **12 transmission and scanning electron microscopy (TEM / SEM) mic
 
 - `/workspace/micrographs/micrograph_01.png` through `/workspace/micrographs/micrograph_12.png`
 
-No auxiliary sidecar files are provided. Every micrograph contains an embedded printed physical scale bar (`nm` or `µm`/`um`). Across the 12 micrographs, physical magnifications span three orders of magnitude and morphologies include 3D multi-layer sintered spheres, stacked nanorods, concave dogbone nanorods, faceted nanocubes/nanoplates with Bragg diffraction contrast, semi-transparent mesoporous silica nanospheres with Beer-Lambert overlap lenses, and polydisperse 3D alloy powder particles with sintered satellites.
+No auxiliary sidecar files are provided. Every micrograph contains an embedded printed physical scale bar (`nm` or `µm`/`um`). Across the 12 panels, magnifications span three orders of magnitude and morphologies include 3D sintered spheres, stacked/concave dogbone nanorods, faceted nanocubes/nanoplates with Bragg contrast, semi-transparent silica nanospheres with Beer-Lambert overlap lenses, and polydisperse alloy powder with sintered satellites.
 
 ---
 
@@ -33,7 +33,7 @@ For each micrograph `micrograph_01` .. `micrograph_12` of width $W$ and height $
 
 ### Output Format & Grading Rules
 
-Write strict UTF-8 JSON to `/workspace/answer.json` matching this exact schema (placeholder zeros shown):
+Write strict UTF-8 JSON (`<= 2 MiB`, numeric tokens `<= 64` chars within `1e±200`) to `/workspace/answer.json` matching this exact schema (placeholder zeros shown):
 
 ```json
 {

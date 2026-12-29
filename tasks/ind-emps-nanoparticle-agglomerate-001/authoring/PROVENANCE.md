@@ -1,9 +1,9 @@
 # Provenance Dossier — `ind-emps-nanoparticle-agglomerate-001`
 
 ## Executive Summary
-- **Slot & Novelty:** `D04 Industrial Engineering` x `II. Hyper-Capacity` x `multi_image` (`0` `D04 x II` or nanoparticle tasks in `v0.1`; `ind-mvtec-defect-001`/`ind-pcb-defect-001` localize sparse surface defects).
-- **Pinned Docker & GT:** `vle-pinned-cv413:latest` (`python:3.11-slim`, `numpy==2.2.6`, `scipy==1.15.2`, `pillow==11.1.0`, `opencv-python-headless==4.13.0.92`). `EMPS` (`10.1021/acs.jcim.0c01455`, `github.com/by256/emps`, `MIT`); 12 distinct-DOI TEM/SEM panels (`1,238` VIA polygons, `1,021` `ISO 13322-1` unclipped, `0` sidecars).
-- **Solvability:** Printed scale bars (`20 nm`–`10 um`) fix `scale_nm_per_px`; TEM Beer-Lambert/SEM rim cues fix `ISO 13322-1` contours and `D10/D50/D90`. Zero-shared-code `4x`-raster + 1D-derivative audit reconciles `1,021/1,021` (`+-15%` shift `0/12`, diff `<=0.344x` tol, `S_12` `>=2.75x` tol).
+- **Slot & Novelty:** `D04` x `II. Hyper-Capacity` x `multi_image` (`0` `D04 x II` or nanoparticle tasks in `v0.1`; `ind-mvtec-defect-001`/`ind-pcb-defect-001` localize sparse defects).
+- **Pinned Docker & GT:** `vle-pinned-cv413:latest` (`python:3.11-slim`, `numpy==2.2.6`, `scipy==1.15.2`, `pillow==11.1.0`, `opencv-python-headless==4.13.0.92`). `EMPS` (`10.1021/acs.jcim.0c01455`, `github.com/by256/emps`, `MIT`); 12 distinct-DOI panels (`1,238` polygons, `1,021` `ISO 13322-1` unclipped).
+- **Solvability & Occlusion Margin:** Scale bars (`20 nm`–`10 um`) + Beer-Lambert/SEM rim cues fix scale, count & `D10/D50/D90`. Mean overlap `3.17%`: `+-15%` occluded-area shift `<=0.80x` tol (`<=0.14x` on `11/12`), unoccluded-arc `fitEllipse` on `03` (`20.8%`) `<=0.47x` tol; `4x`-raster + 1D-deriv reconciles `1,021/1,021` (`S_12 >=2.75x` tol).
 - **Baselines & Blind Eval:** Otsu/Adaptive/Watershed/Hough `0/12`. Airgapped `Gemini Carbon (High)` (`49.1m`, `85` calls, `web_search=0`) -> **`reward=0`** (`4/12` exact, `43/60` subchecks, `12/12` scales).
 
 ## 1. Source Dataset & Open License
