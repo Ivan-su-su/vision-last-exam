@@ -1,0 +1,43 @@
+Third-Party Data Attribution & License Notice (game-chess-oblique-chronology-001)
+=================================================================================
+
+Source dataset:
+  Title:    Chess Recognition Dataset (ChessReD), version 2
+  Author:   Athanasios Masouris (with Jan van Gemert), Delft University of Technology
+  Paper:    A. Masouris and J. van Gemert, "End-to-End Chess Recognition", VISAPP 2024
+  Platform: 4TU.ResearchData
+  DOI:      10.4121/99b5c721-280b-450b-b058-b2900b69a90f
+  URL:      https://doi.org/10.4121/99b5c721-280b-450b-b058-b2900b69a90f
+  License:  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC-BY-NC-SA-4.0)
+            https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Upstream files used: chessred.zip (4TU computed MD5 32e23ed535239dc517a6499762d9847e), annotations.json (4TU computed MD5 d34bca5ad46ec7a8df96a1d3c36784f3,
+  SHA-256 16e99d7e8535c0fc56507caa2aa5f7594d7ca076ebab3f5a432cfd4aa10668cc). Game 31, images G031_IMG021.jpg .. G031_IMG040.jpg (Apple iPhone 12, 3024x3024).
+
+Sanitized task assets (environment/assets/photos/) and their upstream sources:
+  - photos/photo_01.jpg (sha256=96ff06b0bc96405b0bd69ef96047d6ed57652d4d3debb0bcb3023a2d5faf8841) <- chessred.zip:images/31/G031_IMG039.jpg (raw sha256=3fbb5a8f56db7ad64b3d401c7b844d843d970416adac5c17ee5b7fd33a6a2b8d)
+  - photos/photo_02.jpg (sha256=25475b81182be6481bc4152192e3a94925fb6433dcb0a6f0126c8eb25a5a5198) <- chessred.zip:images/31/G031_IMG030.jpg (raw sha256=976bd28eda4df54621443e8527da1eea93ae6aae0e096fd521a07e144e561c29)
+  - photos/photo_03.jpg (sha256=5b5f6cf4040816a3fdb7cd2d938338c1e422dffb8f0b1e66db0b518634dcde39) <- chessred.zip:images/31/G031_IMG035.jpg (raw sha256=8034a28d1558be5e583828740ae5bfb5b3f6e90487313f574dc6df97bc956bad)
+  - photos/photo_04.jpg (sha256=abd80272a15df52f10106e466032af33fc4aeee46aec27b81bdea559c3dcad45) <- chessred.zip:images/31/G031_IMG036.jpg (raw sha256=80c5fc38724894536434d66aae7921c76008f5843d5e826bf7489925821d30b6)
+  - photos/photo_05.jpg (sha256=0c9feb882992d9465176cb6eda8b3797029e5e69fdd2325cbb7ebfaec2762e60) <- chessred.zip:images/31/G031_IMG034.jpg (raw sha256=041e1be51f39f70fb898e9c3c38c89793cc644fb31d7fa7841ec2b1e3ff7f2f4)
+  - photos/photo_06.jpg (sha256=be56f326085c378395fcfbf71136c5ba890006acb43cfc527ad91cf907e2e951) <- chessred.zip:images/31/G031_IMG021.jpg (raw sha256=780d5bf056e173cb94abcc7d18e50f099584e29f22b19767c3469ca64bf6f975)
+  - photos/photo_07.jpg (sha256=68eaf9ba6974ba5e268d3b868ec3a1ec67cd7f64f54a61ba593e4f12f560a34c) <- chessred.zip:images/31/G031_IMG029.jpg (raw sha256=53e449a1574058e36f152bb2dc595fc5a81bf102b7134a647a2c5ea7b615374c)
+  - photos/photo_08.jpg (sha256=c1fa8ce7c09a3cf4869776004e310815d97c0f3f3a73fdd7807fae2a8313500c) <- chessred.zip:images/31/G031_IMG032.jpg (raw sha256=fdff6c3ca2498a9c4b31dc8201862bc6cb5d9675ad6115e8951e3d96cc93cca0)
+  - photos/photo_09.jpg (sha256=f430e70744f03f52e713dc9fb0a02036fd8bd664c4b67b6f9562d3f252036857) <- chessred.zip:images/31/G031_IMG028.jpg (raw sha256=2dce79695e924a5dd23ce5dd6766372042e4ca22a8a79b1967cd06ee87df9353)
+  - photos/photo_10.jpg (sha256=eeb8d51b0a8252225eb6c74906f1627b74305dca92f948d57e653ec6cd06f170) <- chessred.zip:images/31/G031_IMG024.jpg (raw sha256=6b9e9783bb300affacbec89fce7cd697cb9d60d4dcd95aab649bbfda1395cd8f)
+  - photos/photo_11.jpg (sha256=f5efb934cced8e22713df9ba0d03abc4a79ade61f1b92c73e185b0ce219c79f2) <- chessred.zip:images/31/G031_IMG027.jpg (raw sha256=9ce25eb7253a18ef9f9c3b5477d52a57492e8ec16c5d3f1ef02c257e43122f39)
+  - photos/photo_12.jpg (sha256=2d70be9de27e4989c2f3b38f22c2bc4ccbaea6f2c9b9598eab8555382c3f6fce) <- chessred.zip:images/31/G031_IMG037.jpg (raw sha256=c469e3e20cb5757d781d2c0ddf3f544be24b955e460b585df482cd69109f77a2)
+  - photos/photo_13.jpg (sha256=f8df96efea41147734e34607535b650dcf6fd47849ffb143cb15e850a3c7f265) <- chessred.zip:images/31/G031_IMG025.jpg (raw sha256=a684c41fdde2f4c45f192d29197ae59d8125997ed561b77e97315dd101e1bff5)
+  - photos/photo_14.jpg (sha256=89a8bde212b640ecc515dba038161382553465eb424429e4937fc3f86bc57a3a) <- chessred.zip:images/31/G031_IMG022.jpg (raw sha256=1710b293edbc730d70f947194d77ff82b99f97c0deed1c877d85ce7b45cf75cd)
+  - photos/photo_15.jpg (sha256=a236489b3d5f5bf8ac8a211ad26901efdca29acc301519c8d3fc4552d6b68b73) <- chessred.zip:images/31/G031_IMG033.jpg (raw sha256=903f89e95771f1462cb18fdf98c70da3c9f1c06b1c9a1cdec679199e925165bf)
+  - photos/photo_16.jpg (sha256=a59b0d60f8047f4216527a349bd249f5a1d6462d890352381790679d8a4baa09) <- chessred.zip:images/31/G031_IMG038.jpg (raw sha256=410045eb204fdbb2ea80253523946dda036ccf302be33f6d67b4c0be231c1487)
+  - photos/photo_17.jpg (sha256=3638f62487fa007a27918f771fac2699c5577ee63ff682889ff9689f65c75819) <- chessred.zip:images/31/G031_IMG026.jpg (raw sha256=9124b76473f0c049daa0bff9063547638d3f58fd746f24f7fd17b63dc0f7d7b3)
+  - photos/photo_18.jpg (sha256=9648b99eadb3d52ae0914305655ca4498c4f5bb6a9c1005fd9001d78509c546b) <- chessred.zip:images/31/G031_IMG031.jpg (raw sha256=3e2a854b816f3e3dd9a7aef22edef968783fe50c54f00fac93798cf90eb42fba)
+  - photos/photo_19.jpg (sha256=6227267a8a2a536a979035ddcd887ee613a26b46d5a43b9e39c8cca8b3d108bf) <- chessred.zip:images/31/G031_IMG023.jpg (raw sha256=3938e79ea3fea4b6b09a951c9fda526d9483ce53f9c9ab95f32d8227e1d23300)
+  - photos/photo_20.jpg (sha256=07433699c61b25a34e53900d7a76caeffa2620b6cad11f6b3dfb63c91cb9c56e) <- chessred.zip:images/31/G031_IMG040.jpg (raw sha256=f027070da01e953f272fe0261bc3de6ede6e6052b65922fcb2c11496a26e3755)
+
+Modifications (licensed under the same CC-BY-NC-SA-4.0 terms):
+  1. Selected 20 consecutive photographs of one game; renamed them to randomly permuted labels photo_01..photo_20.
+  2. Downsampled each image from 3024x3024 to 1600x1600 (Lanczos) and re-encoded as JPEG quality 90.
+  3. Removed all EXIF/XMP/ICC metadata. Pixel content was not otherwise edited.
+  4. Derived the ground-truth UCI move sequence from the upstream per-image piece annotations by legal-move replay.

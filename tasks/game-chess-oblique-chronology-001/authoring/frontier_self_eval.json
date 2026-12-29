@@ -1,0 +1,113 @@
+{
+  "task_id": "game-chess-oblique-chronology-001",
+  "model": "Gemini Carbon (High)",
+  "airgapped": true,
+  "network": "--network=none container; zero host mounts",
+  "web_search": 0,
+  "reward": 0,
+  "observed_run_behavior": {
+    "wall_time_utc": [
+      "2026-12-28T20:17:11Z",
+      "2026-12-28T20:42:08Z"
+    ],
+    "tool_calls": {
+      "run_command": 21,
+      "read_file": 15,
+      "swarm_wait": 4,
+      "post_message": 1
+    },
+    "pipeline_reported_by_model": [
+      "Rendered contact sheets; used printed border coordinates and mat logo to orient the board.",
+      "Fit RANSAC lines to the 4 mat edges, computed per-photo homographies, and produced top-down rectified boards with projected 8x8 grids.",
+      "Used per-square cream/black occupancy differencing plus 300% zooms to locate changed squares.",
+      "Hand-wrote a FIDE legality engine and simulated 19 half-moves from its reading of the earliest position."
+    ],
+    "score": {
+      "chronological_order_position_hits": "16/20",
+      "moves_uci_hits": "18/19",
+      "first_mover_correct": true,
+      "total_captures_correct": true
+    },
+    "discrete_errors": {
+      "swapped_photo_pairs_in_order": [
+        {
+          "position": 6,
+          "pred": "photo_09.jpg",
+          "gt": "photo_11.jpg"
+        },
+        {
+          "position": 7,
+          "pred": "photo_11.jpg",
+          "gt": "photo_09.jpg"
+        },
+        {
+          "position": 15,
+          "pred": "photo_12.jpg",
+          "gt": "photo_04.jpg"
+        },
+        {
+          "position": 16,
+          "pred": "photo_04.jpg",
+          "gt": "photo_12.jpg"
+        }
+      ],
+      "wrong_moves": [
+        {
+          "index": 1,
+          "pred": "c1d1",
+          "gt": "f1e2",
+          "gt_san": "Be2"
+        }
+      ]
+    },
+    "prediction": {
+      "chronological_order": [
+        "photo_06.jpg",
+        "photo_14.jpg",
+        "photo_19.jpg",
+        "photo_10.jpg",
+        "photo_13.jpg",
+        "photo_17.jpg",
+        "photo_09.jpg",
+        "photo_11.jpg",
+        "photo_07.jpg",
+        "photo_02.jpg",
+        "photo_18.jpg",
+        "photo_08.jpg",
+        "photo_15.jpg",
+        "photo_05.jpg",
+        "photo_03.jpg",
+        "photo_12.jpg",
+        "photo_04.jpg",
+        "photo_16.jpg",
+        "photo_01.jpg",
+        "photo_20.jpg"
+      ],
+      "moves_uci": [
+        "d7e5",
+        "c1d1",
+        "e8g8",
+        "e1g1",
+        "a7a6",
+        "e3h6",
+        "f8e8",
+        "h6g7",
+        "g8g7",
+        "d2g5",
+        "c7e7",
+        "h2h3",
+        "f6h7",
+        "g5e7",
+        "e8e7",
+        "d4b3",
+        "c8e6",
+        "d1d6",
+        "e6c4"
+      ],
+      "first_mover": "black",
+      "total_captures": 6
+    }
+  },
+  "hypothesized_bottleneck": "Hypothesis, not measured: the failures concentrate where a single piece moves between neighbouring squares under strong perspective foreshortening and occlusion by taller pieces (rook f8->e8 next to the castled king; knight d4->b3 and bishop c8->e6 in a crowded centre; white back rank d1/e1/f1 seen edge-on). The model's homography rectifies the mat plane, but tall 3D pieces lean away from their base squares in each new viewpoint, so base-to-square assignment and piece-type recognition (bishop vs. rook vs. king silhouettes) stay ambiguous. It then mislabelled which photo shows which of two adjacent positions (2 swapped pairs) and invented a rook c1->d1 move in place of the bishop f1->e2 move, even though its own reading kept a piece on f1, which would make the later e1g1 castling illegal.",
+  "decisive_margin": "3 independent discrete errors (2 adjacent photo swaps in the 20-photo chronology + 1 wrong UCI move out of 19); any single one gives reward 0 under exact grading."
+}

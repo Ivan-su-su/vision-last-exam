@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/game-chess-oblique-chronology-001"
+version = "0.1.0"
+description = "Exact chronological ordering and UCI half-move recovery across 20 shuffled free-viewpoint smartphone photographs of 20 consecutive positions from one real over-the-board chess game"
+keywords = ["vle", "superhuman-vision", "chess", "board-state-recognition", "chronology", "multi-view", "occlusion", "D08", "game"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D08 Games & Magic"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+source_platform = "4tu.researchdata"
+source_id = "10.4121/99b5c721-280b-450b-b058-b2900b69a90f"
+source_license = "CC-BY-NC-SA-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 20
+image_resolution = "1600x1600"
+reward_rule = "binary pass/fail {0, 1}: 1 iff the 20-photo chronological order is exactly correct, all 19 UCI half-moves are exactly correct, first_mover is correct, and total_captures is exactly correct"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
