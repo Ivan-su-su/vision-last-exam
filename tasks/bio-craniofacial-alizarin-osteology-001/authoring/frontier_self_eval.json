@@ -1,0 +1,34 @@
+{
+  "task_id": "bio-craniofacial-alizarin-osteology-001",
+  "model": "Gemini Carbon (High)",
+  "model_id": "gemini-4-carbon-high",
+  "execution_environment": "Harbor Docker (vle-pinned-cv413:latest, --network=none, 4 CPUs, 8 GiB RAM, Python 3.11, numpy==2.2.6, scipy==1.15.2, pillow==11.1.0, opencv-python-headless==4.13.0.92 + 1:1 visual crop inspection)",
+  "airgapped": true,
+  "web_search_calls": 0,
+  "started_at_utc": "2026-12-29T20:11:21Z",
+  "answer_written_at_utc": "2026-12-29T20:48:40Z",
+  "duration_sec": 2239,
+  "total_steps": 140,
+  "total_tool_calls": 83,
+  "tool_call_breakdown": {
+    "read_file": 53,
+    "run_command": 30
+  },
+  "reward": 0,
+  "schema_valid": true,
+  "verifier_report": {
+    "pass": false,
+    "specimens_all_ok": "0/10",
+    "element_count_ok": "2/10",
+    "unilateral_ok": "5/10",
+    "branchiostegal_ok": "3/10",
+    "span_ratio_ok": "1/10",
+    "apex_angle_ok": "7/10",
+    "optical_density_ok": "6/10",
+    "summary_exact": false,
+    "max_span_error": "0.7544",
+    "max_angle_error": "2.15",
+    "max_od_error": "0.0733"
+  },
+  "observed_failure_summary": "Airgapped Gemini Carbon (High) combined 1:1 crop inspection with Beer-Lambert Alizarin stain separation, DoG ridges, and antimere symmetry checks, writing valid /workspace/answer.json in 2239s and scoring reward=0 (0/10 specimens exact; subchecks apex_angle 7/10, OD 6/10, unilateral 5/10, branchiostegal 3/10, element_count 2/10, span_ratio 1/10, proving zero spec ambiguity). Failures: (1) translucent inner Br2 rays & 3D-occluded dorsal Oc arches were missed or mispaired (total=222 vs 237; false unilateral Br2 on wild-type S06/S07, missed unilateral Br2 in S02 & Oc in S03), and (2) pale rostral parasphenoid tips between pigmented eyes were truncated (span_ratio 1.8150 vs 1.0606 = 22.19x tol on S10; 1.5820 vs 1.2262 = 10.46x tol & OD 4.07x tol on S05)."
+}

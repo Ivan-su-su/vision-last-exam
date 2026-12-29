@@ -1,0 +1,107 @@
+{
+  "specimens": {
+    "specimen_01": {
+      "ossified_element_count": 23,
+      "unilateral_agenesis_pair_count": 0,
+      "branchiostegal_ray_count": 2,
+      "opercular_to_parasphenoid_span_ratio": 0.9964,
+      "craniofacial_apex_angle_deg": 41.29,
+      "parasphenoid_alizarin_optical_density": 0.2561
+    },
+    "specimen_02": {
+      "ossified_element_count": 24,
+      "unilateral_agenesis_pair_count": 1,
+      "branchiostegal_ray_count": 3,
+      "opercular_to_parasphenoid_span_ratio": 1.3218,
+      "craniofacial_apex_angle_deg": 44.86,
+      "parasphenoid_alizarin_optical_density": 0.3287
+    },
+    "specimen_03": {
+      "ossified_element_count": 22,
+      "unilateral_agenesis_pair_count": 1,
+      "branchiostegal_ray_count": 2,
+      "opercular_to_parasphenoid_span_ratio": 1.1289,
+      "craniofacial_apex_angle_deg": 43.88,
+      "parasphenoid_alizarin_optical_density": 0.3315
+    },
+    "specimen_04": {
+      "ossified_element_count": 23,
+      "unilateral_agenesis_pair_count": 0,
+      "branchiostegal_ray_count": 4,
+      "opercular_to_parasphenoid_span_ratio": 1.3868,
+      "craniofacial_apex_angle_deg": 45.18,
+      "parasphenoid_alizarin_optical_density": 0.2355
+    },
+    "specimen_05": {
+      "ossified_element_count": 24,
+      "unilateral_agenesis_pair_count": 1,
+      "branchiostegal_ray_count": 4,
+      "opercular_to_parasphenoid_span_ratio": 1.2262,
+      "craniofacial_apex_angle_deg": 46.57,
+      "parasphenoid_alizarin_optical_density": 0.3123
+    },
+    "specimen_06": {
+      "ossified_element_count": 25,
+      "unilateral_agenesis_pair_count": 0,
+      "branchiostegal_ray_count": 4,
+      "opercular_to_parasphenoid_span_ratio": 1.1157,
+      "craniofacial_apex_angle_deg": 39.04,
+      "parasphenoid_alizarin_optical_density": 0.3062
+    },
+    "specimen_07": {
+      "ossified_element_count": 25,
+      "unilateral_agenesis_pair_count": 0,
+      "branchiostegal_ray_count": 4,
+      "opercular_to_parasphenoid_span_ratio": 1.2708,
+      "craniofacial_apex_angle_deg": 45.44,
+      "parasphenoid_alizarin_optical_density": 0.3558
+    },
+    "specimen_08": {
+      "ossified_element_count": 23,
+      "unilateral_agenesis_pair_count": 0,
+      "branchiostegal_ray_count": 2,
+      "opercular_to_parasphenoid_span_ratio": 1.2522,
+      "craniofacial_apex_angle_deg": 45.69,
+      "parasphenoid_alizarin_optical_density": 0.3431
+    },
+    "specimen_09": {
+      "ossified_element_count": 23,
+      "unilateral_agenesis_pair_count": 0,
+      "branchiostegal_ray_count": 4,
+      "opercular_to_parasphenoid_span_ratio": 0.9938,
+      "craniofacial_apex_angle_deg": 41.87,
+      "parasphenoid_alizarin_optical_density": 0.2594
+    },
+    "specimen_10": {
+      "ossified_element_count": 25,
+      "unilateral_agenesis_pair_count": 0,
+      "branchiostegal_ray_count": 4,
+      "opercular_to_parasphenoid_span_ratio": 1.0606,
+      "craniofacial_apex_angle_deg": 40.77,
+      "parasphenoid_alizarin_optical_density": 0.2354
+    }
+  },
+  "cohort_summary": {
+    "total_ossified_elements": 237,
+    "unilateral_agenesis_specimen_ids": [
+      "specimen_02",
+      "specimen_03",
+      "specimen_05"
+    ],
+    "broad_cephalic_span_specimen_ids": [
+      "specimen_02",
+      "specimen_04",
+      "specimen_05",
+      "specimen_07",
+      "specimen_08"
+    ],
+    "hypermineralized_parasphenoid_specimen_ids": [
+      "specimen_02",
+      "specimen_03",
+      "specimen_05",
+      "specimen_06",
+      "specimen_07",
+      "specimen_08"
+    ]
+  }
+}

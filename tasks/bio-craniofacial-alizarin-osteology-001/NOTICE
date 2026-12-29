@@ -1,0 +1,12 @@
+Third-Party Data Attribution and License Notice
+===============================================
+
+Task ID: bio-craniofacial-alizarin-osteology-001
+
+1. Ventral Brightfield Larval Zebrafish Micrographs and Expert Craniovertebral Skeletal Polygon Annotations
+   - Dataset Title: Deep-Fish-Bone: Brightfield Microscopy Dataset for Multi-Label Segmentation of Craniovertebral Skeletal Structures in Zebrafish Larvae
+   - Authors: Navdeep Kumar, Ratish Raman, Marc Muller, Raphael Maree, and Pierre Geurts (University of Liege, Belgium)
+   - Primary Zenodo DOI: https://doi.org/10.5281/zenodo.23125004
+   - Public Mirror URL: https://huggingface.co/datasets/berkimren/zebrafish-craniovertebral-skeleton-yoloseg
+   - License: Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+   - Modifications for Evaluation: Ten held-out (val/test split) 2576x1932 Alizarin-Red whole-mount brightfield micrographs (163424327, 163424271, 163428059, 163434132, 163446564, 163447111, 163433892, 163447121, 163436040, 163435978) were cropped to specimen-centered 1680x1020 optical fields strictly above y = 1700 (removing peripheral genotype labels and scale-bar graphics while retaining >= 118 px unstained agarose margins around all skeletal structures), losslessly re-encoded with canonical IHDR/IDAT/IEND PNG chunks only (zero ancillary metadata chunks), and assigned to specimen_01.png through specimen_10.png.

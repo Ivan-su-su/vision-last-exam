@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = ["/workspace/answer.json"]
+
+[task]
+name = "vle/bio-craniofacial-alizarin-osteology-001"
+version = "1.0.0"
+description = "Audit craniovertebral skeletal mineralization across 10 ventral brightfield Alizarin-Red larval zebrafish micrographs to determine canonical ossified element counts, unilateral bilateral-pair agenesis, mineralized branchiostegal ray counts, opercular-to-parasphenoid cephalic span ratios, craniofacial jaw-opercular apex angles, and parasphenoid green-band Beer-Lambert optical density."
+keywords = ["developmental-osteology", "zebrafish-larvae", "alizarin-red", "craniofacial-morphometrics", "bilateral-asymmetry", "beer-lambert-densitometry", "micro-perception"]
+
+[metadata]
+domain = "D03 Life Sciences & Agri-Food"
+capability = "I. Micro-Perception"
+modality = "multi_image"
+audio_removed = true
+image_count = 10
+image_resolution = "1680x1020"
+source_platform = "zenodo"
+source_id = "10.5281/zenodo.23125004"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+reward_rule = "binary"
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 180
