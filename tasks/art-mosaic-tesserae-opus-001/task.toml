@@ -4,7 +4,7 @@ artifacts = ["/workspace/answer.json"]
 [task]
 name = "vle/art-mosaic-tesserae-opus-001"
 version = "1.0.0"
-description = "Segment 7,346 dense stone and glass mosaic tesserae across 10 figurative and pavement mosaics to recover unclipped tessera counts, stone-to-bed packing fractions, inertia aspect ratios, 4-fold andamento course-alignment order R4, and polychrome luminance diversity."
+description = "Segment dense stone and glass mosaic tesserae across 10 figurative and pavement mosaics to recover unclipped tessera counts, stone-to-bed packing fractions, inertia aspect ratios, 4-fold andamento course-alignment order R4, and polychrome luminance diversity."
 keywords = ["mosaic", "tesserae", "cultural-heritage", "opus-tessellatum", "opus-vermiculatum", "andamento", "hyper-capacity"]
 
 [metadata]

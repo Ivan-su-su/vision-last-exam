@@ -5,42 +5,42 @@
       "tessera_packing_fraction": 0.7666,
       "median_aspect_ratio": 1.2428,
       "course_alignment_order_r4": 0.1875,
-      "tessera_luma_iqr": 70.65
+      "tessera_luma_iqr": 70.77
     },
     "mosaic_02": {
       "unclipped_tessera_count": 356,
       "tessera_packing_fraction": 0.6947,
       "median_aspect_ratio": 1.2786,
       "course_alignment_order_r4": 0.9224,
-      "tessera_luma_iqr": 7.67
+      "tessera_luma_iqr": 7.66
     },
     "mosaic_03": {
       "unclipped_tessera_count": 345,
       "tessera_packing_fraction": 0.7399,
       "median_aspect_ratio": 1.1319,
       "course_alignment_order_r4": 0.9808,
-      "tessera_luma_iqr": 11.86
+      "tessera_luma_iqr": 11.8
     },
     "mosaic_04": {
       "unclipped_tessera_count": 934,
       "tessera_packing_fraction": 0.7746,
       "median_aspect_ratio": 1.1874,
       "course_alignment_order_r4": 0.9616,
-      "tessera_luma_iqr": 11.83
+      "tessera_luma_iqr": 11.93
     },
     "mosaic_05": {
       "unclipped_tessera_count": 394,
       "tessera_packing_fraction": 0.7533,
       "median_aspect_ratio": 1.6129,
       "course_alignment_order_r4": 0.3352,
-      "tessera_luma_iqr": 14.39
+      "tessera_luma_iqr": 14.38
     },
     "mosaic_06": {
       "unclipped_tessera_count": 1437,
       "tessera_packing_fraction": 0.752,
       "median_aspect_ratio": 1.1385,
       "course_alignment_order_r4": 0.3156,
-      "tessera_luma_iqr": 74.78
+      "tessera_luma_iqr": 74.42
     },
     "mosaic_07": {
       "unclipped_tessera_count": 101,
@@ -54,21 +54,21 @@
       "tessera_packing_fraction": 0.715,
       "median_aspect_ratio": 1.0663,
       "course_alignment_order_r4": 0.2703,
-      "tessera_luma_iqr": 90.46
+      "tessera_luma_iqr": 90.78
     },
     "mosaic_09": {
       "unclipped_tessera_count": 277,
       "tessera_packing_fraction": 0.7583,
       "median_aspect_ratio": 1.279,
       "course_alignment_order_r4": 0.5894,
-      "tessera_luma_iqr": 21.4
+      "tessera_luma_iqr": 21.6
     },
     "mosaic_10": {
       "unclipped_tessera_count": 909,
       "tessera_packing_fraction": 0.8321,
       "median_aspect_ratio": 1.2188,
       "course_alignment_order_r4": 0.8064,
-      "tessera_luma_iqr": 4.04
+      "tessera_luma_iqr": 4.0
     }
   },
   "cohort_summary": {

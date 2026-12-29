@@ -227,6 +227,16 @@ def main() -> int:
         r_out, _ = eval_dict(gt, p_out)
         assert r_out == 0, "Exclusive boundary failed to reject"
 
+    # 9. Malformed non-hashable ID-list probes ([{}] and [[]]) in both cohort ID fields
+    for field in ("polychrome_mosaic_ids", "rectilinear_opus_regulatum_ids"):
+        for bad_list in ([{}], [[]]):
+            p_bad = copy.deepcopy(gt)
+            p_bad["cohort_summary"][field] = bad_list
+            r_bad, rep_bad = eval_dict(gt, p_bad)
+            assert r_bad == 0 and rep_bad.get("pass") is False and "error" in rep_bad, (
+                f"Malformed {field}={bad_list} did not return clean reward=0 report: {rep_bad}"
+            )
+
     print("ALL ABLATION & BOUNDARY CHECKS PASSED!")
     return 0
 

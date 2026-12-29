@@ -29,7 +29,7 @@ Let an image have width $W$ and height $H$ (`0`-indexed pixel coordinates $x \in
 
 5. **Raw-Pixel Polychrome Luminance Diversity (`tessera_luma_iqr`):**
    - Convert RGB pixels to BT.601 luminance $Y(x, y) = 0.299 R + 0.587 G + 0.114 B \in [0, 255]$.
-   - For each unclipped tessera $k$, erode its binary mask by a $3 \times 3$ square structuring element (falling back to the uneroded mask if empty) to exclude boundary mortar bleed, and let $Y_k$ be the median luminance of its eroded interior pixels.
+   - For each unclipped tessera $k$, erode its binary mask by a $3 \times 3$ square kernel with zero-padded exterior (`BORDER_CONSTANT=0`, falling back to uneroded if empty) to exclude mortar bleed, and let $Y_k$ be the median luminance of its eroded pixels.
    - Report the interquartile range $\operatorname{IQR}(Y) = Q_{75}(Y_1, \dots, Y_N) - Q_{25}(Y_1, \dots, Y_N)$.
 
 ---

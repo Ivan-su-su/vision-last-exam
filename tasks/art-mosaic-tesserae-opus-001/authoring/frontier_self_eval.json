@@ -32,7 +32,7 @@
     "max_packing_error": "0.100539",
     "max_aspect_ratio_error": "0.118402",
     "max_r4_error": "0.0883",
-    "max_luma_iqr_error": "8.8075"
+    "max_luma_iqr_error": "8.6875"
   },
   "observed_failure_summary": "Airgapped Gemini Carbon (High) used 1:1 crop inspection + LAB/RGB mortar modeling, tophat/blackhat joints, and 4-connected watershed, writing schema-valid /workspace/answer.json in 3,582s and scoring reward=0 (2/10 panels exact: mosaic_04, mosaic_08; 8/10 failed). All 3 cohort_summary fields passed (total=7427 vs 7346; polychrome & rectilinear IDs exact), proving zero spec ambiguity, while stone-vs-mortar segmentation failed: count 5/10 (over-split veined mosaic_01: 897 vs 797, 2.08x tol; merged hairline joints on mosaic_06: 1343 vs 1437 & mosaic_05: 364 vs 394), packing 3/10 (up to 4.02x tol on mosaic_10: 0.7316 vs 0.8321), aspect ratio 6/10 (2.15x tol on mosaic_05), R4 8/10, luma IQR 7/10."
 }

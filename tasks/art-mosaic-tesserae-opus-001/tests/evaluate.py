@@ -123,10 +123,13 @@ def _int(v: Any) -> int:
 
 
 def _id_list(v: Any) -> list[str]:
-    if not isinstance(v, list) or len(v) != len(set(v)):
-        raise StrictParseError("Expected unique list of mosaic IDs")
-    if not all(isinstance(x, str) and x in EXPECTED_MOSAICS for x in v):
-        raise StrictParseError("Invalid mosaic ID in list")
+    if not isinstance(v, list):
+        raise StrictParseError("Expected list of mosaic IDs")
+    for x in v:
+        if not isinstance(x, str) or x not in EXPECTED_MOSAICS:
+            raise StrictParseError("Invalid mosaic ID element in list")
+    if len(v) != len(set(v)):
+        raise StrictParseError("Duplicate mosaic ID in list")
     return list(v)
 
 

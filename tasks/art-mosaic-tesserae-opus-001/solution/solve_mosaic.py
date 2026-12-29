@@ -56,7 +56,12 @@ def solve_workspace(ws_dir: Path) -> dict:
             if x >= 3 and y >= 3 and (x + w) <= W - 3 and (y + h) <= H - 3:
                 n_uncl += 1
                 sub_m = (lbl[y : y + h, x : x + w] == cid).astype(np.uint8)
-                er = cv2.erode(sub_m, np.ones((3, 3), dtype=np.uint8))
+                er = cv2.erode(
+                    sub_m,
+                    np.ones((3, 3), dtype=np.uint8),
+                    borderType=cv2.BORDER_CONSTANT,
+                    borderValue=0,
+                )
                 pts_l = lum[y : y + h, x : x + w][er > 0] if np.any(er > 0) else lum[y : y + h, x : x + w][sub_m > 0]
                 lums.append(float(np.median(pts_l)))
 
