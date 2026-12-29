@@ -5,9 +5,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, DecimalException, InvalidOperation
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
@@ -30,10 +31,18 @@ class ExactNumber:
             raise SchemaViolation(f"Numeric token exceeds {MAX_NUM_TOKEN_LEN} chars")
         try:
             d = Decimal(raw)
-        except InvalidOperation as exc:
+        except (InvalidOperation, DecimalException) as exc:
             raise SchemaViolation(f"Invalid numeric token: {raw!r}") from exc
         if not d.is_finite():
             raise SchemaViolation("Non-finite numeric value is forbidden")
+        if abs(d.adjusted()) > 200:
+            raise SchemaViolation(f"Numeric exponent out of range: {raw!r}")
+        try:
+            fval = float(d)
+        except (OverflowError, ValueError) as exc:
+            raise SchemaViolation(f"Numeric magnitude overflows IEEE-754 float: {raw!r}") from exc
+        if not math.isfinite(fval):
+            raise SchemaViolation(f"Numeric value is non-finite in IEEE-754 float: {raw!r}")
         self.val = d
         self.is_int = is_int
 
@@ -324,7 +333,10 @@ def main() -> int:
     args = parser.parse_args()
 
     gt = json.loads(args.gt.read_text(encoding="utf-8"))
-    reward, report = grade(gt, args.pred)
+    try:
+        reward, report = grade(gt, args.pred)
+    except DecimalException as exc:
+        reward, report = 0, {"pass": False, "error": f"Decimal arithmetic overflow/error: {exc}"}
 
     args.reward.parent.mkdir(parents=True, exist_ok=True)
     args.report.parent.mkdir(parents=True, exist_ok=True)

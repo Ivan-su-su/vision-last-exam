@@ -585,6 +585,41 @@ def main() -> int:
     assert eval_payload(gt, exc_len)[0] == 0
     print("  Just-outside path_length_px (-55.001 px) -> reward = 0")
 
+    print("\n=== 7. Extreme Scientific-Notation Decimal Exponent Overflow Regression (1e1000000) ===")
+    import subprocess
+    with tempfile.TemporaryDirectory() as td:
+        td_p = Path(td)
+        raw_exp = json.dumps(exact).replace(
+            f'"path_length_px": {exact["sheets"]["sheet_01"]["connected_pair_paths"][0]["path_length_px"]}',
+            '"path_length_px": 1e1000000',
+            1,
+        )
+        assert "1e1000000" in raw_exp
+        pred_f = td_p / "pred_exp_overflow.json"
+        rew_f = td_p / "reward.txt"
+        rep_f = td_p / "report.json"
+        pred_f.write_text(raw_exp, encoding="utf-8")
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(TESTS_DIR / "evaluate.py"),
+                "--gt",
+                str(TESTS_DIR / "gt.json"),
+                "--pred",
+                str(pred_f),
+                "--reward",
+                str(rew_f),
+                "--report",
+                str(rep_f),
+            ],
+            capture_output=True,
+            text=True,
+        )
+        assert proc.returncode == 0, f"evaluate.py exited {proc.returncode}: {proc.stderr}"
+        assert rew_f.read_text(encoding="utf-8").strip() == "0", f"expected reward 0, got {rew_f.read_text()}"
+        rep_obj = json.loads(rep_f.read_text(encoding="utf-8"))
+        print(f"  path_length_px=1e1000000 CLI regression -> exit={proc.returncode}, reward=0, error={rep_obj.get('error')!r}")
+
     print("\nALL ABLATION, CLASSICAL-CV, AND DECIMAL BOUNDARY AUDITS PASSED!")
     return 0
 

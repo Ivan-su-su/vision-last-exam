@@ -7,10 +7,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 RUN pip install --no-cache-dir \
-    numpy \
-    pillow \
-    opencv-python-headless \
-    scipy
+    numpy==2.2.6 \
+    pillow==11.1.0 \
+    opencv-python-headless==4.13.0.92 \
+    scipy==1.15.2
 
 WORKDIR /workspace
 ENV OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2
