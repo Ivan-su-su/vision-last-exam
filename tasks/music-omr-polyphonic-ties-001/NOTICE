@@ -1,0 +1,40 @@
+THIRD-PARTY DATA NOTICE — music-omr-polyphonic-ties-001
+
+1. Music Notation Graph Annotations (MUSCIMA++ v2.0)
+   Dataset Title:
+     MUSCIMA++: A Dataset of Handwritten Music Notation for Symbol Detection and
+     Music Notation Graph Reconstruction (Version 2.0)
+   Authors / Curators:
+     Jan Hajič jr. and Pavel Pecina (Institute of Formal and Applied Linguistics —
+     ÚFAL, Faculty of Mathematics and Physics, Charles University, Prague) and
+     Alexander Pacha (TU Wien / OMR-Research)
+   Persistent Identifiers & Official Releases:
+     LINDAT/CLARIAH-CZ Handle: http://hdl.handle.net/11372/LRT-2372
+     Official v2.0 Release: https://github.com/OMR-Research/muscima-pp/releases/tag/v2.0
+   License:
+     Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+     (CC-BY-NC-SA-4.0) — https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+2. Underlying Handwritten Score Scans (CVC-MUSCIMA / Multi-Condition Aligned)
+   Dataset Title:
+     CVC-MUSCIMA Database of Handwritten Music Score Images (Aligned Grayscale Subset)
+   Authors / Curators:
+     Alicia Fornés, Anjan Dutta, Albert Gordo, and Josep Lladós (Computer Vision
+     Center — CVC, Universitat Autònoma de Barcelona), aligned for MUSCIMA++ by
+     Alexander Pacha (https://github.com/apacha/OMR-Datasets)
+   Official Portal:
+     http://www.cvc.uab.es/cvcmuscima/index_database.html
+   License:
+     Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+     (CC-BY-NC-SA-4.0) — https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Modifications Made for Vision's Last Exam (VLE):
+  Ten full-resolution 8-bit grayscale handwritten polyphonic/multi-staff music
+  manuscript scans spanning ten distinct musical compositions (N-01, N-04, N-05,
+  N-06, N-08, N-12, N-17, N-18, N-19, N-20) and ten distinct human writers
+  (W-04, W-09, W-12, W-16, W-18, W-24, W-28, W-31, W-35, W-50) were stripped of
+  all embedded PNG/EXIF/XMP metadata chunks at native 1:1 pixel coordinates and
+  randomly shuffled/renamed to score_01.png through score_10.png. Ground-truth
+  tied pitch-duration chains, barline-scoped in-measure accidental carry-over
+  pitches, and shared-stem chord verticality counts are derived directly from
+  the human-curated MUSCIMA++ v2.0 Music Notation Graph (MuNG) annotations.

@@ -1,0 +1,32 @@
+{
+  "task_id": "music-omr-polyphonic-ties-001",
+  "model": "Gemini Carbon (High)",
+  "model_id": "gemini-4-carbon-high",
+  "execution_environment": "Harbor Docker container (vle-pinned-cv413:latest, --network=none, 4 CPUs, 8 GiB RAM, Python 3.11, numpy==2.2.6, scipy==1.15.2, pillow==11.1.0, opencv-python-headless==4.13.0.92 + multi-scale visual crop inspection)",
+  "airgapped": true,
+  "web_search_calls": 0,
+  "started_at_utc": "2026-12-29T07:45:56Z",
+  "finished_at_utc": "2026-12-29T09:40:52Z",
+  "duration_sec": 6896,
+  "total_steps": 165,
+  "total_tool_calls": 113,
+  "tool_call_breakdown": {
+    "run_command": 35,
+    "read_file": 76,
+    "post_message": 1,
+    "swarm_wait": 1
+  },
+  "reward": 0,
+  "schema_valid": true,
+  "verifier_report": {
+    "pass": false,
+    "scores_all_exact": "2/10",
+    "scores_tied_chains_exact": "3/10",
+    "scores_accidental_carryover_exact": "7/10",
+    "scores_shared_stem_chords_ok": "10/10",
+    "tied_chains_matched_total": "58/79",
+    "max_chord_count_error": "1",
+    "shared_stem_chord_tolerance": "1"
+  },
+  "observed_failure_summary": "Airgapped Gemini Carbon (High) ran 114.9 min (6,896s < 7,200s Harbor timeout; 165 steps, 113 calls: 35 Python runs + 76 high-res crop reads, web_search=0), writing valid JSON and scoring reward = 0 (2/10 scores exact = 20.0% <= 62.5%, 8 panels failed). It passed 10/10 chord checks (max err 1), 7/10 carryover checks (15/15 on score_09, 5/5 on score_02), and solved score_02 & score_06 100% (plus 3/3 chains on score_07 & 5-note/4-barline 324-tick chain on score_10). It missed 21/79 tied chains (26.6%) via: (1) 1-step curved-staff pitch drift on score_01/04/09; (2) 2-note slur-vs-tie conflation (+4 false chains on score_05, +3 on score_10); (3) mid-staff Bass/Tenor-C/Alto-C clef-change carryover errors on score_07 & 2 missed C#5 (73) on score_03; (4) missed dots on score_08 (36 vs 48) & score_04 (12 vs 18)."
+}

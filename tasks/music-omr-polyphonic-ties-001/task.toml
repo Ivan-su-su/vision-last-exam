@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/music-omr-polyphonic-ties-001"
+version = "0.1.0"
+description = "Polyphonic tied pitch-duration chain reconstruction, barline-scoped in-measure accidental carry-over decoding, and shared-stem chord verticality counting across 10 handwritten multi-staff music manuscripts (1,720 noteheads)"
+keywords = ["vle", "superhuman-vision", "optical-music-recognition", "handwritten-scores", "polyphonic-music", "tied-notes", "accidental-carryover", "music-notation-graph", "hyper-capacity", "D09", "music"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D09 Music & Acoustics"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+source_platform = "lindat"
+source_id = "11372/LRT-2372"
+source_license = "CC-BY-NC-SA-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 10
+image_resolution = "3458x1598..3489x2528"
+reward_rule = "binary pass/fail {0, 1}: 1 iff across all 10 handwritten polyphonic music manuscript pages, every page's sorted tied_note_chains (midi_pitch, note_count, barlines_crossed, duration_ticks at 24 ticks/quarter) matches exact ground truth, every page's sorted accidental_carryover_pitches multiset matches exact ground truth, and every page's shared_stem_chord_count is within +-1 inclusive"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
