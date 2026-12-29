@@ -1,0 +1,38 @@
+{
+  "task_id": "geo-planetary-boulder-apron-001",
+  "model": "Gemini Carbon (High)",
+  "model_id": "gemini-4-carbon-high",
+  "execution_environment": "Harbor Docker (vle-pinned-cv413:latest, --network=none, 4 CPUs, 8 GiB RAM, Python 3.11, numpy==2.2.6, scipy==1.15.2, pillow==11.1.0, opencv-python-headless==4.13.0.92 + 1:1 visual crop inspection)",
+  "airgapped": true,
+  "web_search_calls": 0,
+  "started_at_utc": "2026-12-29T17:37:30Z",
+  "answer_written_at_utc": "2026-12-29T18:12:26Z",
+  "duration_sec": 2096,
+  "total_steps": 114,
+  "total_tool_calls": 59,
+  "tool_call_breakdown": {
+    "read_file": 30,
+    "run_command": 29
+  },
+  "reward": 0,
+  "schema_valid": true,
+  "verifier_report": {
+    "pass": false,
+    "sites_all_ok": "0/10",
+    "sites_count_ok": "2/10",
+    "sites_packing_ok": "3/10",
+    "sites_iqr_ok": "5/10",
+    "sites_clark_evans_ok": "2/10",
+    "sites_dipole_ok": "1/10",
+    "total_boulders_ok": false,
+    "high_packing_ids_exact": false,
+    "coarse_sfd_ids_exact": false,
+    "high_dipole_ids_exact": false,
+    "max_count_tol_ratio": "11.1667",
+    "max_packing_error": "0.195368",
+    "max_iqr_error": "12.4144",
+    "max_clark_evans_error": "0.20738",
+    "max_dipole_error": "19.3513"
+  },
+  "observed_failure_summary": "Airgapped Gemini Carbon (High) used 1:1 crop inspection + 2D shadow-vector cross-correlation, geodesic rock-top growth, and Soille H-maxima watershed, writing valid /workspace/answer.json in 2096s and scoring reward=0 (0/10 panels exact; subchecks count 2/10, packing 3/10, IQR 5/10, Clark-Evans R 2/10, dipole 1/10). Failures: (1) micro-crater rims & Martian hummocks caused false positives (site_01: 306 vs 172, 11.17x tol; site_10: 298 vs 176, 10.17x tol), (2) iso-albedo granite erratics were erased on site_05 (packing 0.0186 vs 0.1314; IQR 3.68 vs 16.09, 22.57x tol), and (3) interlocking clasts merged on site_09 (318 vs 567, 6.22x tol; packing 0.4253 vs 0.6207)."
+}

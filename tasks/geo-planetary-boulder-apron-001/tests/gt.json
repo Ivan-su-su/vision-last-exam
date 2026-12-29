@@ -1,0 +1,95 @@
+{
+  "sites": {
+    "site_01": {
+      "boulder_count": 172,
+      "areal_packing_fraction": 0.0588,
+      "eq_diam_iqr_px": 4.06,
+      "clark_evans_r": 0.975,
+      "rim_shadow_dipole_8bit": 58.69
+    },
+    "site_02": {
+      "boulder_count": 225,
+      "areal_packing_fraction": 0.0687,
+      "eq_diam_iqr_px": 3.95,
+      "clark_evans_r": 0.909,
+      "rim_shadow_dipole_8bit": 53.58
+    },
+    "site_03": {
+      "boulder_count": 246,
+      "areal_packing_fraction": 0.0789,
+      "eq_diam_iqr_px": 3.09,
+      "clark_evans_r": 0.98,
+      "rim_shadow_dipole_8bit": 40.05
+    },
+    "site_04": {
+      "boulder_count": 338,
+      "areal_packing_fraction": 0.1765,
+      "eq_diam_iqr_px": 4.8,
+      "clark_evans_r": 0.954,
+      "rim_shadow_dipole_8bit": 23.6
+    },
+    "site_05": {
+      "boulder_count": 59,
+      "areal_packing_fraction": 0.1314,
+      "eq_diam_iqr_px": 16.09,
+      "clark_evans_r": 0.757,
+      "rim_shadow_dipole_8bit": 80.51
+    },
+    "site_06": {
+      "boulder_count": 181,
+      "areal_packing_fraction": 0.2334,
+      "eq_diam_iqr_px": 10.8,
+      "clark_evans_r": 1.032,
+      "rim_shadow_dipole_8bit": 76.54
+    },
+    "site_07": {
+      "boulder_count": 218,
+      "areal_packing_fraction": 0.0802,
+      "eq_diam_iqr_px": 4.62,
+      "clark_evans_r": 1.065,
+      "rim_shadow_dipole_8bit": 37.22
+    },
+    "site_08": {
+      "boulder_count": 196,
+      "areal_packing_fraction": 0.0716,
+      "eq_diam_iqr_px": 4.07,
+      "clark_evans_r": 0.91,
+      "rim_shadow_dipole_8bit": 43.53
+    },
+    "site_09": {
+      "boulder_count": 567,
+      "areal_packing_fraction": 0.6207,
+      "eq_diam_iqr_px": 9.79,
+      "clark_evans_r": 1.2,
+      "rim_shadow_dipole_8bit": 160.54
+    },
+    "site_10": {
+      "boulder_count": 176,
+      "areal_packing_fraction": 0.0835,
+      "eq_diam_iqr_px": 4.29,
+      "clark_evans_r": 1.098,
+      "rim_shadow_dipole_8bit": 61.3
+    }
+  },
+  "cohort_summary": {
+    "total_interior_boulders": 2378,
+    "high_packing_site_ids": [
+      "site_04",
+      "site_06",
+      "site_09"
+    ],
+    "coarse_sfd_tail_site_ids": [
+      "site_05",
+      "site_06",
+      "site_09"
+    ],
+    "high_relief_dipole_site_ids": [
+      "site_01",
+      "site_02",
+      "site_05",
+      "site_06",
+      "site_09",
+      "site_10"
+    ]
+  }
+}

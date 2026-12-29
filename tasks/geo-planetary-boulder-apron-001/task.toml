@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = ["/workspace/answer.json"]
+
+[task]
+name = "vle/geo-planetary-boulder-apron-001"
+version = "1.0.0"
+description = "Segment detached positive-relief boulders across 10 orbital and planetary-analog regolith panels spanning Mars HiRISE, Lunar LROC NAC, and terrestrial volcanic/glacial fields to recover interior boulder counts, areal packing fractions, size-frequency distribution spread, Clark-Evans spatial dispersion, and sunlit-to-shadow dipole contrast."
+keywords = ["planetary-geology", "boulder-fields", "size-frequency-distribution", "lunar-lroc", "mars-hirise", "spatial-dispersion", "hyper-capacity"]
+
+[metadata]
+domain = "D05 Civil & Earth Sciences"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+audio_removed = true
+image_count = 10
+image_resolution = "500x500"
+source_platform = "zenodo"
+source_id = "10.5281/zenodo.14250874"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+reward_rule = "binary"
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 180

@@ -1,0 +1,13 @@
+Third-Party Data Attribution and License Notice
+===============================================
+
+Task ID: geo-planetary-boulder-apron-001
+
+1. Planetary & Terrestrial Analog Overhead Imagery and Hand-Mapped QGIS Boulder Polygons
+   - Dataset Title: BOULDERING — Pre-processed planetary images and boulder labels collected during the BOULDERING Marie Sklodowska-Curie Global Fellowship
+   - Authors: Nils C. Prieur, Brian Amaro, Emiliano Gonzalez, and Mathieu G. A. Lapotre (University of Oslo & Stanford University)
+   - Primary Zenodo DOI: https://doi.org/10.5281/zenodo.14250874
+   - Public Mirror URL: https://huggingface.co/datasets/berkimren/planetary-boulders-yoloseg
+   - License: Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+   - Underlying Orbital Missions: Lunar Reconnaissance Orbiter Narrow Angle Camera (NASA/GSFC/Arizona State University, Public Domain) and Mars Reconnaissance Orbiter HiRISE (NASA/JPL-Caltech/University of Arizona, Public Domain), alongside terrestrial volcanic and glacial planetary-analog orthoimagery curated under CC BY 4.0 by Prieur et al. (2024).
+   - Modifications for Evaluation: Ten 500x500 8-bit grayscale held-out tiles (val/M121118602_01471_image, val/M110797848_00850_image, val/M186654867_1701_image, val/M139694087LE_1004_image, val/courtright-reservoir-sept2022-morning_0443_image, test/stonegarden_2139_image, val/M1221383405_2063_image, val/M152424055_01988_image, test/southdeadman_2920_image, test/ESP_028537_2270_RED_03105_image) were losslessly stripped of ancillary PNG metadata chunks (retaining canonical IHDR/IDAT/IEND chunks with 100% bit-exact decoded pixel values) and deterministically assigned to site_01.png through site_10.png.
