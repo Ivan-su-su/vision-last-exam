@@ -3,7 +3,8 @@
   "model": "gemini-4-carbon-high",
   "model_display_name": "Gemini Carbon (High)",
   "evaluation_protocol": {
-    "container_name": "blind-bio-root-crossing-topology-001",
+    "container_name": "blind-pr424",
+    "image": "vle-pinned-cv413:latest",
     "network_mode": "none",
     "host_mounts": [],
     "workspace_contents": [
@@ -19,61 +20,108 @@
       "/workspace/assets/plate_08.png"
     ],
     "web_search_calls": 0,
-    "read_board_calls": 0,
     "gt_or_solution_exposure": false
   },
   "result": {
     "valid_format": true,
     "passed": false,
     "reward": 0,
-    "tolerance_px": 20.0,
-    "matched_queries": 57,
-    "total_queries": 58,
-    "collar_matches": 57,
-    "order_matches": 58,
-    "insertion_tol_matches": 58,
-    "arc_len_tol_matches": 57,
-    "max_insertion_err_px": 9.33,
-    "max_arc_len_err_px": 67.18,
-    "max_err_to_tolerance_ratio": 3.359,
+    "tolerance_px": 14.5,
+    "plates_all_ok": 3,
+    "total_plates": 8,
+    "plate_exact_rate": 0.375,
+    "matched_queries": 24,
+    "total_queries": 34,
+    "query_exact_rate": 0.7059,
+    "collar_matches": 31,
+    "order_matches": 32,
+    "insertion_tol_matches": 30,
+    "arc_len_tol_matches": 27,
+    "max_insertion_err_px": 275.03,
+    "max_arc_len_err_px": 215.08,
+    "max_err_to_tolerance_ratio": 18.9676,
     "per_plate_matches": {
       "plate_01": {
-        "matched": 8,
-        "total": 9
+        "matched": 2,
+        "total": 5,
+        "exact": false
       },
       "plate_02": {
-        "matched": 8,
-        "total": 8
+        "matched": 2,
+        "total": 4,
+        "exact": false
       },
       "plate_03": {
-        "matched": 8,
-        "total": 8
+        "matched": 2,
+        "total": 4,
+        "exact": false
       },
       "plate_04": {
-        "matched": 5,
-        "total": 5
+        "matched": 3,
+        "total": 4,
+        "exact": false
       },
       "plate_05": {
-        "matched": 8,
-        "total": 8
+        "matched": 2,
+        "total": 2,
+        "exact": true
       },
       "plate_06": {
-        "matched": 6,
-        "total": 6
+        "matched": 3,
+        "total": 5,
+        "exact": false
       },
       "plate_07": {
         "matched": 6,
-        "total": 6
+        "total": 6,
+        "exact": true
       },
       "plate_08": {
-        "matched": 8,
-        "total": 8
+        "matched": 4,
+        "total": 4,
+        "exact": true
       }
     },
     "failed_queries": [
       {
         "plate": "plate_01",
-        "query": "Q1",
+        "query": "Q2",
+        "gt": {
+          "collar_id": "C5",
+          "branching_order": 1,
+          "insertion_depth_px": 175.25,
+          "collar_to_tip_px": 243.06
+        },
+        "pred": {
+          "collar_id": "C6",
+          "branching_order": 1,
+          "insertion_depth_px": 185.27,
+          "collar_to_tip_px": 414.07
+        },
+        "insertion_err_px": 10.02,
+        "arc_len_err_px": 171.01
+      },
+      {
+        "plate": "plate_01",
+        "query": "Q4",
+        "gt": {
+          "collar_id": "C3",
+          "branching_order": 0,
+          "insertion_depth_px": 0.0,
+          "collar_to_tip_px": 508.86
+        },
+        "pred": {
+          "collar_id": "C3",
+          "branching_order": 0,
+          "insertion_depth_px": 0.0,
+          "collar_to_tip_px": 562.9
+        },
+        "insertion_err_px": 0.0,
+        "arc_len_err_px": 54.04
+      },
+      {
+        "plate": "plate_01",
+        "query": "Q5",
         "gt": {
           "collar_id": "C5",
           "branching_order": 0,
@@ -82,398 +130,377 @@
         },
         "pred": {
           "collar_id": "C6",
+          "branching_order": 1,
+          "insertion_depth_px": 185.27,
+          "collar_to_tip_px": 532.85
+        },
+        "insertion_err_px": 185.27,
+        "arc_len_err_px": 51.84
+      },
+      {
+        "plate": "plate_02",
+        "query": "Q3",
+        "gt": {
+          "collar_id": "C2",
           "branching_order": 0,
           "insertion_depth_px": 0.0,
-          "collar_to_tip_px": 517.51
+          "collar_to_tip_px": 468.7
+        },
+        "pred": {
+          "collar_id": "C2",
+          "branching_order": 0,
+          "insertion_depth_px": 0.0,
+          "collar_to_tip_px": 486.66
         },
         "insertion_err_px": 0.0,
-        "arc_len_err_px": 67.18
+        "arc_len_err_px": 17.96
+      },
+      {
+        "plate": "plate_02",
+        "query": "Q4",
+        "gt": {
+          "collar_id": "C1",
+          "branching_order": 0,
+          "insertion_depth_px": 0.0,
+          "collar_to_tip_px": 540.01
+        },
+        "pred": {
+          "collar_id": "C1",
+          "branching_order": 1,
+          "insertion_depth_px": 275.03,
+          "collar_to_tip_px": 549.4
+        },
+        "insertion_err_px": 275.03,
+        "arc_len_err_px": 9.39
+      },
+      {
+        "plate": "plate_03",
+        "query": "Q3",
+        "gt": {
+          "collar_id": "C2",
+          "branching_order": 0,
+          "insertion_depth_px": 0.0,
+          "collar_to_tip_px": 546.64
+        },
+        "pred": {
+          "collar_id": "C1",
+          "branching_order": 0,
+          "insertion_depth_px": 0.0,
+          "collar_to_tip_px": 571.81
+        },
+        "insertion_err_px": 0.0,
+        "arc_len_err_px": 25.17
+      },
+      {
+        "plate": "plate_03",
+        "query": "Q4",
+        "gt": {
+          "collar_id": "C1",
+          "branching_order": 1,
+          "insertion_depth_px": 124.87,
+          "collar_to_tip_px": 162.42
+        },
+        "pred": {
+          "collar_id": "C1",
+          "branching_order": 1,
+          "insertion_depth_px": 143.72,
+          "collar_to_tip_px": 172.3
+        },
+        "insertion_err_px": 18.85,
+        "arc_len_err_px": 9.88
+      },
+      {
+        "plate": "plate_04",
+        "query": "Q1",
+        "gt": {
+          "collar_id": "C5",
+          "branching_order": 0,
+          "insertion_depth_px": 0.0,
+          "collar_to_tip_px": 510.2
+        },
+        "pred": {
+          "collar_id": "C5",
+          "branching_order": 0,
+          "insertion_depth_px": 0.0,
+          "collar_to_tip_px": 725.28
+        },
+        "insertion_err_px": 0.0,
+        "arc_len_err_px": 215.08
+      },
+      {
+        "plate": "plate_06",
+        "query": "Q2",
+        "gt": {
+          "collar_id": "C6",
+          "branching_order": 1,
+          "insertion_depth_px": 33.13,
+          "collar_to_tip_px": 87.17
+        },
+        "pred": {
+          "collar_id": "C6",
+          "branching_order": 1,
+          "insertion_depth_px": 55.48,
+          "collar_to_tip_px": 99.79
+        },
+        "insertion_err_px": 22.35,
+        "arc_len_err_px": 12.62
+      },
+      {
+        "plate": "plate_06",
+        "query": "Q5",
+        "gt": {
+          "collar_id": "C4",
+          "branching_order": 0,
+          "insertion_depth_px": 0.0,
+          "collar_to_tip_px": 401.45
+        },
+        "pred": {
+          "collar_id": "C4",
+          "branching_order": 0,
+          "insertion_depth_px": 0.0,
+          "collar_to_tip_px": 456.21
+        },
+        "insertion_err_px": 0.0,
+        "arc_len_err_px": 54.76
       }
     ]
   },
   "observed_run_behavior": {
-    "started_at_utc": "2026-12-28T17:55:33Z",
-    "completed_at_utc": "2026-12-28T19:13:51Z",
-    "wall_time_sec": 4698.0,
-    "planner_turns": 51,
-    "total_tool_calls": 79,
+    "started_at_utc": "2026-12-30T10:22:13Z",
+    "completed_at_utc": "2026-12-30T10:40:50Z",
+    "wall_time_sec": 1117.0,
+    "planner_turns": 20,
+    "total_tool_calls": 63,
     "tool_call_breakdown": {
-      "run_command": 28,
-      "read_file": 37,
-      "swarm_wait": 13,
-      "post_message": 1
+      "run_command": 15,
+      "read_file": 48
     },
-    "input_tokens": 287715,
-    "output_tokens": 141767,
-    "summary": "Executed airgapped inside blind-bio-root-crossing-topology-001 (--network=none, 0 web searches, 0 board reads) over 78.3 minutes (4698.0 s, 51 planner turns) and 79 tool calls (28 run_command executions building 6 iterative OpenCV/SciPy Steger-Hessian directed-chord graph scripts solve_roots.py..solve_v6.py inside /tmp, 37 read_file visual inspections of self-rendered diagnostic overlays, 13 swarm_wait, 1 post_message). Produced schema-valid /workspace/answer.json scoring reward = 0: matched 57/58 queries (100% of branching_order labels 58/58, 100% of insertion_depth_px within +/-20.0 px with max error 9.33 px, and 7/8 plates at 100%), but failed decisively on plate_01.Q1 (predicted collar_id=\"C6\", branching_order=0, insertion_depth_px=0.0, collar_to_tip_px=517.51 vs GT collar_id=\"C5\", branching_order=0, insertion_depth_px=0.0, collar_to_tip_px=584.69: discrete collar_id swap plus 67.18 px continuous arc-length error = 3.359x tolerance).",
+    "input_tokens": 1946973,
+    "output_tokens": 109581,
+    "summary": "Single-trial airgapped blind run inside blind-pr424 (vle-pinned-cv413:latest, --network=none, Mounts=[], web_search=0) over 1117.0s (20 planner turns, 63 tool calls: 15 run_command, 48 read_file visual checks). Produced schema-valid /workspace/answer.json scoring reward = 0 with 3/8 plates exact (37.5%: plate_05 2/2, plate_07 6/6, plate_08 4/4) and 24/34 queries exact (70.59%; 31/34 collar_id, 32/34 branching_order, 30/34 insertion_depth_px, 27/34 collar_to_tip_px within +/-14.5 px). Failed across 5 entangled plates: plate_01 (2/5: C5->C6 collar swaps across bright vertical Petri-dish grid line & lateral bridge, 171.01 px and 185.27 px errors), plate_02 (2/4: unanchored C1 primary taproot misclassified as order=1 across 43-root fan, 275.03 px insertion error), plate_03 (2/4: C2->C1 primary X-crossing swap on Q3 + premature lateral X-crossing dock on Q4, 18.85 px), plate_04 (3/4: C5 8-crossing loop detour 215.08 px), and plate_06 (3/5: C6 intra-tree crossing premature dock 22.35 px + C4 taproot detour 54.76 px).",
     "blind_prediction": {
       "plates": {
         "plate_01": {
           "Q1": {
-            "collar_id": "C6",
+            "collar_id": "C1",
             "branching_order": 0,
             "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 517.51
+            "collar_to_tip_px": 511.36
           },
           "Q2": {
-            "collar_id": "C5",
+            "collar_id": "C6",
             "branching_order": 1,
-            "insertion_depth_px": 168.11,
-            "collar_to_tip_px": 238.2
+            "insertion_depth_px": 185.27,
+            "collar_to_tip_px": 414.07
           },
           "Q3": {
-            "collar_id": "C1",
-            "branching_order": 1,
-            "insertion_depth_px": 112.11,
-            "collar_to_tip_px": 161.57
-          },
-          "Q4": {
             "collar_id": "C2",
             "branching_order": 0,
             "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 546.34
+            "collar_to_tip_px": 563.33
+          },
+          "Q4": {
+            "collar_id": "C3",
+            "branching_order": 0,
+            "insertion_depth_px": 0.0,
+            "collar_to_tip_px": 562.9
           },
           "Q5": {
-            "collar_id": "C3",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 496.74
-          },
-          "Q6": {
-            "collar_id": "C1",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 499.7
-          },
-          "Q7": {
-            "collar_id": "C1",
+            "collar_id": "C6",
             "branching_order": 1,
-            "insertion_depth_px": 54.79,
-            "collar_to_tip_px": 94.67
-          },
-          "Q8": {
-            "collar_id": "C4",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 613.87
-          },
-          "Q9": {
-            "collar_id": "C3",
-            "branching_order": 1,
-            "insertion_depth_px": 143.73,
-            "collar_to_tip_px": 180.27
+            "insertion_depth_px": 185.27,
+            "collar_to_tip_px": 532.85
           }
         },
         "plate_02": {
           "Q1": {
-            "collar_id": "C4",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 537.63
+            "collar_id": "C1",
+            "branching_order": 1,
+            "insertion_depth_px": 47.68,
+            "collar_to_tip_px": 110.92
           },
           "Q2": {
-            "collar_id": "C5",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 468.24
+            "collar_id": "C1",
+            "branching_order": 1,
+            "insertion_depth_px": 118.09,
+            "collar_to_tip_px": 183.02
           },
           "Q3": {
-            "collar_id": "C4",
-            "branching_order": 1,
-            "insertion_depth_px": 109.07,
-            "collar_to_tip_px": 166.99
-          },
-          "Q4": {
-            "collar_id": "C3",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 428.69
-          },
-          "Q5": {
-            "collar_id": "C3",
-            "branching_order": 1,
-            "insertion_depth_px": 77.19,
-            "collar_to_tip_px": 131.98
-          },
-          "Q6": {
-            "collar_id": "C1",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 363.13
-          },
-          "Q7": {
             "collar_id": "C2",
             "branching_order": 0,
             "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 591.31
+            "collar_to_tip_px": 486.66
           },
-          "Q8": {
+          "Q4": {
             "collar_id": "C1",
             "branching_order": 1,
-            "insertion_depth_px": 43.86,
-            "collar_to_tip_px": 97.65
+            "insertion_depth_px": 275.03,
+            "collar_to_tip_px": 549.4
           }
         },
         "plate_03": {
           "Q1": {
-            "collar_id": "C5",
-            "branching_order": 1,
-            "insertion_depth_px": 30.52,
-            "collar_to_tip_px": 106.1
-          },
-          "Q2": {
-            "collar_id": "C5",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 523.47
-          },
-          "Q3": {
             "collar_id": "C2",
             "branching_order": 1,
-            "insertion_depth_px": 86.77,
-            "collar_to_tip_px": 137.55
+            "insertion_depth_px": 72.67,
+            "collar_to_tip_px": 160.57
           },
-          "Q4": {
-            "collar_id": "C5",
+          "Q2": {
+            "collar_id": "C2",
             "branching_order": 1,
-            "insertion_depth_px": 83.7,
-            "collar_to_tip_px": 121.92
+            "insertion_depth_px": 150.31,
+            "collar_to_tip_px": 195.08
           },
-          "Q5": {
-            "collar_id": "C3",
-            "branching_order": 1,
-            "insertion_depth_px": 61.29,
-            "collar_to_tip_px": 131.7
-          },
-          "Q6": {
+          "Q3": {
             "collar_id": "C1",
             "branching_order": 0,
             "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 521.77
+            "collar_to_tip_px": 571.81
           },
-          "Q7": {
-            "collar_id": "C4",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 549.85
-          },
-          "Q8": {
-            "collar_id": "C2",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 473.44
+          "Q4": {
+            "collar_id": "C1",
+            "branching_order": 1,
+            "insertion_depth_px": 143.72,
+            "collar_to_tip_px": 172.3
           }
         },
         "plate_04": {
           "Q1": {
-            "collar_id": "C3",
-            "branching_order": 1,
-            "insertion_depth_px": 52.3,
-            "collar_to_tip_px": 156.42
+            "collar_id": "C5",
+            "branching_order": 0,
+            "insertion_depth_px": 0.0,
+            "collar_to_tip_px": 725.28
           },
           "Q2": {
             "collar_id": "C3",
             "branching_order": 1,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 69.83
+            "insertion_depth_px": 26.87,
+            "collar_to_tip_px": 115.49
           },
           "Q3": {
-            "collar_id": "C4",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 480.36
+            "collar_id": "C3",
+            "branching_order": 1,
+            "insertion_depth_px": 57.67,
+            "collar_to_tip_px": 160.08
           },
           "Q4": {
-            "collar_id": "C2",
+            "collar_id": "C3",
             "branching_order": 0,
             "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 514.09
-          },
-          "Q5": {
-            "collar_id": "C5",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 500.36
+            "collar_to_tip_px": 570.97
           }
         },
         "plate_05": {
           "Q1": {
-            "collar_id": "C4",
+            "collar_id": "C2",
             "branching_order": 1,
-            "insertion_depth_px": 90.4,
-            "collar_to_tip_px": 143.79
+            "insertion_depth_px": 66.87,
+            "collar_to_tip_px": 116.22
           },
           "Q2": {
-            "collar_id": "C6",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 490.29
-          },
-          "Q3": {
-            "collar_id": "C5",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 553.38
-          },
-          "Q4": {
             "collar_id": "C2",
             "branching_order": 0,
             "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 478.93
-          },
-          "Q5": {
-            "collar_id": "C5",
-            "branching_order": 1,
-            "insertion_depth_px": 103.81,
-            "collar_to_tip_px": 171.03
-          },
-          "Q6": {
-            "collar_id": "C1",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 442.18
-          },
-          "Q7": {
-            "collar_id": "C3",
-            "branching_order": 1,
-            "insertion_depth_px": 73.02,
-            "collar_to_tip_px": 130.21
-          },
-          "Q8": {
-            "collar_id": "C6",
-            "branching_order": 1,
-            "insertion_depth_px": 138.96,
-            "collar_to_tip_px": 178.89
+            "collar_to_tip_px": 501.4
           }
         },
         "plate_06": {
           "Q1": {
             "collar_id": "C1",
             "branching_order": 1,
-            "insertion_depth_px": 17.46,
-            "collar_to_tip_px": 140.71
+            "insertion_depth_px": 128.38,
+            "collar_to_tip_px": 203.94
           },
           "Q2": {
             "collar_id": "C6",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 477.55
+            "branching_order": 1,
+            "insertion_depth_px": 55.48,
+            "collar_to_tip_px": 99.79
           },
           "Q3": {
-            "collar_id": "C4",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 398.2
-          },
-          "Q4": {
-            "collar_id": "C1",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 630.24
-          },
-          "Q5": {
             "collar_id": "C5",
             "branching_order": 0,
             "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 474.54
+            "collar_to_tip_px": 488.53
           },
-          "Q6": {
+          "Q4": {
             "collar_id": "C1",
             "branching_order": 1,
-            "insertion_depth_px": 160.48,
-            "collar_to_tip_px": 196.94
+            "insertion_depth_px": 22.65,
+            "collar_to_tip_px": 150.18
+          },
+          "Q5": {
+            "collar_id": "C4",
+            "branching_order": 0,
+            "insertion_depth_px": 0.0,
+            "collar_to_tip_px": 456.21
           }
         },
         "plate_07": {
           "Q1": {
-            "collar_id": "C6",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 473.39
+            "collar_id": "C2",
+            "branching_order": 1,
+            "insertion_depth_px": 54.46,
+            "collar_to_tip_px": 161.57
           },
           "Q2": {
-            "collar_id": "C3",
-            "branching_order": 1,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 43.75
-          },
-          "Q3": {
-            "collar_id": "C2",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 396.91
-          },
-          "Q4": {
             "collar_id": "C1",
             "branching_order": 1,
-            "insertion_depth_px": 58.98,
-            "collar_to_tip_px": 96.41
+            "insertion_depth_px": 58.91,
+            "collar_to_tip_px": 134.32
+          },
+          "Q3": {
+            "collar_id": "C5",
+            "branching_order": 0,
+            "insertion_depth_px": 0.0,
+            "collar_to_tip_px": 518.76
+          },
+          "Q4": {
+            "collar_id": "C4",
+            "branching_order": 1,
+            "insertion_depth_px": 47.03,
+            "collar_to_tip_px": 114.26
           },
           "Q5": {
             "collar_id": "C3",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 466.38
+            "branching_order": 1,
+            "insertion_depth_px": 137.43,
+            "collar_to_tip_px": 169.72
           },
           "Q6": {
-            "collar_id": "C1",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 444.69
+            "collar_id": "C2",
+            "branching_order": 1,
+            "insertion_depth_px": 159.68,
+            "collar_to_tip_px": 196.98
           }
         },
         "plate_08": {
           "Q1": {
-            "collar_id": "C1",
+            "collar_id": "C6",
             "branching_order": 0,
             "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 460.58
+            "collar_to_tip_px": 480.1
           },
           "Q2": {
-            "collar_id": "C3",
-            "branching_order": 1,
-            "insertion_depth_px": 131.19,
-            "collar_to_tip_px": 165.04
+            "collar_id": "C2",
+            "branching_order": 0,
+            "insertion_depth_px": 0.0,
+            "collar_to_tip_px": 416.35
           },
           "Q3": {
             "collar_id": "C1",
-            "branching_order": 1,
-            "insertion_depth_px": 58.1,
-            "collar_to_tip_px": 134.29
+            "branching_order": 0,
+            "insertion_depth_px": 0.0,
+            "collar_to_tip_px": 452.29
           },
           "Q4": {
-            "collar_id": "C2",
+            "collar_id": "C1",
             "branching_order": 1,
-            "insertion_depth_px": 51.95,
-            "collar_to_tip_px": 160.96
-          },
-          "Q5": {
-            "collar_id": "C4",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 495.27
-          },
-          "Q6": {
-            "collar_id": "C4",
-            "branching_order": 1,
-            "insertion_depth_px": 44.94,
-            "collar_to_tip_px": 113.66
-          },
-          "Q7": {
-            "collar_id": "C3",
-            "branching_order": 1,
-            "insertion_depth_px": 76.5,
-            "collar_to_tip_px": 140.29
-          },
-          "Q8": {
-            "collar_id": "C3",
-            "branching_order": 0,
-            "insertion_depth_px": 0.0,
-            "collar_to_tip_px": 484.6
+            "insertion_depth_px": 61.2,
+            "collar_to_tip_px": 95.45
           }
         }
       }
     }
-  },
-  "hypothesized_bottleneck": "On plate_01, seedling C6 originates at (653.1, 110.9) and its true primary taproot descends along the right margin across a bright vertical Petri-dish plastic grid line (x ~ 710, y ~ 310..430) to an unqueried distal taproot apex at (766.5, 665.4), while one of C6's short upper left-pointing lateral branches contacts C5's adjacent descending primary trunk near (618, 298). Two compounding factors appear to explain the failure: (1) local background estimation using a 23 px morphological closing window suppressed C6's mid-trunk contrast across the bright vertical dish grid line, disconnecting C6's true bottom-right primary apex from its collar component so 1-to-1 primary assignment routed C6 across its lateral bridge onto C5's lower trunk (Q1); and (2) under multi-plate visual-capacity load (39 diagnostic image inspections across 8 plates, 44 seedlings, and 225 branches), visual verification of ov6_plate_01.png missed both that two primary taproot traces (C5 cyan and C6 lime-green) had been superposed onto the same lower root filament ending at Q1 and that C6's thick dark distal primary taproot at (766.5, 665.4) remained completely untraced alongside Q1."
+  }
 }

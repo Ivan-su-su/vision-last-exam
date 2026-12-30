@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 import json
 from pathlib import Path
@@ -11,12 +12,36 @@ import sys
 from typing import Any
 
 MAX_PRED_BYTES = 512 * 1024
+MAX_NUMERIC_TOKEN_LEN = 64
+MAX_DECIMAL_EXP = 200
 LONG_DIGIT_RE = re.compile(r"\d{80,}")
+INT_TOKEN_RE = re.compile(r"\A-?(?:0|[1-9][0-9]*)\Z")
 EXPECTED_QUERY_FIELDS = {"collar_id", "branching_order", "insertion_depth_px", "collar_to_tip_px"}
+
+
+@dataclass(frozen=True)
+class ExactNumber:
+    token: str
+    dec: Decimal
+    is_int_token: bool
 
 
 def has_surrogate(s: str) -> bool:
     return any(0xD800 <= ord(ch) <= 0xDFFF for ch in s)
+
+
+def parse_exact_number(token: str) -> ExactNumber:
+    if len(token) > MAX_NUMERIC_TOKEN_LEN:
+        raise ValueError("numeric literal exceeds maximum allowed token length")
+    try:
+        d = Decimal(token)
+    except (InvalidOperation, ValueError, OverflowError) as exc:
+        raise ValueError(f"invalid numeric literal: {exc}") from exc
+    if not d.is_finite():
+        raise ValueError("non-finite numeric literal rejected")
+    if abs(d.adjusted()) > MAX_DECIMAL_EXP:
+        raise ValueError("numeric literal exponent out of allowed bounds")
+    return ExactNumber(token=token, dec=d, is_int_token=bool(INT_TOKEN_RE.fullmatch(token)))
 
 
 def strict_object_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -37,17 +62,36 @@ def strict_object_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return result
 
 
+def check_strings_recursively(obj: Any) -> None:
+    if isinstance(obj, str):
+        if has_surrogate(obj):
+            raise ValueError("unpaired UTF-16 surrogate in JSON string")
+    elif isinstance(obj, list):
+        for item in obj:
+            check_strings_recursively(item)
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            check_strings_recursively(k)
+            check_strings_recursively(v)
+
+
 def reject_nonstandard_constant(token: str) -> Any:
     raise ValueError(f"non-standard JSON numeric constant rejected: {token!r}")
 
 
+def to_strict_binary_int(val: Any, field_name: str) -> int:
+    if isinstance(val, bool) or not isinstance(val, ExactNumber) or not val.is_int_token:
+        raise ValueError(f"{field_name} must be integer 0 or 1")
+    iv = int(val.token)
+    if iv not in (0, 1):
+        raise ValueError(f"{field_name} must be integer 0 or 1")
+    return iv
+
+
 def to_nonneg_decimal(val: Any, field_name: str) -> Decimal:
-    if isinstance(val, bool) or not isinstance(val, (int, Decimal)):
-        raise ValueError(f"{field_name} must be a JSON number (got {type(val).__name__})")
-    try:
-        d = Decimal(val) if isinstance(val, int) else val
-    except (InvalidOperation, ValueError, OverflowError) as exc:
-        raise ValueError(f"{field_name} invalid Decimal: {exc}") from exc
+    if isinstance(val, bool) or not isinstance(val, ExactNumber):
+        raise ValueError(f"{field_name} must be a finite JSON number")
+    d = val.dec
     if not d.is_finite() or d < Decimal("0") or d > Decimal("1000000"):
         raise ValueError(f"{field_name} out of valid finite non-negative range")
     return d
@@ -60,7 +104,21 @@ def write_outputs(reward_path: Path, report_path: Path, report: dict[str, Any]) 
     report_path.parent.mkdir(parents=True, exist_ok=True)
     reward_path.write_text(f"{reward_val}\n", encoding="utf-8")
     report_path.write_text(json.dumps(report, ensure_ascii=True, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"task": report["task"], "passed": report["passed"], "reward": reward_val, "matched_queries": report["matched_queries"], "total_queries": report["total_queries"], "error": report["error"]}, ensure_ascii=True))
+    print(
+        json.dumps(
+            {
+                "task": report["task"],
+                "passed": report["passed"],
+                "reward": reward_val,
+                "plates_all_ok": report["plates_all_ok"],
+                "total_plates": report["total_plates"],
+                "matched_queries": report["matched_queries"],
+                "total_queries": report["total_queries"],
+                "error": report["error"],
+            },
+            ensure_ascii=True,
+        )
+    )
     return 0
 
 
@@ -84,6 +142,8 @@ def main() -> int:
         "reward": 0,
         "tolerance_px": float(tol),
         "total_plates": len(gt_plates),
+        "plates_all_ok": 0,
+        "per_plate_exact": {},
         "total_queries": total_queries,
         "matched_queries": 0,
         "collar_matches": 0,
@@ -128,9 +188,11 @@ def main() -> int:
         pred_data = json.loads(
             raw_text,
             object_pairs_hook=strict_object_pairs,
-            parse_float=Decimal,
+            parse_float=parse_exact_number,
+            parse_int=parse_exact_number,
             parse_constant=reject_nonstandard_constant,
         )
+        check_strings_recursively(pred_data)
     except Exception as exc:
         report["error"] = f"invalid JSON: {exc}"
         return write_outputs(args.reward, args.report, report)
@@ -144,7 +206,6 @@ def main() -> int:
         report["error"] = f"'plates' must be an object with exact keys {sorted(gt_plates.keys())}"
         return write_outputs(args.reward, args.report, report)
 
-    # Validate full schema across all plates and queries before scoring
     parsed_preds: dict[tuple[str, str], tuple[str, int, Decimal, Decimal]] = {}
     for pid in sorted(gt_plates.keys()):
         gt_qs = gt_plates[pid]
@@ -163,12 +224,8 @@ def main() -> int:
                 report["error"] = f"{pid}.{qid}.collar_id must be a valid collar ID string 'C1'..'CK'"
                 return write_outputs(args.reward, args.report, report)
 
-            bord = rec["branching_order"]
-            if isinstance(bord, bool) or not isinstance(bord, int) or bord not in (0, 1):
-                report["error"] = f"{pid}.{qid}.branching_order must be integer 0 or 1"
-                return write_outputs(args.reward, args.report, report)
-
             try:
+                bord = to_strict_binary_int(rec["branching_order"], f"{pid}.{qid}.branching_order")
                 ins_d = to_nonneg_decimal(rec["insertion_depth_px"], f"{pid}.{qid}.insertion_depth_px")
                 len_d = to_nonneg_decimal(rec["collar_to_tip_px"], f"{pid}.{qid}.collar_to_tip_px")
             except ValueError as exc:
@@ -179,6 +236,8 @@ def main() -> int:
 
     report["valid_format"] = True
     matched_q = 0
+    plates_ok = 0
+    per_plate: dict[str, dict[str, Any]] = {}
     c_ok_cnt = 0
     o_ok_cnt = 0
     i_ok_cnt = 0
@@ -187,6 +246,8 @@ def main() -> int:
     max_len_err = Decimal("0")
 
     for pid in sorted(gt_plates.keys()):
+        plate_q_tot = len(gt_plates[pid])
+        plate_q_ok = 0
         for qid in sorted(gt_plates[pid].keys(), key=lambda k: int(k[1:])):
             g = gt_plates[pid][qid]
             g_cid = str(g["collar_id"])
@@ -202,10 +263,10 @@ def main() -> int:
             if len_err > max_len_err:
                 max_len_err = len_err
 
-            c_ok = (p_cid == g_cid)
-            o_ok = (p_ord == g_ord)
-            i_ok = (ins_err <= tol)
-            l_ok = (len_err <= tol)
+            c_ok = p_cid == g_cid
+            o_ok = p_ord == g_ord
+            i_ok = ins_err <= tol
+            l_ok = len_err <= tol
 
             c_ok_cnt += int(c_ok)
             o_ok_cnt += int(o_ok)
@@ -214,6 +275,7 @@ def main() -> int:
 
             if c_ok and o_ok and i_ok and l_ok:
                 matched_q += 1
+                plate_q_ok += 1
             elif report["first_failure"] is None:
                 report["first_failure"] = {
                     "plate": pid,
@@ -233,7 +295,17 @@ def main() -> int:
                     "insertion_err_px": str(ins_err),
                     "arc_len_err_px": str(len_err),
                 }
+        all_plate_ok = plate_q_ok == plate_q_tot
+        if all_plate_ok:
+            plates_ok += 1
+        per_plate[pid] = {
+            "matched_queries": plate_q_ok,
+            "total_queries": plate_q_tot,
+            "exact": all_plate_ok,
+        }
 
+    report["plates_all_ok"] = plates_ok
+    report["per_plate_exact"] = per_plate
     report["matched_queries"] = matched_q
     report["collar_matches"] = c_ok_cnt
     report["order_matches"] = o_ok_cnt

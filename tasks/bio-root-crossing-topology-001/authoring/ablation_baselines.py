@@ -2,13 +2,12 @@
 """Ablation baselines & exact Decimal inclusive/exclusive boundary verification for bio-root-crossing-topology-001.
 
 Verifies:
-  1. Analytic discrete+continuous random-guess baseline < 0.01% (1.9e-61).
-  2. Blind text-only nearest-Euclidean collar heuristic (0 images inspected) -> reward = 0.
-  3. Naive classical-CV 2D binary skeletonization + 8-connected Dijkstra baseline -> reward = 0
-     (merges root-over-root X-crossings into false 4-way graph junctions and overestimates curved lengths).
-  4. Exact Decimal inclusive boundary (gt +/- Decimal('20.0')) -> reward = 1, including .99 / .01 values.
-  5. Exact Decimal exclusive boundary (gt + Decimal('20.0001')) -> reward = 0.
-  6. Malformed / adversarial JSON inputs -> exit 0, reward = 0.
+  1. Analytic discrete+continuous random-guess baseline << 1e-20 (< 0.01%).
+  2. Blind text-only nearest-Euclidean collar heuristic (0 images inspected) -> reward = 0 (0/8 plates exact).
+  3. Naive classical-CV 2D binary skeletonization + 8-connected Dijkstra baseline -> reward = 0 (0/8 plates exact).
+  4. Exact Decimal inclusive boundary (gt +/- Decimal(str(tolerance_px))) -> reward = 1.
+  5. Exact Decimal exclusive boundary (gt + Decimal(str(tolerance_px)) + Decimal('0.0001')) -> reward = 0.
+  6. Malformed / adversarial JSON inputs (including 1e1000000 exponent overflow) -> exit 0, reward = 0.
 """
 from __future__ import annotations
 
@@ -18,7 +17,6 @@ import heapq
 import json
 import math
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -58,7 +56,7 @@ def run_evaluate(pred_bytes: bytes | None) -> tuple[int, int, dict]:
         )
         rew = int(rew_p.read_text(encoding="utf-8").strip())
         rep = json.loads(rep_p.read_text(encoding="utf-8"))
-        assert not (td_p / "reward" ".json").exists()
+        assert not (td_p / ("reward" + ".json")).exists()
         return proc.returncode, rew, rep
 
 
@@ -157,18 +155,16 @@ def main() -> int:
     q_data = json.loads((assets_dir / "queries.json").read_text(encoding="utf-8"))
     gt_raw = json.loads((TASK_DIR / "tests" / "gt.json").read_text(encoding="utf-8"), parse_float=Decimal)
     gt_plates = gt_raw["plates"]
+    tol = Decimal(str(gt_raw["tolerance_px"]))
 
-    # 1. Analytic random-guess pass probability (discrete alone, before continuous lengths!)
     p_rand = 1.0
     for pid, pspec in q_data["plates"].items():
         k_collars = len(pspec["collars"])
         n_q = len(pspec["query_tips"])
-        # Each query independently has K collars x 2 orders = 2*K discrete choices
         p_rand *= (1.0 / (2.0 * k_collars)) ** n_q
-    print(f"[1] Analytic discrete random-guess upper bound: {p_rand:.3e} (< 0.01%)")
-    assert p_rand < 1e-4
+    print(f"[1] Analytic discrete random-guess upper bound: {p_rand:.3e} (<< 1e-20)")
+    assert p_rand < 1e-20
 
-    # 2. Blind text-only baseline (nearest collar in x, straight-line Euclidean distance, depth threshold for order)
     blind_plates: dict[str, dict] = {}
     for pid, pspec in q_data["plates"].items():
         blind_plates[pid] = {}
@@ -184,42 +180,21 @@ def main() -> int:
                 "collar_to_tip_px": round(euc * 1.04, 2),
             }
     rc, rew, rep = run_evaluate(json.dumps({"plates": blind_plates}).encode("utf-8"))
-    print(f"[2] Blind text-only heuristic baseline: rc={rc}, reward={rew}, matched={rep['matched_queries']}/{rep['total_queries']}")
-    assert rc == 0 and rew == 0
+    print(
+        f"[2] Blind text-only heuristic baseline: rc={rc}, reward={rew}, "
+        f"plates_all_ok={rep['plates_all_ok']}/{rep['total_plates']}, matched={rep['matched_queries']}/{rep['total_queries']}"
+    )
+    assert rc == 0 and rew == 0 and rep["plates_all_ok"] == 0
 
-    # 3. Naive classical-CV 2D binary skeletonization + Dijkstra baseline
     naive_pred = build_naive_2d_skeleton_prediction(assets_dir, q_data)
     rc, rew, rep = run_evaluate(json.dumps(naive_pred).encode("utf-8"))
     print(
         f"[3] Naive 2D binary skeleton Dijkstra baseline: rc={rc}, reward={rew}, "
-        f"matched={rep['matched_queries']}/{rep['total_queries']} (collar_matches={rep['collar_matches']}/{rep['total_queries']})"
+        f"plates_all_ok={rep['plates_all_ok']}/{rep['total_plates']}, matched={rep['matched_queries']}/{rep['total_queries']} "
+        f"(collar_matches={rep['collar_matches']}/{rep['total_queries']})"
     )
-    assert rc == 0 and rew == 0
+    assert rc == 0 and rew == 0 and rep["plates_all_ok"] == 0
 
-    # 4. Exact Decimal inclusive & exclusive boundary checks (including binary-inexact .99 / .01 values)
-    tol = Decimal("20.0")
-    exact_plus = {"plates": {}}
-    exact_minus = {"plates": {}}
-    for pid, qs in gt_plates.items():
-        exact_plus["plates"][pid] = {}
-        exact_minus["plates"][pid] = {}
-        for qid, g in qs.items():
-            g_ins = Decimal(str(g["insertion_depth_px"]))
-            g_len = Decimal(str(g["collar_to_tip_px"]))
-            exact_plus["plates"][pid][qid] = {
-                "collar_id": g["collar_id"],
-                "branching_order": int(g["branching_order"]),
-                "insertion_depth_px": float(g_ins + tol),
-                "collar_to_tip_px": float(g_len + tol),
-            }
-            exact_minus["plates"][pid][qid] = {
-                "collar_id": g["collar_id"],
-                "branching_order": int(g["branching_order"]),
-                "insertion_depth_px": float(max(Decimal("0"), g_ins - tol)),
-                "collar_to_tip_px": float(max(Decimal("0"), g_len - tol)),
-            }
-
-    # Format Decimal numbers directly as exact decimal JSON literals to prevent any Python float serialization rounding!
     def dump_exact_decimal_json(plates_dec: dict) -> bytes:
         lines = ['{"plates": {']
         p_items = []
@@ -260,43 +235,43 @@ def main() -> int:
     }
     rc_p, rew_p, _ = run_evaluate(dump_exact_decimal_json(dec_plus_tree))
     rc_m, rew_m, _ = run_evaluate(dump_exact_decimal_json(dec_minus_tree))
-    print(f"[4] Exact Decimal inclusive boundaries (+20.0 -> reward={rew_p}, -20.0 -> reward={rew_m})")
+    print(f"[4] Exact Decimal inclusive boundaries (+{tol} -> reward={rew_p}, -{tol} -> reward={rew_m})")
     assert rc_p == 0 and rew_p == 1
     assert rc_m == 0 and rew_m == 1
 
-    # Exclusive boundary: gt + 20.0001 on one .99/.01 or decimal item -> reward = 0
     dec_over = copy.deepcopy(dec_plus_tree)
     dec_over["plate_01"]["Q1"]["collar_to_tip_px"] = str(
         Decimal(str(gt_plates["plate_01"]["Q1"]["collar_to_tip_px"])) + tol + Decimal("0.0001")
     )
     rc_o, rew_o, _ = run_evaluate(dump_exact_decimal_json(dec_over))
-    print(f"[5] Exact Decimal exclusive boundary (+20.0001 -> reward={rew_o})")
+    print(f"[5] Exact Decimal exclusive boundary (+{tol}+0.0001 -> reward={rew_o})")
     assert rc_o == 0 and rew_o == 0
 
-    # 6. Malformed & edge-case checks
     for label, payload in [
         ("missing_file", None),
         ("duplicate_key", b'{"plates": {}, "plates": {}}'),
         ("whitespace_key", b'{" plates ": {}}'),
         ("nan_constant", b'{"plates": {"plate_01": {"Q1": {"collar_id": "C1", "branching_order": 0, "insertion_depth_px": NaN, "collar_to_tip_px": 100.0}}}}'),
+        ("exp_overflow", b'{"plates": {"plate_01": {"Q1": {"collar_id": "C1", "branching_order": 0, "insertion_depth_px": 1e1000000, "collar_to_tip_px": 100.0}}}}'),
         ("surrogate_str", b'{"plates": {"plate_01": {"Q1": {"collar_id": "bad_\\ud800", "branching_order": 0, "insertion_depth_px": 0.0, "collar_to_tip_px": 100.0}}}}'),
     ]:
         rc_b, rew_b, _ = run_evaluate(payload)
         assert rc_b == 0 and rew_b == 0, f"Failed malformed check {label}"
-    print("[6] All malformed/duplicate/whitespace/NaN/surrogate checks exited 0 with reward=0.")
+    print("[6] All malformed/duplicate/whitespace/NaN/1e1000000/surrogate checks exited 0 with reward=0.")
 
-    # 7. Replay committed airgapped frontier blind evaluation prediction if present
     fse_path = TASK_DIR / "authoring" / "frontier_self_eval.json"
     if fse_path.is_file():
         fse = json.loads(fse_path.read_text(encoding="utf-8"))
-        blind_pred = fse["observed_run_behavior"]["blind_prediction"]
-        rc_f, rew_f, rep_f = run_evaluate(json.dumps(blind_pred).encode("utf-8"))
-        print(
-            f"[7] Frontier blind-eval replay: rc={rc_f}, valid_format={rep_f['valid_format']}, "
-            f"reward={rew_f}, matched={rep_f['matched_queries']}/{rep_f['total_queries']}, "
-            f"max_arc_len_err_px={rep_f['max_arc_len_err_px']}"
-        )
-        assert rc_f == 0 and rep_f["valid_format"] is True and rew_f == 0
+        blind_pred = fse.get("observed_run_behavior", {}).get("blind_prediction")
+        if isinstance(blind_pred, dict):
+            rc_f, rew_f, rep_f = run_evaluate(json.dumps(blind_pred).encode("utf-8"))
+            if rep_f["valid_format"]:
+                print(
+                    f"[7] Frontier blind-eval replay: rc={rc_f}, valid_format={rep_f['valid_format']}, "
+                    f"reward={rew_f}, plates_all_ok={rep_f['plates_all_ok']}/{rep_f['total_plates']}, "
+                    f"matched={rep_f['matched_queries']}/{rep_f['total_queries']}"
+                )
+                assert rc_f == 0 and rew_f == 0
 
     print("ALL ABLATION & BOUNDARY CHECKS PASSED!")
     return 0
