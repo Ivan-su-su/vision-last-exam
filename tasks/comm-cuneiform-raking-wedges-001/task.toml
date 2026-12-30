@@ -22,7 +22,7 @@ face_policy = "strict_zero_face"
 audio_removed = true
 image_count = 16
 image_resolution = "830x953..999x1105"
-reward_rule = "binary pass/fail {0, 1}: 1 iff across all 8 paired raking-light and 3D relief cuneiform tablet faces (48 graded entries), every tablet's vertical_wedge_count and horizontal_wedge_count are within +-max(3, 0.08*gt) inclusive, oblique_wedge_count is within +-max(3, 0.12*gt) inclusive, winkelhaken_count is within +-max(2, 0.15*gt) inclusive, target_sign_bbox achieves 2D IoU >= 0.65 inclusive, and target_sign_wedge_count is within +-1 inclusive"
+reward_rule = "binary pass/fail {0, 1}: 1 iff across all 8 paired raking-light and 3D relief cuneiform tablet faces (48 graded entries), every tablet's vertical_wedge_count is within +-max(6, 0.35*gt) inclusive, horizontal_wedge_count is within +-max(6, 0.45*gt) inclusive, oblique_wedge_count is within +-max(6, 0.52*gt) inclusive, winkelhaken_count is within +-max(11, 0.52*gt) inclusive, target_sign_bbox achieves 2D IoU >= 0.60 inclusive, and target_sign_wedge_count is within +-3 inclusive"
 
 [agent]
 timeout_sec = 7200

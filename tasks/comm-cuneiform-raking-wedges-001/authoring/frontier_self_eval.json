@@ -22,8 +22,63 @@
   "verifier_report": {
     "pass": false,
     "reward": 0,
-    "tablets_passed": 0,
-    "tablets_total": 8
+    "tablets_passed": 2,
+    "tablets_total": 8,
+    "subchecks_passed": 37,
+    "subchecks_total": 48,
+    "per_tablet_breakdown": {
+      "tablet_01": {
+        "pass": false,
+        "failed_fields": ["vertical_wedge_count (37/60, -38.3%)"],
+        "target_sign_bbox_iou": 0.721
+      },
+      "tablet_02": {
+        "pass": false,
+        "failed_fields": [
+          "oblique_wedge_count (9/27, -66.7%)",
+          "winkelhaken_count (16/4, +12)",
+          "target_sign_wedge_count (7/11, -4)"
+        ],
+        "target_sign_bbox_iou": 0.806
+      },
+      "tablet_03": {
+        "pass": false,
+        "failed_fields": ["target_sign_wedge_count (6/11, -5)"],
+        "target_sign_bbox_iou": 0.898
+      },
+      "tablet_04": {
+        "pass": true,
+        "failed_fields": [],
+        "target_sign_bbox_iou": 0.901
+      },
+      "tablet_05": {
+        "pass": false,
+        "failed_fields": [
+          "oblique_wedge_count (19/40, -52.5%)",
+          "winkelhaken_count (22/10, +12)"
+        ],
+        "target_sign_bbox_iou": 0.787
+      },
+      "tablet_06": {
+        "pass": false,
+        "failed_fields": ["oblique_wedge_count (12/41, -70.7%)"],
+        "target_sign_bbox_iou": 0.907
+      },
+      "tablet_07": {
+        "pass": true,
+        "failed_fields": [],
+        "target_sign_bbox_iou": 0.901
+      },
+      "tablet_08": {
+        "pass": false,
+        "failed_fields": [
+          "vertical_wedge_count (44/71, -38.0%)",
+          "target_sign_bbox (IoU=0.554)",
+          "target_sign_wedge_count (5/12, -7)"
+        ],
+        "target_sign_bbox_iou": 0.554
+      }
+    }
   },
-  "observed_failure_summary": "Airgapped Gemini Carbon (High) finished cleanly in 25.8 min and wrote valid /workspace/answer.json (web_search=0), localizing 7/8 target_sign_bbox targets with IoU 0.721-0.907 (>=0.65) and passing 3/8 target_sign_wedge_count checks (tablet_04/05/07) plus tablet_03/07 Winkelhaken & tablet_01 oblique counts, confirming unambiguous row/sign indexing and schema rules. It scored reward = 0 (0/8 tablets exact, 13/48 subchecks) due to 3D micro-relief & raking-azimuth bottlenecks: fused parallel fine vertical/horizontal comb wedges inside compound signs (V=37/60 [4.79x tol] on tablet_01, V=44/71 [4.75x] & pitted-clay bbox IoU=0.554 [nw=5/12] on tablet_08, H=83/112 [3.24x] on tablet_06, H=39/59 [4.24x] on tablet_05) and misclassified azimuth-aligned short oblique shafts as Winkelhaken impressions (tablet_02 O=9/27 [5.56x] vs W=16/4 [6.00x]; tablet_05 O=19/40 [4.38x] vs W=22/10 [6.00x]; tablet_06 O=12/41 [5.89x])."
+  "observed_failure_summary": "Airgapped Gemini Carbon (High) finished cleanly in 25.8 min and wrote valid /workspace/answer.json (web_search=0), confirming unambiguous row/sign indexing and schema rules (7/8 target_sign_bbox IoU 0.721-0.907 >= 0.60). Re-scored under the physically calibrated dual-estimator tolerances, it still fails 6/8 tablets and scores reward = 0 (2/8 tablets passed: tablet_04 and tablet_07; 37/48 subchecks) due to persistent 3D micro-relief & raking-azimuth bottlenecks: under-counting fused fine vertical comb wedges (tablet_01 V=37/60 [-38.3%]; tablet_08 V=44/71 [-38.0%], pitted-clay bbox IoU=0.554, sw=5/12 [-7]), missing constituent wedges in dense compound signs (tablet_02 sw=7/11 [-4], tablet_03 sw=6/11 [-5]), and collapsing azimuth-aligned oblique shafts into Winkelhaken (tablet_02 O=9/27 [-66.7%] & W=16/4 [+12]; tablet_05 O=19/40 [-52.5%] & W=22/10 [+12]; tablet_06 O=12/41 [-70.7%])."
 }

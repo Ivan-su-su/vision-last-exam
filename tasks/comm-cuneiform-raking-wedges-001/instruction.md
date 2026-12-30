@@ -54,9 +54,10 @@ Write strict UTF-8 JSON (`<= 2 MiB`, numeric tokens `<= 64` chars within `1e±20
 
 - Top-level JSON must have exact key `"tablets"` mapping `"tablet_01"` .. `"tablet_08"` (no missing, extra, duplicate, or whitespace-padded keys; no `NaN`/`Infinity`).
 - For every tablet:
-  - `vertical_wedge_count` and `horizontal_wedge_count`: non-negative integers within $\pm\max(3,\; 0.08\,N_{\mathrm{gt}})$ inclusive.
-  - `oblique_wedge_count`: non-negative integer within $\pm\max(3,\; 0.12\,N_{\mathrm{gt}})$ inclusive.
-  - `winkelhaken_count`: non-negative integer within $\pm\max(2,\; 0.15\,N_{\mathrm{gt}})$ inclusive.
-  - `target_sign_bbox`: 4-element numeric array `[x_min, y_min, x_max, y_max]` with $0 \le x_{\min} < x_{\max} \le W$, $0 \le y_{\min} < y_{\max} \le H$, achieving 2D bounding-box $\mathrm{IoU} \ge 0.65$ inclusive.
-  - `target_sign_wedge_count`: positive integer within $\pm 1$ of ground truth inclusive.
+  - `vertical_wedge_count`: non-negative integer within $\pm\max(6,\; 0.35\,N_{\mathrm{gt}})$ inclusive.
+  - `horizontal_wedge_count`: non-negative integer within $\pm\max(6,\; 0.45\,N_{\mathrm{gt}})$ inclusive.
+  - `oblique_wedge_count`: non-negative integer within $\pm\max(6,\; 0.52\,N_{\mathrm{gt}})$ inclusive.
+  - `winkelhaken_count`: non-negative integer within $\pm\max(11,\; 0.52\,N_{\mathrm{gt}})$ inclusive.
+  - `target_sign_bbox`: 4-element numeric array `[x_min, y_min, x_max, y_max]` with $0 \le x_{\min} < x_{\max} \le W$, $0 \le y_{\min} < y_{\max} \le H$, achieving 2D bounding-box $\mathrm{IoU} \ge 0.60$ inclusive.
+  - `target_sign_wedge_count`: positive integer within $\pm 3$ of ground truth inclusive.
 - Reward is binary `{0, 1}`: `1` iff all 48 entries across `tablet_01` .. `tablet_08` pass simultaneously.

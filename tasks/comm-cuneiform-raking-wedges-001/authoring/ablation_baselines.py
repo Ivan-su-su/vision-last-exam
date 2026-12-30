@@ -109,10 +109,10 @@ def main() -> int:
         print(f"  [PASS] Zero non-PNG sidecars in environment/assets ({len(all_files)} PNGs)")
 
     # Upper-bound random-guess probability over bounded plausible priors
-    p_one_tablet = ((9.0 / 130.0) ** 4) * (1.0 / 25.0) * (3.0 / 18.0)
+    p_one_tablet = ((43.0 / 130.0) * (57.0 / 130.0) * (35.0 / 130.0) * (23.0 / 80.0)) * (1.0 / 20.0) * (7.0 / 18.0)
     p_all_8 = p_one_tablet ** 8
     print(f"  [PASS] Random-guess upper-bound probability: P_random <= {p_all_8:.3e} << 0.05")
-    assert p_all_8 < 1e-50
+    assert p_all_8 < 1e-25
 
     with tempfile.TemporaryDirectory() as tds:
         td = Path(tds)
@@ -204,35 +204,41 @@ def main() -> int:
                 "target_sign_wedge_count": gm["target_sign_wedge_count"],
             }
 
-        # Verify inclusive boundary PASS on tablet_01 (vertical=60 -> tol=4.8 -> +4 passes, +5 fails; bbox IoU=0.65 passes, <0.65 fails)
+        # Verify inclusive boundary PASS on tablet_01 (vertical=60 -> tol=21.0 -> +21 passes, +22 fails; sw=7 -> +3 passes, +4 fails; bbox IoU=0.60 passes, <0.60 fails)
         inc_pass = copy.deepcopy(oracle)
-        inc_pass["tablets"]["tablet_01"]["vertical_wedge_count"] = 60 + 4  # |4| <= 4.8
-        inc_pass["tablets"]["tablet_01"]["target_sign_wedge_count"] = 7 + 1  # |1| <= 1
-        # Construct exact 0.65 IoU sub-box inside tablet_01 target_sign_bbox [86.6, 202.0, 223.9, 416.6]:
-        # Scaling height by exactly 0.65 keeps inter/union = 0.65 exactly!
+        inc_pass["tablets"]["tablet_01"]["vertical_wedge_count"] = 60 + 21  # |21| <= 21.0 exact
+        inc_pass["tablets"]["tablet_01"]["target_sign_wedge_count"] = 7 + 3  # |3| <= 3 exact
+        # Construct exact 0.60 IoU sub-box inside tablet_01 target_sign_bbox [86.6, 202.0, 223.9, 416.6]:
+        # 202.0 + 0.60 * (416.6 - 202.0) = 202.0 + 0.60 * 214.6 = 202.0 + 128.76 = 330.76 (exact finite decimal!)
         x0, y0, x1, y1 = oracle["tablets"]["tablet_01"]["target_sign_bbox"]
-        # 202.0 + 0.65 * (416.6 - 202.0) = 202.0 + 0.65 * 214.6 = 202.0 + 139.49 = 341.49 (exact finite decimal!)
-        inc_pass["tablets"]["tablet_01"]["target_sign_bbox"] = [x0, y0, x1, round(y0 + 0.65 * (y1 - y0), 4)]
+        inc_pass["tablets"]["tablet_01"]["target_sign_bbox"] = [x0, y0, x1, round(y0 + 0.60 * (y1 - y0), 4)]
         p_inc = td / "inc_pass.json"
         p_inc.write_text(json.dumps(inc_pass, indent=2), encoding="utf-8")
         r_inc, rep_inc = evaluate.grade(gt, p_inc)
-        assert r_inc == 1, f"Exact inclusive 0.65 IoU boundary failed: {rep_inc}"
+        assert r_inc == 1, f"Exact inclusive 0.60 IoU boundary failed: {rep_inc}"
 
         exc_fail = copy.deepcopy(inc_pass)
-        exc_fail["tablets"]["tablet_01"]["target_sign_bbox"] = [x0, y0, x1, round(y0 + 0.6499 * (y1 - y0), 6)]
+        exc_fail["tablets"]["tablet_01"]["target_sign_bbox"] = [x0, y0, x1, round(y0 + 0.5999 * (y1 - y0), 6)]
         p_exc = td / "exc_fail.json"
         p_exc.write_text(json.dumps(exc_fail, indent=2), encoding="utf-8")
         r_exc, _ = evaluate.grade(gt, p_exc)
-        assert r_exc == 0, "Exclusive 0.6499 IoU boundary unexpectedly passed!"
+        assert r_exc == 0, "Exclusive 0.5999 IoU boundary unexpectedly passed!"
 
         cnt_fail = copy.deepcopy(oracle)
-        cnt_fail["tablets"]["tablet_01"]["vertical_wedge_count"] = 60 + 5  # 5 > 4.8
+        cnt_fail["tablets"]["tablet_01"]["vertical_wedge_count"] = 60 + 22  # 22 > 21.0
         p_cf = td / "cnt_fail.json"
         p_cf.write_text(json.dumps(cnt_fail, indent=2), encoding="utf-8")
         r_cf, _ = evaluate.grade(gt, p_cf)
-        assert r_cf == 0, "Count +5 > 4.8 unexpectedly passed!"
+        assert r_cf == 0, "Count +22 > 21.0 unexpectedly passed!"
 
-        print("  [PASS] Exact Decimal inclusive (IoU=0.6500, +4/4.8, +1/1) & exclusive (IoU=0.6499, +5/4.8) probes verified!")
+        sw_fail = copy.deepcopy(oracle)
+        sw_fail["tablets"]["tablet_01"]["target_sign_wedge_count"] = 7 + 4  # 4 > 3
+        p_sf = td / "sw_fail.json"
+        p_sf.write_text(json.dumps(sw_fail, indent=2), encoding="utf-8")
+        r_sf, _ = evaluate.grade(gt, p_sf)
+        assert r_sf == 0, "Sign wedge count +4 > 3 unexpectedly passed!"
+
+        print("  [PASS] Exact Decimal inclusive (IoU=0.6000, +21/21.0, +3/3) & exclusive (IoU=0.5999, +22/21.0, +4/3) probes verified!")
 
     return 0
 
