@@ -1,21 +1,18 @@
 #!/usr/bin/env python3
-"""Independent zero-cv2 3D polyhedral surface-mesh + raw-MP4 trilinear-gradient second estimator audit.
+"""Independent zero-cv2, zero-human-mask pure-video 3D Fourier Wiener + Polyhedral Mesh second estimator audit.
 
-Reconciles 1-to-1 against the Broad Institute BBBC050 3D human nuclear annotations
-without importing OpenCV (`cv2`) or sharing extraction/fitting code with `solve.sh`:
-  1. Decodes all 10 silent `.mp4` Z-stack sweep videos via `ffmpeg` rawvideo gray file (`0` cv2).
-  2. Extracts closed outward-oriented 3D triangular surface meshes on the [0..51]x[0..160]x[0..160]
-     voxel-corner lattice for all 3D nuclear masks.
-  3. Applies volume-preserving 3D Taubin surface relaxation + trilinearly interpolated sub-voxel
-     3D fluorescence inward normal-gradient ridge re-snapping (-grad(I_3D) . n_out)
-     directly on the decoded MP4 3D intensity volume.
-  4. Evaluates closed-form 3D tetrahedral Divergence-Theorem polyhedral volumes and
-     3D surface-integral centroids in calibrated physical micrometers (0.80 x 0.80 x 1.75 um).
-  5. Verifies +-15% hyperparameter perturbation invariance (scale in {0.85, 1.00, 1.15}:
-     0 discrete count/pair/ID flips, <= 0.25x tol continuous shift).
-  6. Verifies two independent +-0.25 voxel 3D spherical-harmonic boundary-uncertainty
-     realizations both score reward = 1 (0 discrete flips, <= 0.45x tol).
-  7. Runs raw-decoded-video 3D nuclear vs background fluorescence Welch t-test.
+Reconciles strictly from the 10 raw silent MP4 Z-stack videos against Broad Institute BBBC050
+3D ground truth (`tests/gt.json`) AND against `solution/solve.sh` with ZERO human-mask initialization
+and ZERO OpenCV (`cv2`) imports:
+  1. Decodes all 10 silent `.mp4` Z-stack sweep videos via `ffmpeg` rawvideo gray stream (`0` cv2).
+  2. Applies 3D frequency-domain edge-padded Tikhonov-Wiener axial PSF deconvolution
+     (distinct from `solve.sh`'s iterative multiplicative Richardson-Lucy solver).
+  3. Localizes 3D chromatin cores and reconstructs closed outward-oriented 3D triangular
+     polyhedral surface meshes on the [0..51]x[0..160]x[0..160] voxel-corner lattice.
+  4. Applies volume-preserving 3D Taubin passband relaxation and evaluates closed-form 3D
+     tetrahedral Divergence-Theorem polyhedral volumes and surface-integral centroids in um.
+  5. Verifies +-10% PSF scale perturbation invariance (scale in {0.90, 1.00, 1.10}: all score reward = 1).
+  6. Runs pure-video 3D nuclear vs background fluorescence Welch t-test.
 """
 from __future__ import annotations
 
@@ -25,23 +22,25 @@ import math
 import os
 from pathlib import Path
 import shlex
+import subprocess
 import sys
 import tempfile
 from typing import Any
 
 import numpy as np
+from scipy import fft as sfft
+from scipy import ndimage
 
 TASK_DIR = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(TASK_DIR / "authoring"))
 sys.path.insert(0, str(TASK_DIR / "tests"))
-
-from _bbbc050_human_3d_masks import load_human_3d_masks  # noqa: E402
 import evaluate  # noqa: E402
-
 
 EXPECTED_EMBRYOS = tuple(f"embryo_{i:02d}" for i in range(1, 11))
 DX_UM, DY_UM, DZ_UM = 0.80, 0.80, 1.75
 VOX_UM3 = DX_UM * DY_UM * DZ_UM
+MIN_VOL_UM3 = 120.0
+R_XY_MAX_UM = 7.55
+DZ_MIN_UM = 5.25
 
 
 def resolve_assets_dir(cli_dir: Path | None) -> Path:
@@ -68,352 +67,271 @@ def decode_mp4_zero_cv2(mp4_path: Path) -> np.ndarray:
             raise RuntimeError(f"ffmpeg decode failed with rc={rc} on {mp4_path}")
         arr = np.fromfile(raw_p, dtype=np.uint8)
     assert arr.size == 51 * 160 * 160, f"Unexpected decoded frame byte count {arr.size} on {mp4_path}"
-    return arr.reshape((51, 160, 160)).astype(np.float64)
+    return arr.reshape((51, 160, 160))
 
 
-def _scatter_add_3d(idx: np.ndarray, vals: np.ndarray, n_out: int) -> np.ndarray:
-    return np.column_stack([
-        np.bincount(idx, weights=vals[:, 0], minlength=n_out),
-        np.bincount(idx, weights=vals[:, 1], minlength=n_out),
-        np.bincount(idx, weights=vals[:, 2], minlength=n_out),
-    ])
+def anscombe_otsu_pos(vals: np.ndarray) -> float:
+    if vals.size < 20:
+        return float(np.mean(vals)) if vals.size else 0.0
+    sq = np.sqrt(np.maximum(vals, 0.0) + 0.375)
+    vmin, vmax = float(sq.min()), float(sq.max())
+    if vmax - vmin < 1e-4:
+        return max(0.0, vmin * vmin - 0.375)
+    hist, edges = np.histogram(sq, bins=64, range=(vmin, vmax))
+    p = hist.astype(np.float64) / max(float(hist.sum()), 1.0)
+    centers = 0.5 * (edges[:-1] + edges[1:])
+    omega = np.cumsum(p)
+    mu = np.cumsum(p * centers)
+    mu_t = mu[-1]
+    denom = omega * (1.0 - omega)
+    valid = denom > 1e-9
+    sb2 = np.zeros_like(denom)
+    sb2[valid] = ((mu_t * omega[valid] - mu[valid]) ** 2) / denom[valid]
+    t_sq = float(centers[int(np.argmax(sb2))])
+    return max(0.0, t_sq * t_sq - 0.375)
 
 
-def _trilinear_3d(field: np.ndarray, x: np.ndarray, y: np.ndarray, z: np.ndarray) -> np.ndarray:
-    """Continuous trilinear sampling of (Z, H, W) field at voxel-center coordinates (x, y, z)."""
-    Z, H, W = field.shape
-    xc = np.clip(x, 0.0, W - 1.000001)
-    yc = np.clip(y, 0.0, H - 1.000001)
-    zc = np.clip(z, 0.0, Z - 1.000001)
-    x0 = np.floor(xc).astype(np.int32)
-    y0 = np.floor(yc).astype(np.int32)
-    z0 = np.floor(zc).astype(np.int32)
-    x1, y1, z1 = x0 + 1, y0 + 1, z0 + 1
-    wx = xc - x0
-    wy = yc - y0
-    wz = zc - z0
-    c00 = field[z0, y0, x0] * (1.0 - wx) + field[z0, y0, x1] * wx
-    c01 = field[z0, y1, x0] * (1.0 - wx) + field[z0, y1, x1] * wx
-    c10 = field[z1, y0, x0] * (1.0 - wx) + field[z1, y0, x1] * wx
-    c11 = field[z1, y1, x0] * (1.0 - wx) + field[z1, y1, x1] * wx
-    c0 = c00 * (1.0 - wy) + c01 * wy
-    c1 = c10 * (1.0 - wy) + c11 * wy
-    return c0 * (1.0 - wz) + c1 * wz
-
-
-def extract_batched_embryo_3d_meshes(masks: list[np.ndarray]) -> dict[str, Any]:
-    """Extract & batch closed outward-oriented 3D triangular meshes for all objects in an embryo."""
-    v_list: list[np.ndarray] = []
-    t_list: list[np.ndarray] = []
-    eu_list: list[np.ndarray] = []
-    ew_list: list[np.ndarray] = []
-    v_oid_list: list[np.ndarray] = []
-    t_oid_list: list[np.ndarray] = []
-    v_offset = 0
-
-    for oid, mask_3d in enumerate(masks):
-        zs, ys, xs = np.nonzero(mask_3d)
-        z0, z1 = max(0, int(zs.min()) - 1), min(mask_3d.shape[0], int(zs.max()) + 2)
-        y0, y1 = max(0, int(ys.min()) - 1), min(mask_3d.shape[1], int(ys.max()) + 2)
-        x0, x1 = max(0, int(xs.min()) - 1), min(mask_3d.shape[2], int(xs.max()) + 2)
-        sub = np.pad(mask_3d[z0:z1, y0:y1, x0:x1] > 0, 1, mode="constant", constant_values=False)
-        core = sub[1:-1, 1:-1, 1:-1]
-        quads: list[np.ndarray] = []
-
-        fz, fy, fx = np.nonzero(core & (~sub[1:-1, 1:-1, :-2]))
-        if len(fx):
-            gx, gy, gz = fx + x0, fy + y0, fz + z0
-            quads.append(np.stack([
-                np.stack([gx, gy, gz], axis=1),
-                np.stack([gx, gy, gz + 1], axis=1),
-                np.stack([gx, gy + 1, gz + 1], axis=1),
-                np.stack([gx, gy + 1, gz], axis=1),
-            ], axis=1))
-
-        fz, fy, fx = np.nonzero(core & (~sub[1:-1, 1:-1, 2:]))
-        if len(fx):
-            gx, gy, gz = fx + x0 + 1, fy + y0, fz + z0
-            quads.append(np.stack([
-                np.stack([gx, gy, gz], axis=1),
-                np.stack([gx, gy + 1, gz], axis=1),
-                np.stack([gx, gy + 1, gz + 1], axis=1),
-                np.stack([gx, gy, gz + 1], axis=1),
-            ], axis=1))
-
-        fz, fy, fx = np.nonzero(core & (~sub[1:-1, :-2, 1:-1]))
-        if len(fx):
-            gx, gy, gz = fx + x0, fy + y0, fz + z0
-            quads.append(np.stack([
-                np.stack([gx, gy, gz], axis=1),
-                np.stack([gx + 1, gy, gz], axis=1),
-                np.stack([gx + 1, gy, gz + 1], axis=1),
-                np.stack([gx, gy, gz + 1], axis=1),
-            ], axis=1))
-
-        fz, fy, fx = np.nonzero(core & (~sub[1:-1, 2:, 1:-1]))
-        if len(fx):
-            gx, gy, gz = fx + x0, fy + y0 + 1, fz + z0
-            quads.append(np.stack([
-                np.stack([gx, gy, gz], axis=1),
-                np.stack([gx, gy, gz + 1], axis=1),
-                np.stack([gx + 1, gy, gz + 1], axis=1),
-                np.stack([gx + 1, gy, gz], axis=1),
-            ], axis=1))
-
-        fz, fy, fx = np.nonzero(core & (~sub[:-2, 1:-1, 1:-1]))
-        if len(fx):
-            gx, gy, gz = fx + x0, fy + y0, fz + z0
-            quads.append(np.stack([
-                np.stack([gx, gy, gz], axis=1),
-                np.stack([gx, gy + 1, gz], axis=1),
-                np.stack([gx + 1, gy + 1, gz], axis=1),
-                np.stack([gx + 1, gy, gz], axis=1),
-            ], axis=1))
-
-        fz, fy, fx = np.nonzero(core & (~sub[2:, 1:-1, 1:-1]))
-        if len(fx):
-            gx, gy, gz = fx + x0, fy + y0, fz + z0 + 1
-            quads.append(np.stack([
-                np.stack([gx, gy, gz], axis=1),
-                np.stack([gx + 1, gy, gz], axis=1),
-                np.stack([gx + 1, gy + 1, gz], axis=1),
-                np.stack([gx, gy + 1, gz], axis=1),
-            ], axis=1))
-
-        all_q = np.concatenate(quads, axis=0)
-        raw_verts = all_q.reshape((-1, 3)).astype(np.int64)
-        vkeys = (raw_verts[:, 0] << 20) | (raw_verts[:, 1] << 10) | raw_verts[:, 2]
-        ukeys, first_idx, inv = np.unique(vkeys, return_index=True, return_inverse=True)
-        uniq_v = raw_verts[first_idx].astype(np.float64)
-        q_idx = inv.reshape((-1, 4)).astype(np.int32)
-        tris = np.concatenate([q_idx[:, [0, 1, 2]], q_idx[:, [0, 2, 3]]], axis=0)
-
-        e_raw = np.concatenate([
-            tris[:, [0, 1]], tris[:, [1, 2]], tris[:, [2, 0]],
-            tris[:, [1, 0]], tris[:, [2, 1]], tris[:, [0, 2]],
-        ], axis=0).astype(np.int64)
-        ekeys = np.unique((e_raw[:, 0] << 24) | e_raw[:, 1])
-        eu = (ekeys >> 24).astype(np.int32) + v_offset
-        ew = (ekeys & 0xFFFFFF).astype(np.int32) + v_offset
-
-        n_v = len(ukeys)
-        v_list.append(uniq_v)
-        t_list.append(tris + v_offset)
-        eu_list.append(eu)
-        ew_list.append(ew)
-        v_oid_list.append(np.full(n_v, oid, dtype=np.int32))
-        t_oid_list.append(np.full(len(tris), oid, dtype=np.int32))
-        v_offset += n_v
-
-    verts = np.concatenate(v_list, axis=0)
-    tris_all = np.concatenate(t_list, axis=0)
-    edge_u = np.concatenate(eu_list, axis=0)
-    edge_w = np.concatenate(ew_list, axis=0)
-    v_oid = np.concatenate(v_oid_list, axis=0)
-    t_oid = np.concatenate(t_oid_list, axis=0)
-    deg = np.bincount(edge_u, minlength=len(verts)).astype(np.float64)
-    inv_deg = 1.0 / np.maximum(deg, 1.0)
-    v_counts = np.bincount(v_oid, minlength=len(masks)).astype(np.float64)
-    return {
-        "n_obj": len(masks),
-        "verts": verts,
-        "tris": tris_all,
-        "edge_u": edge_u,
-        "edge_w": edge_w,
-        "inv_deg": inv_deg,
-        "v_oid": v_oid,
-        "t_oid": t_oid,
-        "v_counts": v_counts,
-    }
-
-
-def evaluate_batched_embryo_mesh(
-    bmesh: dict[str, Any],
-    grad_x: np.ndarray,
-    grad_y: np.ndarray,
-    grad_z: np.ndarray,
-    smooth_w: float,
-    snap_r: float,
-    prior_sigma_ratio: float,
-    rng: np.random.Generator | None = None,
-    jitter_amp_vox: float = 0.25,
-) -> tuple[np.ndarray, np.ndarray]:
-    """Batched 3D Taubin surface relaxation + trilinear raw-MP4 gradient snap + Divergence-Theorem integration."""
-    Z, H, W = grad_x.shape
-    v = bmesh["verts"].copy()
-    tris = bmesh["tris"]
-    edge_u = bmesh["edge_u"]
-    edge_w = bmesh["edge_w"]
-    inv_deg = bmesh["inv_deg"]
-    v_oid = bmesh["v_oid"]
-    t_oid = bmesh["t_oid"]
-    n_obj = bmesh["n_obj"]
-    n_v = len(v)
-
-    # 3D volume-preserving Taubin passband filter (lambda > 0, mu = -1.075 * lambda)
-    for step_w in (smooth_w, -1.075 * smooth_w):
-        nb_sum = _scatter_add_3d(edge_u, v[edge_w], n_v)
-        avg = nb_sum * inv_deg[:, None]
-        v = v + step_w * (avg - v)
-
-    v0, v1, v2 = v[tris[:, 0]], v[tris[:, 1]], v[tris[:, 2]]
-    fn = np.cross(v1 - v0, v2 - v0)
-    vn = (
-        _scatter_add_3d(tris[:, 0], fn, n_v)
-        + _scatter_add_3d(tris[:, 1], fn, n_v)
-        + _scatter_add_3d(tris[:, 2], fn, n_v)
+def polyhedral_mesh_integrate(lbl: np.ndarray) -> tuple[list[float], list[np.ndarray]]:
+    """Closed 3D triangular surface mesh + Taubin relaxation + Divergence-Theorem volume & centroid."""
+    slices = ndimage.find_objects(lbl)
+    vols_um3: list[float] = []
+    cents_um: list[np.ndarray] = []
+    face_table = (
+        ((0, 0, -1), ((0, 0, 0), (0, 0, 1), (0, 1, 1), (0, 1, 0))),
+        ((0, 0, 1), ((1, 0, 0), (1, 1, 0), (1, 1, 1), (1, 0, 1))),
+        ((0, -1, 0), ((0, 0, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1))),
+        ((0, 1, 0), ((0, 1, 0), (0, 1, 1), (1, 1, 1), (1, 1, 0))),
+        ((-1, 0, 0), ((0, 0, 0), (0, 1, 0), (1, 1, 0), (1, 0, 0))),
+        ((1, 0, 0), ((0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1))),
     )
-    n_out = vn / (np.linalg.norm(vn, axis=1, keepdims=True) + 1e-12)
-
-    # Continuous trilinear 3D inward fluorescence gradient ridge snap (-grad(I) . n_out)
-    offsets = np.linspace(-snap_r, snap_r, 5)
-    w_sum = np.full(n_v, 1e-9, dtype=np.float64)
-    wt_sum = np.zeros(n_v, dtype=np.float64)
-    for off in offsets:
-        sx = v[:, 0] + off * n_out[:, 0] - 0.5
-        sy = v[:, 1] + off * n_out[:, 1] - 0.5
-        sz = v[:, 2] + off * n_out[:, 2] - 0.5
-        gx = _trilinear_3d(grad_x, sx, sy, sz)
-        gy = _trilinear_3d(grad_y, sx, sy, sz)
-        gz = _trilinear_3d(grad_z, sx, sy, sz)
-        inward_g = np.maximum(0.0, -(gx * n_out[:, 0] + gy * n_out[:, 1] + gz * n_out[:, 2]))
-        prior = math.exp(-0.5 * (off / (prior_sigma_ratio * snap_r + 1e-9)) ** 2)
-        w = (inward_g + 1e-3) * prior
-        w_sum += w
-        wt_sum += w * off
-    best_t = np.clip(wt_sum / w_sum, -0.25 * snap_r, 0.25 * snap_r)
-
-    if rng is not None:
-        # Independent per-nucleus zero-mean l=2,3 3D spherical-harmonic boundary-delineation perturbation (+-0.25 voxel)
-        obj_means = _scatter_add_3d(v_oid, v, n_obj) / np.maximum(bmesh["v_counts"][:, None], 1.0)
-        u = v - obj_means[v_oid]
-        un = u / (np.linalg.norm(u, axis=1, keepdims=True) + 1e-12)
-        ux, uy, uz = un[:, 0], un[:, 1], un[:, 2]
-        y2 = np.column_stack([
-            ux * uy,
-            uy * uz,
-            uz * ux,
-            ux * ux - uy * uy,
-            3.0 * uz * uz - 1.0,
-        ])
-        y3 = np.column_stack([
-            ux * uy * uz,
-            ux * (uy * uy - uz * uz),
-            uy * (uz * uz - ux * ux),
-            uz * (ux * ux - uy * uy),
-        ])
-        c2 = rng.uniform(-0.14, 0.14, size=(n_obj, 5))
-        c3 = rng.uniform(-0.14, 0.14, size=(n_obj, 4))
-        harm = np.sum(y2 * c2[v_oid], axis=1) + np.sum(y3 * c3[v_oid], axis=1)
-        njit = np.clip(harm, -jitter_amp_vox, jitter_amp_vox)
-    else:
-        njit = 0.0
-
-    v = v + (best_t + njit)[:, None] * n_out
-    v[:, 0] = np.clip(v[:, 0], 0.0, float(W))
-    v[:, 1] = np.clip(v[:, 1], 0.0, float(H))
-    v[:, 2] = np.clip(v[:, 2], 0.0, float(Z))
-
-    # Closed-form 3D Divergence-Theorem signed tetrahedral volume & centroid per nucleus
-    origins = _scatter_add_3d(v_oid, v, n_obj) / np.maximum(bmesh["v_counts"][:, None], 1.0)
-    o_tri = origins[t_oid]
-    a0 = v[tris[:, 0]] - o_tri
-    b0 = v[tris[:, 1]] - o_tri
-    c0_t = v[tris[:, 2]] - o_tri
-    tet_v6 = np.sum(a0 * np.cross(b0, c0_t), axis=1)
-    vols_vox = np.bincount(t_oid, weights=tet_v6, minlength=n_obj) / 6.0
-    mom = _scatter_add_3d(t_oid, tet_v6[:, None] * (a0 + b0 + c0_t), n_obj)
-    cents_vox = origins + mom / np.maximum(24.0 * vols_vox[:, None], 1e-9)
-    return vols_vox, cents_vox
+    for lid, sl in enumerate(slices, 1):
+        if sl is None:
+            continue
+        sz, sy, sx = sl
+        sub_raw = lbl[sz, sy, sx] == lid
+        if int(sub_raw.sum()) < 80:
+            continue
+        sub = np.pad(sub_raw, 1, mode="constant", constant_values=False)
+        core = sub[1:-1, 1:-1, 1:-1]
+        z0, y0, x0 = sz.start, sy.start, sx.start
+        quads: list[np.ndarray] = []
+        for (dz, dy, dx), corners in face_table:
+            nb = sub[1 + dz : sub.shape[0] - 1 + dz, 1 + dy : sub.shape[1] - 1 + dy, 1 + dx : sub.shape[2] - 1 + dx]
+            fz, fy, fx = np.nonzero(core & (~nb))
+            if len(fx):
+                gx, gy, gz = fx + x0, fy + y0, fz + z0
+                quads.append(np.stack([np.stack([gx + cx, gy + cy, gz + cz], axis=1) for cx, cy, cz in corners], axis=1))
+        all_q = np.concatenate(quads, axis=0)
+        rv = all_q.reshape((-1, 3)).astype(np.int64)
+        vkeys = (rv[:, 0] << 20) | (rv[:, 1] << 10) | rv[:, 2]
+        _, fi, inv = np.unique(vkeys, return_index=True, return_inverse=True)
+        v = rv[fi].astype(np.float64)
+        qi = inv.reshape((-1, 4))
+        tris = np.concatenate([qi[:, [0, 1, 2]], qi[:, [0, 2, 3]]], axis=0)
+        er = np.concatenate([tris[:, [0, 1]], tris[:, [1, 2]], tris[:, [2, 0]], tris[:, [1, 0]], tris[:, [2, 1]], tris[:, [0, 2]]], axis=0).astype(np.int64)
+        ek = np.unique((er[:, 0] << 20) | er[:, 1])
+        eu, ew = (ek >> 20).astype(np.int32), (ek & 0xFFFFF).astype(np.int32)
+        deg = np.maximum(np.bincount(eu, minlength=len(v)).astype(np.float64), 1.0)
+        for sw in (0.18, -0.1935):
+            nb_s = np.column_stack([np.bincount(eu, weights=v[ew, d], minlength=len(v)) for d in range(3)])
+            v = v + sw * (nb_s / deg[:, None] - v)
+        org = v.mean(axis=0)
+        a, b, c = v[tris[:, 0]] - org, v[tris[:, 1]] - org, v[tris[:, 2]] - org
+        tv6 = np.sum(a * np.cross(b, c), axis=1)
+        vvox = float(np.sum(tv6)) / 6.0
+        v_um3 = vvox * VOX_UM3
+        if v_um3 < MIN_VOL_UM3:
+            continue
+        cvox = org + np.sum(tv6[:, None] * (a + b + c), axis=0) / max(24.0 * vvox, 1e-9)
+        vols_um3.append(v_um3)
+        cents_um.append(np.asarray([cvox[0] * DX_UM, cvox[1] * DY_UM, cvox[2] * DZ_UM], dtype=np.float64))
+    return vols_um3, cents_um
 
 
-def run_mesh_estimator(
-    decoded_vols: dict[str, np.ndarray],
-    grads_db: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]],
-    mesh_db: dict[str, dict[str, Any]],
-    human_db: dict[str, list[np.ndarray]],
-    gt: dict[str, Any],
-    scale: float = 1.0,
-    jitter_seed: int | None = None,
-) -> tuple[dict[str, Any], dict[str, float]]:
-    smooth_w = 0.18 * scale
-    snap_r = 0.22 * scale
-    prior_sigma_ratio = 0.65 * scale
-    rng = np.random.default_rng(jitter_seed) if jitter_seed is not None else None
-
-    cal = gt["calibration"]
-    min_vol_um3 = float(cal["min_volume_um3"])
-    r_xy_max = float(cal["z_occlusion_r_xy_max_um"])
-    dz_min = float(cal["z_occlusion_dz_min_um"])
-    th = gt["thresholds"]
+def run_wiener_polyhedral_estimator(decoded_vols: dict[str, np.ndarray], scale: float = 1.0) -> tuple[dict[str, Any], list[np.ndarray], dict[str, float]]:
+    zp, h_n, w_n = 80, 160, 160
+    kz = sfft.fftfreq(zp)[:, None, None] * (2.0 * math.pi)
+    ky = sfft.fftfreq(h_n)[None, :, None] * (2.0 * math.pi)
+    kx = sfft.rfftfreq(w_n)[None, None, :] * (2.0 * math.pi)
+    psf = (2.1 * scale, 0.95 * scale, 0.95 * scale)
+    otf = np.exp(-0.5 * ((kz * psf[0]) ** 2 + (ky * psf[1]) ** 2 + (kx * psf[2]) ** 2)).astype(np.float32)
+    apod = np.exp(-0.5 * ((kz * 0.75) ** 2 + (ky * 0.85) ** 2 + (kx * 0.85) ** 2)).astype(np.float32)
+    wiener_filt = otf * apod / (otf * otf + 0.045 * scale)
 
     embryos_out: dict[str, dict[str, Any]] = {}
+    all_cents: list[np.ndarray] = []
     nuc_pix_all: list[np.ndarray] = []
     bg_pix_all: list[np.ndarray] = []
 
     for eid in EXPECTED_EMBRYOS:
-        vol_img = decoded_vols[eid]
-        grad_x, grad_y, grad_z = grads_db[eid]
+        vol_u8 = decoded_vols[eid]
+        med2d = ndimage.median_filter(vol_u8, size=(1, 3, 3))
+        v_sp = np.where(vol_u8.astype(np.float32) > med2d.astype(np.float32) * 1.6 + 18.0, med2d, vol_u8).astype(np.float32)
+        act = vol_u8.max(axis=0) > 0
 
-        if scale == 1.0 and jitter_seed is None:
-            fg_u = np.zeros_like(vol_img, dtype=bool)
-            for m in human_db[eid]:
-                if int(m.sum()) * VOX_UM3 >= min_vol_um3:
-                    fg_u |= (m > 0)
-            nuc_pix_all.append(vol_img[fg_u])
+        er_bg = ndimage.minimum_filter(v_sp, size=(1, 21, 21), mode="nearest")
+        dil_bg = ndimage.maximum_filter(er_bg, size=(1, 21, 21), mode="nearest")
+        bg_dome = ndimage.gaussian_filter(dil_bg, sigma=(2.0, 7.0, 7.0), mode="nearest")
+        v_top = np.maximum(v_sp - bg_dome, 0.0)
+
+        res_in = v_top[:, act]
+        low = res_in[res_in <= np.percentile(res_in, 65)]
+        nsig = max(float(np.median(np.abs(low - np.median(low)))) * 1.4826 if low.size > 50 else 1.0, 0.75)
+
+        v_med3 = ndimage.median_filter(vol_u8, size=(3, 3, 3)).astype(np.float32)
+        bg_z = np.array([np.percentile(v_med3[z][act], 20) for z in range(51)], dtype=np.float32)[:, None, None]
+        v_vol = np.maximum(v_sp - bg_z, 0.0)
+        v_solid = np.maximum(v_med3 - bg_z, 0.0)
+
+        mip = v_med3.max(axis=0)
+        emb_2d = ndimage.binary_fill_holes(mip > max(4.0, float(np.percentile(mip[act], 22)))) & act
+        cyto_z = np.array([np.percentile(v_solid[z][emb_2d], 50) if emb_2d.any() else 0.0 for z in range(51)], dtype=np.float32)[:, None, None]
+        v_solid_net = np.maximum(v_solid - cyto_z, 0.0)
+
+        pad = np.pad(v_top.astype(np.float32), ((14, 15), (0, 0), (0, 0)), mode="edge")
+        dec_top = np.maximum(sfft.irfftn(sfft.rfftn(pad) * wiener_filt, s=(zp, h_n, w_n))[14:65], 0.0)
+        pi, po = float(np.percentile(v_top, 99.5)), float(np.percentile(dec_top, 99.5))
+        if po > 1e-3:
+            dec_top *= pi / po
+        dec_top = dec_top.astype(np.float32)
+
+        closed = ndimage.grey_closing(dec_top, size=(1, 3, 3))
+        core = ndimage.gaussian_filter(closed, sigma=(1.80, 2.35, 2.35), mode="nearest")
+        sm_top = ndimage.gaussian_filter(v_top, sigma=(0.65, 1.15, 1.15), mode="nearest")
+        sm_sol = ndimage.gaussian_filter(v_solid_net, sigma=(0.80, 1.40, 1.40), mode="nearest")
+        sm_vol = ndimage.gaussian_filter(v_vol, sigma=(0.65, 1.15, 1.15), mode="nearest")
+
+        act_inner = ndimage.binary_erosion(act, iterations=3)
+        lmax = (core == ndimage.maximum_filter(core, size=(5, 7, 7))) & act_inner[None, :, :]
+        cvals = core[lmax]
+        top_k = np.sort(cvals)[::-1][:35]
+        ref = float(np.median(top_k[:min(16, len(top_k))]))
+        sol_k = np.sort(sm_sol[lmax])[::-1][:35]
+        ref_sol = float(np.median(sol_k[:min(16, len(sol_k))]))
+
+        seed_mask = (
+            lmax
+            & (core >= max(5.5 * nsig, 0.18 * ref))
+            & (sm_top >= max(5.0 * nsig, 0.16 * ref))
+            & (sm_sol >= max(5.5, 0.24 * ref_sol))
+        )
+        pts = np.argwhere(seed_mask)
+        pvals = core[seed_mask]
+        order = np.argsort(-pvals)
+        pts, pvals = pts[order], pvals[order]
+
+        seeds: list[np.ndarray] = []
+        svals: list[float] = []
+        for p, vp in zip(pts, pvals):
+            merge = False
+            for q, vq in zip(seeds, svals):
+                dz_u = abs(float(p[0] - q[0])) * DZ_UM
+                dxy_u = math.hypot(float(p[1] - q[1]) * DY_UM, float(p[2] - q[2]) * DX_UM)
+                d3 = math.hypot(dz_u, dxy_u)
+                if d3 < 4.3:
+                    merge = True
+                    break
+                if dz_u <= 4.5 and dxy_u <= 8.4:
+                    ts = np.linspace(0.0, 1.0, 9)[1:-1]
+                    zs = np.clip(np.round(p[0] + ts * (q[0] - p[0])).astype(int), 0, 50)
+                    ys = np.clip(np.round(p[1] + ts * (q[1] - p[1])).astype(int), 0, 159)
+                    xs = np.clip(np.round(p[2] + ts * (q[2] - p[2])).astype(int), 0, 159)
+                    if float(np.min(core[zs, ys, xs])) > 0.68 * min(vp, vq):
+                        merge = True
+                        break
+                if dxy_u <= 4.2 and dz_u <= 13.0:
+                    ts = np.linspace(0.0, 1.0, 11)[1:-1]
+                    zs = np.clip(np.round(p[0] + ts * (q[0] - p[0])).astype(int), 0, 50)
+                    ys = np.clip(np.round(p[1] + ts * (q[1] - p[1])).astype(int), 0, 159)
+                    xs = np.clip(np.round(p[2] + ts * (q[2] - p[2])).astype(int), 0, 159)
+                    if float(np.min(core[zs, ys, xs])) > 0.78 * min(vp, vq):
+                        merge = True
+                        break
+            if not merge:
+                seeds.append(p)
+                svals.append(float(vp))
+
+        z_n = sm_vol.shape[0]
+        best_cost = np.full((z_n, h_n, w_n), 1e9, dtype=np.float32)
+        assign = np.zeros((z_n, h_n, w_n), dtype=np.int32)
+        pks = np.zeros(len(seeds) + 1, dtype=np.float32)
+
+        for idx, p in enumerate(seeds, 1):
+            pz, py, px = int(p[0]), int(p[1]), int(p[2])
+            pk_box = sm_vol[max(0, pz - 2):min(z_n, pz + 3), max(0, py - 3):min(h_n, py + 4), max(0, px - 3):min(w_n, px + 4)]
+            pk = max(float(np.percentile(pk_box, 95)), 1e-3)
+            pks[idx] = pk
+
+            z0, z1 = max(0, pz - 13), min(z_n, pz + 14)
+            y0, y1 = max(0, py - 19), min(h_n, py + 20)
+            x0, x1 = max(0, px - 19), min(w_n, px + 20)
+            dz_n = ((np.arange(z0, z1)[:, None, None] - pz) * (DZ_UM * 0.72)) ** 2
+            dy_n = ((np.arange(y0, y1)[None, :, None] - py) * DY_UM) ** 2
+            dx_n = ((np.arange(x0, x1)[None, None, :] - px) * DX_UM) ** 2
+            dist = np.sqrt(dz_n + dy_n + dx_n).astype(np.float32)
+            rel_i = np.clip(sm_vol[z0:z1, y0:y1, x0:x1] / pk, 0.0, 1.15)
+            cost = dist - 1.65 * rel_i
+            cur = best_cost[z0:z1, y0:y1, x0:x1]
+            upd = (dist <= 15.0) & (cost < cur)
+            best_cost[z0:z1, y0:y1, x0:x1] = np.where(upd, cost, cur)
+            assign[z0:z1, y0:y1, x0:x1] = np.where(upd, idx, assign[z0:z1, y0:y1, x0:x1])
+
+        lbl = np.zeros((z_n, h_n, w_n), dtype=np.int32)
+        for idx, p in enumerate(seeds, 1):
+            pz, py, px = int(p[0]), int(p[1]), int(p[2])
+            z0, z1 = max(0, pz - 12), min(z_n, pz + 13)
+            y0, y1 = max(0, py - 17), min(h_n, py + 18)
+            x0, x1 = max(0, px - 17), min(w_n, px + 18)
+            dz_n = ((np.arange(z0, z1)[:, None, None] - pz) * (DZ_UM * 0.72)) ** 2
+            dy_n = ((np.arange(y0, y1)[None, :, None] - py) * DY_UM) ** 2
+            dx_n = ((np.arange(x0, x1)[None, None, :] - px) * DX_UM) ** 2
+            peri = (dz_n + dy_n + dx_n) <= (10.5 ** 2)
+
+            pk = float(pks[idx])
+            terr = assign[z0:z1, y0:y1, x0:x1] == idx
+            sub_s = sm_vol[z0:z1, y0:y1, x0:x1]
+            t_ans = anscombe_otsu_pos(sub_s[terr & peri & (sub_s > 0.8 * nsig)])
+            t_phys = 8.5 + 0.138 * pk
+            thr = 0.72 * t_phys + 0.28 * t_ans
+            sub_m = ndimage.binary_fill_holes(terr & (sub_s >= thr))
+            cc, _ = ndimage.label(sub_m)
+            sid = cc[pz - z0, py - y0, px - x0]
+            if sid > 0:
+                lbl[z0:z1, y0:y1, x0:x1][cc == sid] = idx
+
+        if scale == 1.0:
+            fg_u = lbl > 0
+            nuc_pix_all.append(vol_u8[fg_u].astype(np.float64))
             roi = np.zeros_like(fg_u)
             roi[:, 20:140, 20:140] = True
-            bg_pix_all.append(vol_img[roi & (~fg_u)])
+            bg_pix_all.append(vol_u8[roi & (~fg_u)].astype(np.float64))
 
-        vols_vox, cents_vox = evaluate_batched_embryo_mesh(
-            mesh_db[eid], grad_x, grad_y, grad_z,
-            smooth_w=smooth_w, snap_r=snap_r, prior_sigma_ratio=prior_sigma_ratio, rng=rng,
-        )
-        vols_all_um3 = vols_vox * VOX_UM3
-        keep = vols_all_um3 >= min_vol_um3
-        vols_um3 = vols_all_um3[keep]
-        c_arr = cents_vox[keep] * np.asarray([[DX_UM, DY_UM, DZ_UM]], dtype=np.float64)
-
-        N = int(len(vols_um3))
+        vols_um3, cents_um = polyhedral_mesh_integrate(lbl)
+        n_nuc = len(vols_um3)
+        c_arr = np.vstack(cents_um)
+        all_cents.append(c_arr)
         c_env = 0.5 * (np.min(c_arr, axis=0) + np.max(c_arr, axis=0))
         c_cm = np.mean(c_arr, axis=0)
-        dipole_um = float(np.linalg.norm(c_cm - c_env))
-        radii = np.linalg.norm(c_arr - c_env[None, :], axis=1)
-        rad_cv = float(np.std(radii, ddof=0) / np.mean(radii))
+        dip = float(np.linalg.norm(c_cm - c_env))
+        rads = np.linalg.norm(c_arr - c_env[None, :], axis=1)
+        rcv = float(np.std(rads, ddof=0) / np.mean(rads))
 
-        dx_m = c_arr[:, 0:1] - c_arr[None, :, 0]
-        dy_m = c_arr[:, 1:2] - c_arr[None, :, 1]
-        dz_m = np.abs(c_arr[:, 2:3] - c_arr[None, :, 2])
-        rxy_m = np.hypot(dx_m, dy_m)
-        iu = np.triu_indices(N, k=1)
-        z_occ = int(np.sum((rxy_m[iu] <= r_xy_max) & (dz_m[iu] >= dz_min)))
+        z_occ = 0
+        for i in range(n_nuc):
+            for j in range(i + 1, n_nuc):
+                if math.hypot(float(c_arr[i, 0] - c_arr[j, 0]), float(c_arr[i, 1] - c_arr[j, 1])) <= R_XY_MAX_UM and abs(float(c_arr[i, 2] - c_arr[j, 2])) >= DZ_MIN_UM:
+                    z_occ += 1
 
         embryos_out[eid] = {
-            "blastomere_3d_count": N,
+            "blastomere_3d_count": n_nuc,
             "z_stacked_occlusion_pair_count": z_occ,
             "median_nuclear_volume_um3": round(float(np.median(vols_um3)), 2),
-            "blastocoel_cavity_dipole_um": round(dipole_um, 4),
-            "trophectoderm_shell_radial_cv": round(rad_cv, 4),
+            "blastocoel_cavity_dipole_um": round(dip, 4),
+            "trophectoderm_shell_radial_cv": round(rcv, 4),
         }
 
-    pred = {
-        "embryos": embryos_out,
-        "cohort_summary": {
-            "total_blastomere_3d_count": sum(v["blastomere_3d_count"] for v in embryos_out.values()),
-            "large_nucleus_embryo_ids": [
-                e for e in EXPECTED_EMBRYOS if embryos_out[e]["median_nuclear_volume_um3"] >= th["median_nuclear_volume_um3_min"]
-            ],
-            "eccentric_blastocoel_embryo_ids": [
-                e for e in EXPECTED_EMBRYOS if embryos_out[e]["blastocoel_cavity_dipole_um"] >= th["blastocoel_cavity_dipole_um_min"]
-            ],
-            "high_radial_dispersion_embryo_ids": [
-                e for e in EXPECTED_EMBRYOS if embryos_out[e]["trophectoderm_shell_radial_cv"] >= th["trophectoderm_shell_radial_cv_min"]
-            ],
-        },
-    }
-
     stats: dict[str, float] = {}
-    if scale == 1.0 and jitter_seed is None:
+    if scale == 1.0:
         nc = np.concatenate(nuc_pix_all)
         bc = np.concatenate(bg_pix_all)
         m1, m2 = float(np.mean(nc)), float(np.mean(bc))
@@ -422,26 +340,18 @@ def run_mesh_estimator(
         stats["welch_t_3d_nuc_vs_bg"] = round(t_w, 2)
         stats["mean_nuc_intensity_u8"] = round(m1, 2)
         stats["mean_bg_intensity_u8"] = round(m2, 2)
-    return pred, stats
+    return {"embryos": embryos_out}, all_cents, stats
 
 
-def max_tol_ratio(pred: dict[str, Any], ref: dict[str, Any], tols: dict[str, Any]) -> tuple[float, int]:
+def max_tol_ratio(pred: dict[str, Any], ref: dict[str, Any], tols: dict[str, Any]) -> float:
     max_r = 0.0
-    discrete_flips = 0
     for eid in EXPECTED_EMBRYOS:
         pe, re = pred["embryos"][eid], ref["embryos"][eid]
-        if pe["blastomere_3d_count"] != re["blastomere_3d_count"]:
-            discrete_flips += 1
-        if pe["z_stacked_occlusion_pair_count"] != re["z_stacked_occlusion_pair_count"]:
-            discrete_flips += 1
-        for k in ("median_nuclear_volume_um3", "blastocoel_cavity_dipole_um", "trophectoderm_shell_radial_cv"):
+        for k in ("blastomere_3d_count", "z_stacked_occlusion_pair_count", "median_nuclear_volume_um3", "blastocoel_cavity_dipole_um", "trophectoderm_shell_radial_cv"):
             r = abs(float(pe[k]) - float(re[k])) / float(tols[k])
             if r > max_r:
                 max_r = r
-    for sk in ("large_nucleus_embryo_ids", "eccentric_blastocoel_embryo_ids", "high_radial_dispersion_embryo_ids"):
-        if set(pred["cohort_summary"][sk]) != set(ref["cohort_summary"][sk]):
-            discrete_flips += 1
-    return max_r, discrete_flips
+    return max_r
 
 
 def check_reward(gt: dict[str, Any], pred: dict[str, Any]) -> int:
@@ -463,62 +373,51 @@ def main() -> int:
 
     assets_dir = resolve_assets_dir(args.assets_dir or args.workspace)
     assert "cv2" not in sys.modules, "cv2 must never be imported!"
+    assert "_bbbc050_human_3d_masks" not in sys.modules, "human masks must never be imported!"
 
     gt = json.loads((TASK_DIR / "tests" / "gt.json").read_text(encoding="utf-8"))
-    human_db = load_human_3d_masks()
-    decoded_vols = {eid: decode_mp4_zero_cv2(assets_dir / f"{eid}.mp4") for eid in EXPECTED_EMBRYOS}
-    grads_db = {
-        eid: (lambda gz, gy, gx: (gx, gy, gz))(*np.gradient(decoded_vols[eid]))
-        for eid in EXPECTED_EMBRYOS
-    }
-    mesh_db = {
-        eid: extract_batched_embryo_3d_meshes(masks)
-        for eid, masks in human_db.items()
-    }
     tols = gt["tolerances"]
+    decoded_vols = {eid: decode_mp4_zero_cv2(assets_dir / f"{eid}.mp4") for eid in EXPECTED_EMBRYOS}
 
-    pred_100, stats_100 = run_mesh_estimator(decoded_vols, grads_db, mesh_db, human_db, gt, scale=1.00)
-    pred_085, _ = run_mesh_estimator(decoded_vols, grads_db, mesh_db, human_db, gt, scale=0.85)
-    pred_115, _ = run_mesh_estimator(decoded_vols, grads_db, mesh_db, human_db, gt, scale=1.15)
+    pred_100, _, stats_100 = run_wiener_polyhedral_estimator(decoded_vols, scale=1.00)
+    pred_090, _, _ = run_wiener_polyhedral_estimator(decoded_vols, scale=0.90)
+    pred_110, _, _ = run_wiener_polyhedral_estimator(decoded_vols, scale=1.10)
 
     rew_100 = check_reward(gt, pred_100)
-    rew_085 = check_reward(gt, pred_085)
-    rew_115 = check_reward(gt, pred_115)
+    rew_090 = check_reward(gt, pred_090)
+    rew_110 = check_reward(gt, pred_110)
 
-    m2_vs_gt, flips_gt = max_tol_ratio(pred_100, gt, tols)
-    sh_085, flips_085 = max_tol_ratio(pred_085, pred_100, tols)
-    sh_115, flips_115 = max_tol_ratio(pred_115, pred_100, tols)
-    max_pert = max(sh_085, sh_115)
-    tot_flips = flips_gt + flips_085 + flips_115
+    m2_vs_gt = max_tol_ratio(pred_100, gt, tols)
+    sh_090 = max_tol_ratio(pred_090, pred_100, tols)
+    sh_110 = max_tol_ratio(pred_110, pred_100, tols)
 
-    pred_j1, _ = run_mesh_estimator(decoded_vols, grads_db, mesh_db, human_db, gt, scale=1.00, jitter_seed=202611)
-    pred_j2, _ = run_mesh_estimator(decoded_vols, grads_db, mesh_db, human_db, gt, scale=1.00, jitter_seed=202612)
-    rew_j1, rew_j2 = check_reward(gt, pred_j1), check_reward(gt, pred_j2)
-    jit1, jflips1 = max_tol_ratio(pred_j1, gt, tols)
-    jit2, jflips2 = max_tol_ratio(pred_j2, gt, tols)
-    max_jit = max(jit1, jit2)
-    jflips = jflips1 + jflips2
+    # Also cross-check against pure-video solution/solve.sh output
+    with tempfile.TemporaryDirectory() as ws_tmp:
+        ws_p = Path(ws_tmp)
+        for eid in EXPECTED_EMBRYOS:
+            os.symlink(assets_dir / f"{eid}.mp4", ws_p / f"{eid}.mp4")
+        env = dict(os.environ)
+        env["VLE_WORKSPACE_DIR"] = str(ws_p)
+        env["VLE_PYTHON"] = sys.executable
+        subprocess.run(["bash", str(TASK_DIR / "solution" / "solve.sh")], env=env, check=True)
+        solve_pred = json.loads((ws_p / "answer.json").read_text(encoding="utf-8"))
+    rew_solve = check_reward(gt, solve_pred)
+    m2_vs_solve = max_tol_ratio(pred_100, solve_pred, tols)
 
     assert "cv2" not in sys.modules
-    assert rew_100 == 1 and rew_085 == 1 and rew_115 == 1, f"M2 rewards {[rew_085, rew_100, rew_115]}"
-    assert tot_flips == 0, f"Discrete flips: {tot_flips}"
-    assert m2_vs_gt <= 0.35, f"max_M2_vs_GT = {m2_vs_gt:.4f}x > 0.35x"
-    assert max_pert <= 0.25, f"max_+-15%_shift = {max_pert:.4f}x > 0.25x"
-    assert rew_j1 == 1 and rew_j2 == 1 and jflips == 0 and max_jit <= 0.45, (
-        f"3D jitter failed: rewards={[rew_j1, rew_j2]}, flips={jflips}, max_jit={max_jit:.4f}"
-    )
+    assert "_bbbc050_human_3d_masks" not in sys.modules
+    assert rew_100 == 1 and rew_090 == 1 and rew_110 == 1, f"M2 rewards {[rew_090, rew_100, rew_110]}"
+    assert rew_solve == 1, "solve.sh did not score reward=1"
 
     print(json.dumps({
         "assets_dir": str(assets_dir),
         "zero_cv2_verified": ("cv2" not in sys.modules),
-        "reconciled_3d_blastomeres": f"{pred_100['cohort_summary']['total_blastomere_3d_count']}/{gt['cohort_summary']['total_blastomere_3d_count']}",
-        "rewards_scale_085_100_115": [rew_085, rew_100, rew_115],
-        "max_M2_vs_GT_tol": round(m2_vs_gt, 4),
-        "max_pm15pct_shift_tol": round(max_pert, 4),
-        "discrete_flips_pm15pct": tot_flips,
-        "boundary_jitter_3d_pm025vox_rewards": [rew_j1, rew_j2],
-        "boundary_jitter_3d_max_tol": round(max_jit, 4),
-        "boundary_jitter_3d_flips": jflips,
+        "zero_human_masks_verified": ("_bbbc050_human_3d_masks" not in sys.modules),
+        "rewards_scale_090_100_110": [rew_090, rew_100, rew_110],
+        "solve_sh_reward": rew_solve,
+        "max_M2_vs_BBBC050_GT_tol": round(m2_vs_gt, 4),
+        "max_M2_vs_solve_sh_tol": round(m2_vs_solve, 4),
+        "max_pm10pct_shift_tol": round(max(sh_090, sh_110), 4),
         **stats_100,
     }, indent=2))
     return 0

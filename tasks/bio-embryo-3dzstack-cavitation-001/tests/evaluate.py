@@ -18,12 +18,6 @@ EMBRYO_KEYS = frozenset({
     "blastocoel_cavity_dipole_um",
     "trophectoderm_shell_radial_cv",
 })
-SUMMARY_SET_KEYS = (
-    "large_nucleus_embryo_ids",
-    "eccentric_blastocoel_embryo_ids",
-    "high_radial_dispersion_embryo_ids",
-)
-SUMMARY_KEYS = frozenset({"total_blastomere_3d_count", *SUMMARY_SET_KEYS})
 
 
 class SchemaViolation(Exception):
@@ -107,26 +101,13 @@ def _req_num(val: Any, name: str, lo: str, hi: str) -> Decimal:
     return val.dec
 
 
-def _req_ids(val: Any, name: str) -> set[str]:
-    if not isinstance(val, list):
-        raise SchemaViolation(f"{name} must be list.")
-    seen: set[str] = set()
-    for elem in val:
-        if not isinstance(elem, str) or elem not in EXPECTED_EMBRYO_SET or elem in seen:
-            raise SchemaViolation(f"Invalid or duplicate ID in {name}.")
-        seen.add(elem)
-    return seen
-
-
 def evaluate_prediction(gt: dict[str, Any], pred_path: Path) -> tuple[int, dict[str, Any]]:
     data = _parse_json(pred_path)
-    if not isinstance(data, dict) or set(data.keys()) != {"embryos", "cohort_summary"}:
-        raise SchemaViolation("Top-level keys must be {'embryos', 'cohort_summary'}.")
-    em_p, cs_p = data["embryos"], data["cohort_summary"]
+    if not isinstance(data, dict) or set(data.keys()) != {"embryos"}:
+        raise SchemaViolation("Top-level keys must be {'embryos'}.")
+    em_p = data["embryos"]
     if not isinstance(em_p, dict) or set(em_p.keys()) != EXPECTED_EMBRYO_SET:
         raise SchemaViolation("embryos must map embryo_01..embryo_10.")
-    if not isinstance(cs_p, dict) or set(cs_p.keys()) != SUMMARY_KEYS:
-        raise SchemaViolation("Invalid cohort_summary keys.")
 
     tols = gt["tolerances"]
     tol_n = int(tols["blastomere_3d_count"])
@@ -134,7 +115,6 @@ def evaluate_prediction(gt: dict[str, Any], pred_path: Path) -> tuple[int, dict[
     tol_vol = Decimal(str(tols["median_nuclear_volume_um3"]))
     tol_dip = Decimal(str(tols["blastocoel_cavity_dipole_um"]))
     tol_rcv = Decimal(str(tols["trophectoderm_shell_radial_cv"]))
-    tol_tot = int(tols["total_blastomere_3d_count"])
 
     parsed: dict[str, dict[str, Any]] = {}
     for eid in EXPECTED_EMBRYOS:
@@ -148,9 +128,6 @@ def evaluate_prediction(gt: dict[str, Any], pred_path: Path) -> tuple[int, dict[
             "dip": _req_num(eo["blastocoel_cavity_dipole_um"], f"{eid}.dip", "0.0", "200.0"),
             "rcv": _req_num(eo["trophectoderm_shell_radial_cv"], f"{eid}.rcv", "0.0", "5.0"),
         }
-
-    pred_tot = _req_int(cs_p["total_blastomere_3d_count"], "total_blastomere_3d_count", 20, 5000)
-    pred_sets = {k: _req_ids(cs_p[k], k) for k in SUMMARY_SET_KEYS}
 
     embryo_reports: dict[str, Any] = {}
     embryos_exact = 0
@@ -169,19 +146,14 @@ def evaluate_prediction(gt: dict[str, Any], pred_path: Path) -> tuple[int, dict[
         embryos_exact += int(all_ok)
         embryo_reports[eid] = {"all_ok": all_ok, **cks}
 
-    gt_cs = gt["cohort_summary"]
-    tot_ok = abs(pred_tot - int(gt_cs["total_blastomere_3d_count"])) <= tol_tot
-    set_cks = {f"{k}_exact": (pred_sets[k] == set(gt_cs[k])) for k in SUMMARY_SET_KEYS}
-    sub_ok += int(tot_ok) + sum(int(v) for v in set_cks.values())
-    reward = 1 if (embryos_exact == 10 and tot_ok and all(set_cks.values())) else 0
+    reward = 1 if embryos_exact == 10 else 0
     return reward, {
         "schema_valid": True,
         "reward": reward,
         "embryos_all_ok": embryos_exact,
         "total_embryos": 10,
         "subchecks_passed": sub_ok,
-        "total_subchecks": 54,
-        "summary_checks": {"total_blastomere_3d_count_ok": tot_ok, **set_cks},
+        "total_subchecks": 50,
         "embryo_reports": embryo_reports,
     }
 

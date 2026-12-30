@@ -16,23 +16,22 @@
   "verifier_report": {
     "schema_valid": true,
     "reward": 0,
-    "embryos_all_ok": 0,
+    "embryos_all_ok": 3,
     "total_embryos": 10,
-    "subchecks_passed": 23,
-    "total_subchecks": 54,
+    "subchecks_passed": 43,
+    "total_subchecks": 50,
     "per_embryo_breakdown": {
-      "embryo_01": "0/5 (all_ok=false; fail: N 44/48, Zocc 21/35, vol 1279/1440, dip 6.00/7.78, rCV 0.191/0.290)",
-      "embryo_02": "3/5 (all_ok=false; pass: N 41/42, Zocc 10/9, rCV 0.148/0.147; fail: vol 1150/2143, dip 9.27/8.21)",
-      "embryo_03": "3/5 (all_ok=false; pass: N 18/19, Zocc 6/7, dip 7.10/7.47; fail: vol 1869/1219, rCV 0.255/0.279)",
-      "embryo_04": "2/5 (all_ok=false; pass: N 47/49, Zocc 13/16; fail: vol 1288/1428, dip 8.84/10.61, rCV 0.087/0.109)",
-      "embryo_05": "2/5 (all_ok=false; pass: dip 14.91/15.09, rCV 0.155/0.166; fail: N 20/23, Zocc 5/9, vol 1439/1924)",
-      "embryo_06": "2/5 (all_ok=false; pass: dip 5.66/5.17, rCV 0.198/0.197; fail: N 42/39, Zocc 26/19, vol 1279/1429)",
-      "embryo_07": "3/5 (all_ok=false; pass: N 35/36, Zocc 22/24, rCV 0.205/0.208; fail: vol 1165/2018, dip 6.67/5.52)",
-      "embryo_08": "1/5 (all_ok=false; pass: Zocc 12/12; fail: N 45/37, vol 1192/2117, dip 8.07/9.63, rCV 0.137/0.165)",
-      "embryo_09": "2/5 (all_ok=false; pass: Zocc 13/12, rCV 0.252/0.256; fail: N 36/33, vol 1039/1755, dip 6.02/8.50)",
-      "embryo_10": "3/5 (all_ok=false; pass: N 46/44, dip 10.16/10.19, rCV 0.096/0.107; fail: Zocc 13/8, vol 1221/1888)"
-    },
-    "summary_checks": {"total_blastomere_3d_count_ok": true, "large_nucleus_embryo_ids_exact": false, "eccentric_blastocoel_embryo_ids_exact": false, "high_radial_dispersion_embryo_ids_exact": true}
+      "embryo_01": "4/5 (all_ok=false; pass: N 44/48, Zocc 21/35, vol 1279.04/1439.76, dip 5.9959/7.7807; fail: rCV 0.1909/0.2902)",
+      "embryo_02": "4/5 (all_ok=false; pass: N 41/42, Zocc 10/9, dip 9.2661/8.2080, rCV 0.1479/0.1465; fail: vol 1150.24/2142.56)",
+      "embryo_03": "4/5 (all_ok=false; pass: N 18/19, Zocc 6/7, dip 7.0999/7.4651, rCV 0.2549/0.2786; fail: vol 1869.28/1218.56)",
+      "embryo_04": "5/5 (all_ok=true; pass: N 47/49, Zocc 13/16, vol 1288.00/1428.00, dip 8.8373/10.6094, rCV 0.0870/0.1094)",
+      "embryo_05": "5/5 (all_ok=true; pass: N 20/23, Zocc 5/9, vol 1439.20/1924.16, dip 14.9117/15.0930, rCV 0.1545/0.1659)",
+      "embryo_06": "5/5 (all_ok=true; pass: N 42/39, Zocc 26/19, vol 1279.04/1429.12, dip 5.6591/5.1662, rCV 0.1980/0.1974)",
+      "embryo_07": "4/5 (all_ok=false; pass: N 35/36, Zocc 22/24, dip 6.6742/5.5175, rCV 0.2048/0.2075; fail: vol 1164.80/2017.68)",
+      "embryo_08": "4/5 (all_ok=false; pass: N 45/37, Zocc 12/12, dip 8.0692/9.6326, rCV 0.1374/0.1646; fail: vol 1191.68/2116.80)",
+      "embryo_09": "4/5 (all_ok=false; pass: N 36/33, Zocc 13/12, dip 6.0203/8.4950, rCV 0.2517/0.2558; fail: vol 1039.36/1755.04)",
+      "embryo_10": "4/5 (all_ok=false; pass: N 46/44, Zocc 13/8, dip 10.1576/10.1917, rCV 0.0957/0.1069; fail: vol 1221.36/1888.32)"
+    }
   },
-  "observed_failure_summary": "0/10 videos all_ok (21/50 embryo + 2/4 summary = 23/54): 3D Wiener de-coning + spherical Otsu shaved Z-caps (0/10 vol), merged embryo_01 ICM, & over-split embryo_08."
+  "observed_failure_summary": "3/10 videos all_ok (embryo_04, embryo_05, embryo_06; 43/50 subchecks, reward=0): 3D Wiener isotropic de-coning + spherical Otsu shaved axial Z-caps off interphase/prophase nuclear ellipsoids on 6/10 embryos (embryo_02 -992 um^3, embryo_08 -925 um^3, embryo_07 -853 um^3, embryo_09 -716 um^3, embryo_10 -667 um^3, embryo_03 +651 um^3) and merged stacked ICM blastomeres in embryo_01 (rCV 0.1909 vs 0.2902)."
 }

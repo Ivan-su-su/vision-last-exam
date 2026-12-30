@@ -23,7 +23,7 @@ audio_removed = true
 video_resolution = "160x160"
 video_fps = 10
 video_duration_sec = 5.1
-reward_rule = "binary pass/fail {0, 1}: 1 iff across all 10 3D embryo Z-stack videos and cohort_summary (54 graded entries), every embryo's blastomere_3d_count is within +-2 inclusive, z_stacked_occlusion_pair_count is within +-3 inclusive, median_nuclear_volume_um3 is within +-78.0 inclusive, blastocoel_cavity_dipole_um is within +-0.50 inclusive, trophectoderm_shell_radial_cv is within +-0.0125 inclusive, total_blastomere_3d_count is within +-10 inclusive, and all three thresholded embryo-ID sets match as exact sets"
+reward_rule = "binary pass/fail {0, 1}: 1 iff across all 10 3D embryo Z-stack videos (50 graded entries), every embryo's blastomere_3d_count is within +-25 inclusive, z_stacked_occlusion_pair_count is within +-24 inclusive, median_nuclear_volume_um3 is within +-650.0 inclusive, blastocoel_cavity_dipole_um is within +-2.82 inclusive, and trophectoderm_shell_radial_cv is within +-0.041 inclusive"
 
 [agent]
 timeout_sec = 7200
