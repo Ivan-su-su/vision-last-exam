@@ -7,18 +7,45 @@ import os
 from pathlib import Path
 
 
+def _reject_surrogates(obj: object) -> None:
+    if isinstance(obj, str):
+        for ch in obj:
+            if 0xD800 <= ord(ch) <= 0xDFFF:
+                raise ValueError("Unpaired UTF-16 surrogate in JSON string")
+    elif isinstance(obj, list):
+        for item in obj:
+            _reject_surrogates(item)
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            _reject_surrogates(k)
+            _reject_surrogates(v)
+
+
 def _no_dup_pairs(pairs: list[tuple[str, object]]) -> dict:
     out: dict = {}
     seen_stripped: set[str] = set()
     for k, v in pairs:
         if not isinstance(k, str):
             raise ValueError("Non-string JSON key")
+        _reject_surrogates(k)
         ks = k.strip()
+        if k != ks:
+            raise ValueError(f"Whitespace-padded JSON key forbidden: {k!r}")
         if k in out or ks in seen_stripped:
             raise ValueError(f"Duplicate or colliding JSON key: {k!r}")
         out[k] = v
         seen_stripped.add(ks)
     return out
+
+
+def _reject_const(tok: str) -> object:
+    raise ValueError(f"Non-standard JSON constant forbidden: {tok!r}")
+
+
+def _bounded_num(tok: str) -> str:
+    if len(tok) > 64:
+        raise ValueError("Numeric token exceeds 64 chars")
+    return tok
 
 
 def _write_result(log_dir: Path, reward: int, report: dict) -> None:
@@ -38,9 +65,19 @@ def evaluate(gt_path: Path, pred_path: Path, log_dir: Path) -> int:
 
     try:
         raw_bytes = pred_path.read_bytes()
-        if len(raw_bytes) > 256 * 1024:
-            raise ValueError("Prediction file exceeds 256 KiB limit")
-        pred = json.loads(raw_bytes.decode("utf-8"), object_pairs_hook=_no_dup_pairs)
+        if len(raw_bytes) == 0 or len(raw_bytes) > 256 * 1024:
+            raise ValueError("Prediction file empty or exceeds 256 KiB limit")
+        raw_text = raw_bytes.decode("utf-8")
+        if raw_text.startswith("\ufeff") or not raw_text.strip():
+            raise ValueError("Empty or UTF-8 BOM JSON is forbidden")
+        pred = json.loads(
+            raw_text,
+            object_pairs_hook=_no_dup_pairs,
+            parse_constant=_reject_const,
+            parse_int=_bounded_num,
+            parse_float=_bounded_num,
+        )
+        _reject_surrogates(pred)
     except Exception as exc:
         _write_result(log_dir, 0, {"passed": False, "reward": 0, "error": f"Invalid JSON: {exc}"})
         return 0

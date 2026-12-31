@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Ablation & adversarial negative baselines for sport-dance-uniform-mot-001 (8 clone-uniform clips, 61 athletes)."""
+"""Ablation & adversarial negative baselines for sport-dance-uniform-mot-001 (16 clone-uniform clips, 134 athletes)."""
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import subprocess
@@ -16,6 +17,18 @@ EVAL_SCRIPT = TASK_DIR / "tests" / "evaluate.py"
 GT_PATH = TASK_DIR / "tests" / "gt.json"
 ASSETS_DIR = TASK_DIR / "environment" / "assets"
 MANIFEST_PATH = ASSETS_DIR / "formations.json"
+
+
+def resolve_assets_dir(user_path: str | None) -> Path:
+    candidates: list[Path] = []
+    if user_path:
+        p = Path(user_path).resolve()
+        candidates.extend([p, p / "assets"])
+    candidates.extend([ASSETS_DIR, Path("/workspace"), Path("/workspace/assets")])
+    for c in candidates:
+        if (c / "formations.json").is_file() and (c / "clips" / "formation_01.mp4").is_file():
+            return c
+    raise FileNotFoundError(f"Could not locate formations.json and clips/ (checked {[str(x) for x in candidates]})")
 
 
 def hungarian_min(cost: np.ndarray) -> tuple[int, ...]:
@@ -110,8 +123,14 @@ def strip_color_desc(bgr: np.ndarray, box: list[float]) -> np.ndarray:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--assets-dir", default=None, help="Path to environment/assets or /workspace")
+    ap.add_argument("--workspace", default=None, help="Alias for --assets-dir")
+    args = ap.parse_args()
+    assets_dir = resolve_assets_dir(args.assets_dir or args.workspace)
+
     gt = json.loads(GT_PATH.read_text(encoding="utf-8"))
-    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    manifest = json.loads((assets_dir / "formations.json").read_text(encoding="utf-8"))
 
     # 1. Missing / malformed / duplicate JSON / non-bijective
     assert run_eval(None)[0] == 0
@@ -185,7 +204,7 @@ def main() -> None:
     # 4. 6-Strip HSV+LAB Appearance Color-ReID baseline across all checkpoints -> 2/8 exact clips, reward = 0 (clone-uniform proof!)
     reid_pred = {"clips": {}}
     for c in manifest["clips"]:
-        cap = cv2.VideoCapture(str(ASSETS_DIR / c["clip_path"]))
+        cap = cv2.VideoCapture(str(assets_dir / c["clip_path"]))
         frames = [fr for ok, fr in iter(lambda: cap.read(), (False, None))]
         cap.release()
         a_keys = sorted(c["start_athletes"].keys(), key=lambda s: int(s[1:]))

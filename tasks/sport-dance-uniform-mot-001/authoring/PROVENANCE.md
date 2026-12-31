@@ -9,26 +9,26 @@
 
 ## 2. Selected Excerpts & Anonymized Mapping (`16` Clips, `134` Athletes, `1,601` Frames, `23` Sparse Checkpoints)
 
-Every clip was extracted from a strictly disjoint frame interval of `val/dancetrack*` featuring an ensemble of **6 to 14 identically dressed ("clone-uniform") performers** (including two `14`-performer masked ensembles in `formation_15` and `formation_16`), resized cleanly to `960x540` at `20 fps` H.264 (`-crf 18 -an -map_metadata -1 -fflags +bitexact`, `0` audio streams, total `17.42 MiB`). Bounding boxes were scaled exactly from each sequence's native `seqinfo.ini` resolution (`1920x1080 -> 0.50x`, `1280x720 -> 0.75x`) to `960x540` and verified visually via a `4×4` frame-0 overlay grid across all 16 clips.
+Every clip was extracted from a strictly disjoint frame interval of `val/dancetrack*` featuring an ensemble of **6 to 14 identically dressed ("clone-uniform") performers** (including two `14`-performer masked ensembles in `formation_15` and `formation_16`), resized cleanly to `960x540` at `20 fps` H.264 (`-crf 18 -an -map_metadata -1 -fflags +bitexact`, `0` audio streams, total `17.49 MiB`). Fixed 2D broadcast corner graphics (`TASK_DESIGN.md §4.1`) were masked directly on the raw upstream frames prior to H.264 encoding using tight static polygons (`formation_05`, `formation_09`–`formation_11` from `val/dancetrack0047`: lower-left badge `x=39..117, y=433..526` and lower-right watermark `x=843..955, y=475..537`, `2.04%` frame area; `formation_06` from `val/dancetrack0077`: off-stage lower-right logo `x=738..951, y=419..534` below the `y=416` stage edge, `3.59%` frame area), preserving exact `960x540` dimensions, frame counts, and all bounding-box coordinates while confirming zero occlusion of any dancer or crossing trajectory across all `1,601` frames. Bounding boxes were scaled exactly from each sequence's native `seqinfo.ini` resolution (`1920x1080 -> 0.50x`, `1280x720 -> 0.75x`) to `960x540` and verified visually via a `4×4` frame-0 overlay grid across all 16 clips.
 
-| Task Clip ID | Upstream Sequence & Frame Range | Athletes (`k`) | Frames (`20 fps`) | Duration | Sparse Checkpoints (rel. frame) | Net Crossovers | Final L-to-R Order (`A1..Ak`) |
-| :--- | :--- | :---: | :---: | :---: | :--- | :---: | :--- |
-| `formation_01` | `val/dancetrack0030` (`886..1053`) | 6 | 168 | 8.40 s | `[15, 147]` | 8 | `['A3', 'A2', 'A6', 'A4', 'A5', 'A1']` |
-| `formation_02` | `val/dancetrack0063` (`481..595`) | 8 | 115 | 5.75 s | `[38, 76]` | 4 | `['A1', 'A3', 'A5', 'A2', 'A4', 'A7', 'A6', 'A8']` |
-| `formation_03` | `val/dancetrack0063` (`801..902`) | 8 | 102 | 5.10 s | `[61]` | 4 | `['A2', 'A1', 'A4', 'A3', 'A6', 'A5', 'A8', 'A7']` |
-| `formation_04` | `val/dancetrack0007` (`281..356`) | 8 | 76 | 3.80 s | `[38]` | 3 | `['A1', 'A3', 'A4', 'A2', 'A5', 'A7', 'A6', 'A8']` |
-| `formation_05` | `val/dancetrack0047` (`251..311`) | 8 | 61 | 3.05 s | `[]` | 5 | `['A1', 'A2', 'A4', 'A5', 'A7', 'A6', 'A3', 'A8']` |
-| `formation_06` | `val/dancetrack0077` (`820..883`) | 9 | 64 | 3.20 s | `[]` | 2 | `['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A8', 'A9', 'A7']` |
-| `formation_07` | `val/dancetrack0035` (`241..325`) | 8 | 85 | 4.25 s | `[]` | 2 | `['A1', 'A3', 'A2', 'A5', 'A4', 'A6', 'A7', 'A8']` |
-| `formation_08` | `val/dancetrack0030` (`1096..1200`) | 6 | 105 | 5.25 s | `[85, 90]` | 10 | `['A4', 'A6', 'A5', 'A1', 'A2', 'A3']` |
-| `formation_09` | `val/dancetrack0047` (`315..425`) | 8 | 111 | 5.55 s | `[]` | 3 | `['A2', 'A3', 'A1', 'A4', 'A5', 'A6', 'A8', 'A7']` |
-| `formation_10` | `val/dancetrack0047` (`801..905`) | 8 | 105 | 5.25 s | `[]` | 5 | `['A1', 'A2', 'A5', 'A4', 'A3', 'A8', 'A6', 'A7']` |
-| `formation_11` | `val/dancetrack0047` (`1060..1145`) | 8 | 86 | 4.30 s | `[42, 54, 78]` | 4 | `['A2', 'A1', 'A3', 'A4', 'A6', 'A8', 'A5', 'A7']` |
-| `formation_12` | `val/dancetrack0019` (`521..621`) | 7 | 101 | 5.05 s | `[92, 97]` | 3 | `['A1', 'A2', 'A4', 'A3', 'A6', 'A7', 'A5']` |
-| `formation_13` | `val/dancetrack0019` (`1201..1305`) | 7 | 105 | 5.25 s | `[32, 56, 74]` | 5 | `['A1', 'A4', 'A5', 'A2', 'A6', 'A3', 'A7']` |
-| `formation_14` | `val/dancetrack0019` (`1400..1505`) | 7 | 106 | 5.30 s | `[28, 55, 80]` | 4 | `['A2', 'A3', 'A1', 'A4', 'A7', 'A5', 'A6']` |
-| `formation_15` | `val/dancetrack0073` (`321..425`) | 14 | 105 | 5.25 s | `[55]` | 7 | `['A1', 'A3', 'A5', 'A2', 'A8', 'A4', 'A6', 'A7', 'A10', 'A9', 'A11', 'A12', 'A13', 'A14']` |
-| `formation_16` | `val/dancetrack0073` (`595..700`) | 14 | 106 | 5.30 s | `[32, 40, 103]` | 10 | `['A3', 'A2', 'A5', 'A6', 'A1', 'A7', 'A4', 'A8', 'A10', 'A9', 'A12', 'A11', 'A13', 'A14']` |
+| Task Clip ID | Upstream Sequence & Frame Range | Athletes (`k`) | Frames (`20 fps`) | Duration | Sparse Checkpoints (rel. frame) | Net Crossovers | Sanitized MP4 SHA-256 (prefix) | Final L-to-R Order (`A1..Ak`) |
+| :--- | :--- | :---: | :---: | :---: | :--- | :---: | :--- | :--- |
+| `formation_01` | `val/dancetrack0030` (`886..1053`) | 6 | 168 | 8.40 s | `[15, 147]` | 8 | `d03eba947a3543fb` | `['A3', 'A2', 'A6', 'A4', 'A5', 'A1']` |
+| `formation_02` | `val/dancetrack0063` (`481..595`) | 8 | 115 | 5.75 s | `[38, 76]` | 4 | `a393ec9595be38f0` | `['A1', 'A3', 'A5', 'A2', 'A4', 'A7', 'A6', 'A8']` |
+| `formation_03` | `val/dancetrack0063` (`801..902`) | 8 | 102 | 5.10 s | `[61]` | 4 | `52d26bff4bed903f` | `['A2', 'A1', 'A4', 'A3', 'A6', 'A5', 'A8', 'A7']` |
+| `formation_04` | `val/dancetrack0007` (`281..356`) | 8 | 76 | 3.80 s | `[38]` | 3 | `27b6a956ff17b99e` | `['A1', 'A3', 'A4', 'A2', 'A5', 'A7', 'A6', 'A8']` |
+| `formation_05` | `val/dancetrack0047` (`251..311`) | 8 | 61 | 3.05 s | `[]` | 5 | `5d6104205cbab65d` | `['A1', 'A2', 'A4', 'A5', 'A7', 'A6', 'A3', 'A8']` |
+| `formation_06` | `val/dancetrack0077` (`820..883`) | 9 | 64 | 3.20 s | `[]` | 2 | `be2cdaf7ab8c3ac0` | `['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A8', 'A9', 'A7']` |
+| `formation_07` | `val/dancetrack0035` (`241..325`) | 8 | 85 | 4.25 s | `[]` | 2 | `fcecaa634e004890` | `['A1', 'A3', 'A2', 'A5', 'A4', 'A6', 'A7', 'A8']` |
+| `formation_08` | `val/dancetrack0030` (`1096..1200`) | 6 | 105 | 5.25 s | `[85, 90]` | 10 | `055795a3a8b99341` | `['A4', 'A6', 'A5', 'A1', 'A2', 'A3']` |
+| `formation_09` | `val/dancetrack0047` (`315..425`) | 8 | 111 | 5.55 s | `[]` | 3 | `7a80f09e14cd1f39` | `['A2', 'A3', 'A1', 'A4', 'A5', 'A6', 'A8', 'A7']` |
+| `formation_10` | `val/dancetrack0047` (`801..905`) | 8 | 105 | 5.25 s | `[]` | 5 | `18d7d657f3cabf11` | `['A1', 'A2', 'A5', 'A4', 'A3', 'A8', 'A6', 'A7']` |
+| `formation_11` | `val/dancetrack0047` (`1060..1145`) | 8 | 86 | 4.30 s | `[42, 54, 78]` | 4 | `f50d0cd87f6e7b82` | `['A2', 'A1', 'A3', 'A4', 'A6', 'A8', 'A5', 'A7']` |
+| `formation_12` | `val/dancetrack0019` (`521..621`) | 7 | 101 | 5.05 s | `[92, 97]` | 3 | `6287841ffbb0b202` | `['A1', 'A2', 'A4', 'A3', 'A6', 'A7', 'A5']` |
+| `formation_13` | `val/dancetrack0019` (`1201..1305`) | 7 | 105 | 5.25 s | `[32, 56, 74]` | 5 | `76d39249e3ea103c` | `['A1', 'A4', 'A5', 'A2', 'A6', 'A3', 'A7']` |
+| `formation_14` | `val/dancetrack0019` (`1400..1505`) | 7 | 106 | 5.30 s | `[28, 55, 80]` | 4 | `2c40ff76e20d47d7` | `['A2', 'A3', 'A1', 'A4', 'A7', 'A5', 'A6']` |
+| `formation_15` | `val/dancetrack0073` (`321..425`) | 14 | 105 | 5.25 s | `[55]` | 7 | `9cf13956253052e2` | `['A1', 'A3', 'A5', 'A2', 'A8', 'A4', 'A6', 'A7', 'A10', 'A9', 'A11', 'A12', 'A13', 'A14']` |
+| `formation_16` | `val/dancetrack0073` (`595..700`) | 14 | 106 | 5.30 s | `[32, 40, 103]` | 10 | `a3d979290b216359` | `['A3', 'A2', 'A5', 'A6', 'A1', 'A7', 'A4', 'A8', 'A10', 'A9', 'A12', 'A11', 'A13', 'A14']` |
 
 ## 3. Solvability Reason (`TASK_DESIGN.md §3.2`)
 
