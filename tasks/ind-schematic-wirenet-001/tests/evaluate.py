@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Strict deterministic verifier for ind-schematic-wirenet-001."""
+"""Strict deterministic verifier for ind-schematic-wirenet-001 (net_clusters ONLY)."""
 
 from __future__ import annotations
 
@@ -10,11 +10,11 @@ import re
 import sys
 from decimal import Decimal, DecimalException, InvalidOperation
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Set, Tuple
 
 MAX_NUM_TOKEN_LEN = 64
 INT_RE = re.compile(r"^[+-]?\d+$")
-VALID_PROBES = {f"P{i}" for i in range(1, 15)}
+VALID_PROBES = {f"P{i}" for i in range(1, 49)}
 
 
 class SchemaViolation(Exception):
@@ -22,7 +22,7 @@ class SchemaViolation(Exception):
 
 
 class ExactNumber:
-    """Exact Decimal wrapper preserving integer vs floating-point token distinction."""
+    """Exact Decimal wrapper rejecting non-finite or exponent-overflowing numeric tokens."""
 
     __slots__ = ("val", "is_int")
 
@@ -71,7 +71,7 @@ def _reject_constant(token: str) -> Any:
 
 def _strict_object_pairs_hook(pairs: List[Tuple[str, Any]]) -> Dict[str, Any]:
     out: Dict[str, Any] = {}
-    seen_stripped: set[str] = set()
+    seen_stripped: Set[str] = set()
     for k, v in pairs:
         if not isinstance(k, str) or _contains_surrogate(k):
             raise SchemaViolation("Invalid or surrogate-containing JSON key")
@@ -129,6 +129,15 @@ def strict_load_json(path: Path) -> Any:
     return parsed
 
 
+def _intra_cluster_pairs(clusters: List[List[str]]) -> Set[Tuple[str, str]]:
+    pairs: Set[Tuple[str, str]] = set()
+    for cl in clusters:
+        for i in range(len(cl)):
+            for j in range(i + 1, len(cl)):
+                pairs.add((cl[i], cl[j]))
+    return pairs
+
+
 def grade(gt: Dict[str, Any], pred_path: Path) -> Tuple[int, Dict[str, Any]]:
     try:
         pred = strict_load_json(pred_path)
@@ -147,36 +156,30 @@ def grade(gt: Dict[str, Any], pred_path: Path) -> Tuple[int, Dict[str, Any]]:
             "error": "sheets must be an object with exact keys sheet_01..sheet_08",
         }
 
-    xov_tol = Decimal(str(gt["crossover_count_tolerance"]))
-    len_tol = Decimal(str(gt["path_length_tolerance_px"]))
-
     clusters_exact_count = 0
-    xov_ok_count = 0
-    len_ok_count = 0
+    total_gt_clusters = 0
+    total_exact_clusters = 0
+    total_tp_pairs = 0
+    total_pred_pairs = 0
     total_gt_pairs = 0
-    max_xov_err = Decimal("0")
-    max_len_err = Decimal("0")
     sheet_summaries: Dict[str, Any] = {}
-
     all_passed = True
 
     for sid in sorted(expected_sheet_ids):
         ps = pred_sheets[sid]
         gs = gt_sheets[sid]
-        if not isinstance(ps, dict) or set(ps.keys()) != {"net_clusters", "connected_pair_paths"}:
+        if not isinstance(ps, dict) or set(ps.keys()) != {"net_clusters"}:
             return 0, {
                 "pass": False,
-                "error": f"sheets[{sid}] must have exact keys ['connected_pair_paths', 'net_clusters']",
+                "error": f"sheets[{sid}] must be an object with exact key ['net_clusters']",
             }
 
-        # 1. Validate net_clusters schema & canonical partition of P1..P14
         p_clusters = ps["net_clusters"]
         if not isinstance(p_clusters, list) or len(p_clusters) == 0:
             return 0, {"pass": False, "error": f"sheets[{sid}].net_clusters must be a non-empty list"}
 
         seen_probes: List[str] = []
         first_elems: List[str] = []
-        expected_pairs_from_pred: List[Tuple[str, str]] = []
 
         for c_idx, cl in enumerate(p_clusters):
             if not isinstance(cl, list) or len(cl) == 0:
@@ -197,14 +200,11 @@ def grade(gt: Dict[str, Any], pred_path: Path) -> Tuple[int, Dict[str, Any]]:
                 }
             first_elems.append(cl[0])
             seen_probes.extend(cl)
-            for i in range(len(cl)):
-                for j in range(i + 1, len(cl)):
-                    expected_pairs_from_pred.append((cl[i], cl[j]))
 
         if len(seen_probes) != len(VALID_PROBES) or set(seen_probes) != VALID_PROBES:
             return 0, {
                 "pass": False,
-                "error": f"sheets[{sid}].net_clusters must partition P1..P14 without omissions or duplicates",
+                "error": f"sheets[{sid}].net_clusters must partition P1..P48 without omissions or duplicates",
             }
         if first_elems != sorted(first_elems):
             return 0, {
@@ -212,113 +212,59 @@ def grade(gt: Dict[str, Any], pred_path: Path) -> Tuple[int, Dict[str, Any]]:
                 "error": f"sheets[{sid}].net_clusters must be sorted ascending by each cluster's first probe ID",
             }
 
-        expected_pairs_from_pred.sort()
-
-        # 2. Validate connected_pair_paths schema and consistency with predicted net_clusters
-        p_paths = ps["connected_pair_paths"]
-        if not isinstance(p_paths, list):
-            return 0, {
-                "pass": False,
-                "error": f"sheets[{sid}].connected_pair_paths must be a list",
-            }
-
-        parsed_pred_paths: Dict[Tuple[str, str], Tuple[Decimal, Decimal]] = {}
-        listed_pairs: List[Tuple[str, str]] = []
-        for p_idx, pobj in enumerate(p_paths):
-            if not isinstance(pobj, dict) or set(pobj.keys()) != {
-                "source",
-                "target",
-                "crossover_count",
-                "path_length_px",
-            }:
-                return 0, {
-                    "pass": False,
-                    "error": f"sheets[{sid}].connected_pair_paths[{p_idx}] has invalid keys",
-                }
-            src = pobj["source"]
-            dst = pobj["target"]
-            xc = pobj["crossover_count"]
-            pl = pobj["path_length_px"]
-
-            if not isinstance(src, str) or not isinstance(dst, str) or src not in VALID_PROBES or dst not in VALID_PROBES or not (src < dst):
-                return 0, {
-                    "pass": False,
-                    "error": f"sheets[{sid}].connected_pair_paths[{p_idx}] must have valid source < target in P1..P14",
-                }
-            if isinstance(xc, bool) or not isinstance(xc, ExactNumber) or not xc.is_int or xc.val < Decimal("0"):
-                return 0, {
-                    "pass": False,
-                    "error": f"sheets[{sid}].connected_pair_paths[{p_idx}].crossover_count must be a non-negative integer",
-                }
-            if isinstance(pl, bool) or not isinstance(pl, ExactNumber) or pl.val <= Decimal("0"):
-                return 0, {
-                    "pass": False,
-                    "error": f"sheets[{sid}].connected_pair_paths[{p_idx}].path_length_px must be a positive number",
-                }
-            listed_pairs.append((src, dst))
-            parsed_pred_paths[(src, dst)] = (xc.val, pl.val)
-
-        if listed_pairs != expected_pairs_from_pred:
-            return 0, {
-                "pass": False,
-                "error": f"sheets[{sid}].connected_pair_paths pairs must match all intra-cluster pairs of net_clusters in sorted (source, target) order",
-            }
-
-        # 3. Grade against GT for this sheet
-        g_clusters = gs["net_clusters"]
-        g_paths = gs["connected_pair_paths"]
-        total_gt_pairs += len(g_paths)
-
+        g_clusters: List[List[str]] = gs["net_clusters"]
         cl_exact = (p_clusters == g_clusters)
         if cl_exact:
             clusters_exact_count += 1
         else:
             all_passed = False
 
-        sheet_xov_ok = cl_exact
-        sheet_len_ok = cl_exact
-        for gobj in g_paths:
-            pair_key = (gobj["source"], gobj["target"])
-            g_xc = Decimal(str(gobj["crossover_count"]))
-            g_pl = Decimal(str(gobj["path_length_px"]))
-            if pair_key not in parsed_pred_paths:
-                sheet_xov_ok = False
-                sheet_len_ok = False
-                all_passed = False
-                continue
-            p_xc, p_pl = parsed_pred_paths[pair_key]
-            err_xc = abs(p_xc - g_xc)
-            err_pl = abs(p_pl - g_pl)
-            if err_xc > max_xov_err:
-                max_xov_err = err_xc
-            if err_pl > max_len_err:
-                max_len_err = err_pl
-            if err_xc <= xov_tol:
-                xov_ok_count += 1
-            else:
-                sheet_xov_ok = False
-                all_passed = False
-            if err_pl <= len_tol:
-                len_ok_count += 1
-            else:
-                sheet_len_ok = False
-                all_passed = False
+        gt_cl_set = {tuple(c) for c in g_clusters}
+        pred_cl_set = {tuple(c) for c in p_clusters}
+        matched_cl = len(gt_cl_set & pred_cl_set)
+        total_gt_clusters += len(g_clusters)
+        total_exact_clusters += matched_cl
+
+        g_pairs = _intra_cluster_pairs(g_clusters)
+        p_pairs = _intra_cluster_pairs(p_clusters)
+        tp = len(g_pairs & p_pairs)
+        total_tp_pairs += tp
+        total_pred_pairs += len(p_pairs)
+        total_gt_pairs += len(g_pairs)
+
+        prec = (tp / len(p_pairs)) if p_pairs else (1.0 if not g_pairs else 0.0)
+        rec = (tp / len(g_pairs)) if g_pairs else 1.0
+        f1 = (2.0 * prec * rec / (prec + rec)) if (prec + rec) > 0.0 else 0.0
 
         sheet_summaries[sid] = {
             "net_clusters_exact": cl_exact,
-            "crossover_counts_ok": sheet_xov_ok,
-            "path_lengths_ok": sheet_len_ok,
+            "exact_clusters": f"{matched_cl}/{len(g_clusters)}",
+            "pred_cluster_count": len(p_clusters),
+            "gt_cluster_count": len(g_clusters),
+            "pairwise_tp": tp,
+            "pairwise_pred": len(p_pairs),
+            "pairwise_gt": len(g_pairs),
+            "pairwise_precision": round(prec, 4),
+            "pairwise_recall": round(rec, 4),
+            "pairwise_f1": round(f1, 4),
         }
+
+    overall_prec = (total_tp_pairs / total_pred_pairs) if total_pred_pairs else 0.0
+    overall_rec = (total_tp_pairs / total_gt_pairs) if total_gt_pairs else 0.0
+    overall_f1 = (
+        (2.0 * overall_prec * overall_rec / (overall_prec + overall_rec))
+        if (overall_prec + overall_rec) > 0.0
+        else 0.0
+    )
 
     report: Dict[str, Any] = {
         "pass": all_passed,
         "sheets_clusters_exact": f"{clusters_exact_count}/{len(expected_sheet_ids)}",
-        "pairs_crossover_ok": f"{xov_ok_count}/{total_gt_pairs}",
-        "pairs_path_length_ok": f"{len_ok_count}/{total_gt_pairs}",
-        "max_crossover_error": str(max_xov_err),
-        "crossover_count_tolerance": str(xov_tol),
-        "max_path_length_error_px": str(max_len_err),
-        "path_length_tolerance_px": str(len_tol),
+        "exact_clusters_total": f"{total_exact_clusters}/{total_gt_clusters}",
+        "pairwise_intra_net_tp": f"{total_tp_pairs}/{total_gt_pairs}",
+        "pairwise_precision": round(overall_prec, 4),
+        "pairwise_recall": round(overall_rec, 4),
+        "pairwise_f1": round(overall_f1, 4),
         "per_sheet": sheet_summaries,
     }
     return (1 if all_passed else 0), report

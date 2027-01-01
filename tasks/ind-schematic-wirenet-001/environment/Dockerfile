@@ -13,7 +13,7 @@ RUN pip install --no-cache-dir \
     scipy==1.15.2
 
 WORKDIR /workspace
-ENV OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2
+ENV OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 COPY assets/ /workspace/
 
 CMD ["sleep", "infinity"]

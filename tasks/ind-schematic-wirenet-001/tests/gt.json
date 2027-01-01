@@ -4,503 +4,481 @@
       "net_clusters": [
         [
           "P1",
+          "P23"
+        ],
+        [
           "P10",
-          "P4"
+          "P27"
         ],
         [
           "P11",
-          "P6"
-        ],
-        [
-          "P12",
           "P5"
         ],
         [
-          "P13"
+          "P12",
+          "P41"
+        ],
+        [
+          "P13",
+          "P48"
         ],
         [
           "P14",
-          "P3"
+          "P43"
         ],
         [
-          "P2",
+          "P15",
           "P9"
         ],
         [
-          "P7",
+          "P16",
+          "P37"
+        ],
+        [
+          "P17",
+          "P30"
+        ],
+        [
+          "P18",
+          "P28",
+          "P31"
+        ],
+        [
+          "P19",
+          "P33"
+        ],
+        [
+          "P2",
+          "P35",
+          "P47"
+        ],
+        [
+          "P20",
+          "P6",
           "P8"
+        ],
+        [
+          "P21",
+          "P29",
+          "P32"
+        ],
+        [
+          "P22",
+          "P36",
+          "P39"
+        ],
+        [
+          "P24",
+          "P34",
+          "P4"
+        ],
+        [
+          "P25",
+          "P3"
+        ],
+        [
+          "P26",
+          "P42"
+        ],
+        [
+          "P38",
+          "P40"
+        ],
+        [
+          "P44",
+          "P46"
+        ],
+        [
+          "P45",
+          "P7"
         ]
-      ],
-      "connected_pair_paths": [
-        {
-          "source": "P1",
-          "target": "P10",
-          "crossover_count": 0,
-          "path_length_px": 79.5
-        },
-        {
-          "source": "P1",
-          "target": "P4",
-          "crossover_count": 3,
-          "path_length_px": 554.3
-        },
-        {
-          "source": "P10",
-          "target": "P4",
-          "crossover_count": 3,
-          "path_length_px": 554.6
-        },
-        {
-          "source": "P11",
-          "target": "P6",
-          "crossover_count": 8,
-          "path_length_px": 1416.9
-        },
-        {
-          "source": "P12",
-          "target": "P5",
-          "crossover_count": 8,
-          "path_length_px": 1435.3
-        },
-        {
-          "source": "P14",
-          "target": "P3",
-          "crossover_count": 3,
-          "path_length_px": 268.2
-        },
-        {
-          "source": "P2",
-          "target": "P9",
-          "crossover_count": 8,
-          "path_length_px": 1428.0
-        },
-        {
-          "source": "P7",
-          "target": "P8",
-          "crossover_count": 3,
-          "path_length_px": 299.8
-        }
       ]
     },
     "sheet_02": {
       "net_clusters": [
         [
           "P1",
-          "P3"
+          "P30",
+          "P42"
         ],
         [
           "P10",
-          "P12",
-          "P9"
+          "P3"
         ],
         [
           "P11",
-          "P14"
+          "P26"
+        ],
+        [
+          "P12",
+          "P28",
+          "P35"
         ],
         [
           "P13",
-          "P7"
+          "P29",
+          "P38"
         ],
         [
-          "P2",
-          "P5",
-          "P8"
+          "P14",
+          "P47"
         ],
         [
+          "P15",
+          "P24"
+        ],
+        [
+          "P16",
           "P4"
         ],
         [
+          "P17",
           "P6"
+        ],
+        [
+          "P18",
+          "P41"
+        ],
+        [
+          "P19",
+          "P40",
+          "P45"
+        ],
+        [
+          "P2",
+          "P21"
+        ],
+        [
+          "P20",
+          "P27"
+        ],
+        [
+          "P22",
+          "P36",
+          "P37"
+        ],
+        [
+          "P23",
+          "P32"
+        ],
+        [
+          "P25",
+          "P46"
+        ],
+        [
+          "P31",
+          "P33"
+        ],
+        [
+          "P34",
+          "P39"
+        ],
+        [
+          "P43",
+          "P48"
+        ],
+        [
+          "P44",
+          "P7"
+        ],
+        [
+          "P5"
+        ],
+        [
+          "P8",
+          "P9"
         ]
-      ],
-      "connected_pair_paths": [
-        {
-          "source": "P1",
-          "target": "P3",
-          "crossover_count": 7,
-          "path_length_px": 714.3
-        },
-        {
-          "source": "P10",
-          "target": "P12",
-          "crossover_count": 14,
-          "path_length_px": 1900.1
-        },
-        {
-          "source": "P10",
-          "target": "P9",
-          "crossover_count": 5,
-          "path_length_px": 339.9
-        },
-        {
-          "source": "P11",
-          "target": "P14",
-          "crossover_count": 7,
-          "path_length_px": 721.8
-        },
-        {
-          "source": "P12",
-          "target": "P9",
-          "crossover_count": 17,
-          "path_length_px": 1655.8
-        },
-        {
-          "source": "P13",
-          "target": "P7",
-          "crossover_count": 11,
-          "path_length_px": 1191.4
-        },
-        {
-          "source": "P2",
-          "target": "P5",
-          "crossover_count": 11,
-          "path_length_px": 1250.7
-        },
-        {
-          "source": "P2",
-          "target": "P8",
-          "crossover_count": 2,
-          "path_length_px": 150.4
-        },
-        {
-          "source": "P5",
-          "target": "P8",
-          "crossover_count": 9,
-          "path_length_px": 1108.6
-        }
       ]
     },
     "sheet_03": {
       "net_clusters": [
         [
           "P1",
-          "P7",
-          "P9"
+          "P27",
+          "P47"
         ],
         [
           "P10",
-          "P8"
-        ],
-        [
-          "P11",
           "P2"
         ],
         [
+          "P11",
+          "P15"
+        ],
+        [
           "P12",
-          "P5"
+          "P7"
         ],
         [
           "P13",
-          "P4"
+          "P14",
+          "P42"
         ],
         [
-          "P14",
+          "P16",
+          "P19"
+        ],
+        [
+          "P17",
+          "P35"
+        ],
+        [
+          "P18",
+          "P26",
+          "P29"
+        ],
+        [
+          "P20",
+          "P30"
+        ],
+        [
+          "P21",
+          "P38"
+        ],
+        [
+          "P22",
+          "P8"
+        ],
+        [
+          "P23",
+          "P3",
+          "P31"
+        ],
+        [
+          "P24",
+          "P40",
+          "P45"
+        ],
+        [
+          "P25",
           "P6"
         ],
         [
-          "P3"
+          "P28"
+        ],
+        [
+          "P32",
+          "P46",
+          "P48"
+        ],
+        [
+          "P33",
+          "P5"
+        ],
+        [
+          "P34",
+          "P43"
+        ],
+        [
+          "P36",
+          "P41"
+        ],
+        [
+          "P37",
+          "P44"
+        ],
+        [
+          "P39",
+          "P9"
+        ],
+        [
+          "P4"
         ]
-      ],
-      "connected_pair_paths": [
-        {
-          "source": "P1",
-          "target": "P7",
-          "crossover_count": 6,
-          "path_length_px": 1352.9
-        },
-        {
-          "source": "P1",
-          "target": "P9",
-          "crossover_count": 5,
-          "path_length_px": 1199.3
-        },
-        {
-          "source": "P10",
-          "target": "P8",
-          "crossover_count": 2,
-          "path_length_px": 252.9
-        },
-        {
-          "source": "P11",
-          "target": "P2",
-          "crossover_count": 2,
-          "path_length_px": 749.3
-        },
-        {
-          "source": "P12",
-          "target": "P5",
-          "crossover_count": 5,
-          "path_length_px": 843.9
-        },
-        {
-          "source": "P13",
-          "target": "P4",
-          "crossover_count": 3,
-          "path_length_px": 635.4
-        },
-        {
-          "source": "P14",
-          "target": "P6",
-          "crossover_count": 2,
-          "path_length_px": 215.3
-        },
-        {
-          "source": "P7",
-          "target": "P9",
-          "crossover_count": 5,
-          "path_length_px": 814.7
-        }
       ]
     },
     "sheet_04": {
       "net_clusters": [
         [
           "P1",
-          "P14"
+          "P22"
         ],
         [
           "P10",
-          "P4"
+          "P47",
+          "P48"
         ],
         [
-          "P11"
+          "P11",
+          "P18",
+          "P23"
         ],
         [
           "P12",
-          "P3"
+          "P38"
         ],
         [
           "P13",
-          "P5"
+          "P33",
+          "P36"
+        ],
+        [
+          "P14",
+          "P19"
+        ],
+        [
+          "P15",
+          "P39"
+        ],
+        [
+          "P16",
+          "P27"
+        ],
+        [
+          "P17",
+          "P30"
         ],
         [
           "P2",
+          "P24"
+        ],
+        [
+          "P20",
+          "P29"
+        ],
+        [
+          "P21",
+          "P35"
+        ],
+        [
+          "P25",
+          "P3",
+          "P40"
+        ],
+        [
+          "P26",
+          "P5"
+        ],
+        [
+          "P28",
+          "P4",
+          "P46"
+        ],
+        [
+          "P31",
           "P8"
         ],
         [
+          "P32"
+        ],
+        [
+          "P34",
+          "P45"
+        ],
+        [
+          "P37",
+          "P44"
+        ],
+        [
+          "P41",
           "P6"
         ],
         [
-          "P7",
+          "P42",
           "P9"
+        ],
+        [
+          "P43",
+          "P7"
         ]
-      ],
-      "connected_pair_paths": [
-        {
-          "source": "P1",
-          "target": "P14",
-          "crossover_count": 8,
-          "path_length_px": 807.5
-        },
-        {
-          "source": "P10",
-          "target": "P4",
-          "crossover_count": 4,
-          "path_length_px": 778.1
-        },
-        {
-          "source": "P12",
-          "target": "P3",
-          "crossover_count": 4,
-          "path_length_px": 591.6
-        },
-        {
-          "source": "P13",
-          "target": "P5",
-          "crossover_count": 4,
-          "path_length_px": 449.0
-        },
-        {
-          "source": "P2",
-          "target": "P8",
-          "crossover_count": 2,
-          "path_length_px": 678.8
-        },
-        {
-          "source": "P7",
-          "target": "P9",
-          "crossover_count": 4,
-          "path_length_px": 713.3
-        }
       ]
     },
     "sheet_05": {
       "net_clusters": [
         [
           "P1",
-          "P7",
-          "P9"
+          "P39",
+          "P43"
         ],
         [
           "P10",
-          "P11"
+          "P16"
         ],
         [
-          "P12",
-          "P2"
-        ],
-        [
+          "P11",
           "P13"
         ],
         [
-          "P14"
+          "P12",
+          "P17",
+          "P36"
         ],
         [
-          "P3",
+          "P14",
+          "P27"
+        ],
+        [
+          "P15",
           "P5",
           "P8"
         ],
         [
-          "P4",
-          "P6"
-        ]
-      ],
-      "connected_pair_paths": [
-        {
-          "source": "P1",
-          "target": "P7",
-          "crossover_count": 2,
-          "path_length_px": 557.7
-        },
-        {
-          "source": "P1",
-          "target": "P9",
-          "crossover_count": 1,
-          "path_length_px": 302.3
-        },
-        {
-          "source": "P10",
-          "target": "P11",
-          "crossover_count": 0,
-          "path_length_px": 507.2
-        },
-        {
-          "source": "P12",
-          "target": "P2",
-          "crossover_count": 0,
-          "path_length_px": 196.6
-        },
-        {
-          "source": "P3",
-          "target": "P5",
-          "crossover_count": 2,
-          "path_length_px": 760.6
-        },
-        {
-          "source": "P3",
-          "target": "P8",
-          "crossover_count": 2,
-          "path_length_px": 370.8
-        },
-        {
-          "source": "P4",
-          "target": "P6",
-          "crossover_count": 2,
-          "path_length_px": 260.8
-        },
-        {
-          "source": "P5",
-          "target": "P8",
-          "crossover_count": 0,
-          "path_length_px": 702.1
-        },
-        {
-          "source": "P7",
-          "target": "P9",
-          "crossover_count": 1,
-          "path_length_px": 430.7
-        }
-      ]
-    },
-    "sheet_06": {
-      "net_clusters": [
-        [
-          "P1",
-          "P2"
+          "P18",
+          "P2",
+          "P37"
         ],
         [
-          "P10",
-          "P7"
+          "P19",
+          "P26"
         ],
         [
-          "P11",
-          "P5",
-          "P6"
+          "P20",
+          "P29",
+          "P32"
         ],
         [
-          "P12",
-          "P4"
+          "P21",
+          "P46"
         ],
         [
-          "P13",
-          "P8",
+          "P22",
+          "P47"
+        ],
+        [
+          "P23",
+          "P30"
+        ],
+        [
+          "P24",
+          "P25",
+          "P41"
+        ],
+        [
+          "P28",
+          "P35"
+        ],
+        [
+          "P3",
+          "P45"
+        ],
+        [
+          "P31",
+          "P40"
+        ],
+        [
+          "P33",
           "P9"
         ],
         [
-          "P14"
+          "P34",
+          "P6"
         ],
         [
-          "P3"
+          "P38"
+        ],
+        [
+          "P4"
+        ],
+        [
+          "P42",
+          "P7"
+        ],
+        [
+          "P44",
+          "P48"
         ]
-      ],
-      "connected_pair_paths": [
-        {
-          "source": "P1",
-          "target": "P2",
-          "crossover_count": 4,
-          "path_length_px": 393.2
-        },
-        {
-          "source": "P10",
-          "target": "P7",
-          "crossover_count": 1,
-          "path_length_px": 529.9
-        },
-        {
-          "source": "P11",
-          "target": "P5",
-          "crossover_count": 0,
-          "path_length_px": 127.9
-        },
-        {
-          "source": "P11",
-          "target": "P6",
-          "crossover_count": 1,
-          "path_length_px": 237.5
-        },
-        {
-          "source": "P12",
-          "target": "P4",
-          "crossover_count": 1,
-          "path_length_px": 342.9
-        },
-        {
-          "source": "P13",
-          "target": "P8",
-          "crossover_count": 10,
-          "path_length_px": 766.2
-        },
-        {
-          "source": "P13",
-          "target": "P9",
-          "crossover_count": 5,
-          "path_length_px": 1048.0
-        },
-        {
-          "source": "P5",
-          "target": "P6",
-          "crossover_count": 1,
-          "path_length_px": 330.5
-        },
-        {
-          "source": "P8",
-          "target": "P9",
-          "crossover_count": 7,
-          "path_length_px": 1022.7
-        }
       ]
     },
-    "sheet_07": {
+    "sheet_06": {
       "net_clusters": [
         [
           "P1",
@@ -508,173 +486,283 @@
         ],
         [
           "P11",
-          "P7",
-          "P9"
+          "P31"
         ],
         [
           "P12",
-          "P6"
+          "P34",
+          "P35"
         ],
         [
           "P13",
-          "P5",
-          "P8"
+          "P42"
         ],
         [
           "P14",
+          "P26",
+          "P5"
+        ],
+        [
+          "P15",
           "P2"
         ],
         [
-          "P3",
+          "P16",
+          "P46"
+        ],
+        [
+          "P17",
+          "P8"
+        ],
+        [
+          "P18",
+          "P25",
+          "P44"
+        ],
+        [
+          "P19",
+          "P37",
+          "P38"
+        ],
+        [
+          "P20",
+          "P48",
+          "P6"
+        ],
+        [
+          "P21",
+          "P7"
+        ],
+        [
+          "P22",
+          "P30"
+        ],
+        [
+          "P23",
+          "P36"
+        ],
+        [
+          "P24",
+          "P32",
+          "P33"
+        ],
+        [
+          "P27",
+          "P40"
+        ],
+        [
+          "P28",
           "P4"
+        ],
+        [
+          "P29"
+        ],
+        [
+          "P3",
+          "P43"
+        ],
+        [
+          "P39",
+          "P47"
+        ],
+        [
+          "P41",
+          "P45"
+        ],
+        [
+          "P9"
         ]
-      ],
-      "connected_pair_paths": [
-        {
-          "source": "P1",
-          "target": "P10",
-          "crossover_count": 8,
-          "path_length_px": 768.4
-        },
-        {
-          "source": "P11",
-          "target": "P7",
-          "crossover_count": 4,
-          "path_length_px": 464.5
-        },
-        {
-          "source": "P11",
-          "target": "P9",
-          "crossover_count": 8,
-          "path_length_px": 674.6
-        },
-        {
-          "source": "P12",
-          "target": "P6",
-          "crossover_count": 6,
-          "path_length_px": 1667.6
-        },
-        {
-          "source": "P13",
-          "target": "P5",
-          "crossover_count": 3,
-          "path_length_px": 467.0
-        },
-        {
-          "source": "P13",
-          "target": "P8",
-          "crossover_count": 8,
-          "path_length_px": 640.5
-        },
-        {
-          "source": "P14",
-          "target": "P2",
-          "crossover_count": 6,
-          "path_length_px": 1908.3
-        },
-        {
-          "source": "P3",
-          "target": "P4",
-          "crossover_count": 9,
-          "path_length_px": 784.9
-        },
-        {
-          "source": "P5",
-          "target": "P8",
-          "crossover_count": 9,
-          "path_length_px": 977.7
-        },
-        {
-          "source": "P7",
-          "target": "P9",
-          "crossover_count": 10,
-          "path_length_px": 1038.2
-        }
+      ]
+    },
+    "sheet_07": {
+      "net_clusters": [
+        [
+          "P1",
+          "P33"
+        ],
+        [
+          "P10",
+          "P12",
+          "P22"
+        ],
+        [
+          "P11",
+          "P2"
+        ],
+        [
+          "P13",
+          "P3"
+        ],
+        [
+          "P14",
+          "P21",
+          "P6"
+        ],
+        [
+          "P15",
+          "P45",
+          "P48"
+        ],
+        [
+          "P16",
+          "P19",
+          "P5"
+        ],
+        [
+          "P17",
+          "P43"
+        ],
+        [
+          "P18",
+          "P27"
+        ],
+        [
+          "P20",
+          "P41"
+        ],
+        [
+          "P23",
+          "P29"
+        ],
+        [
+          "P24",
+          "P4"
+        ],
+        [
+          "P25",
+          "P32"
+        ],
+        [
+          "P26",
+          "P34"
+        ],
+        [
+          "P28",
+          "P40"
+        ],
+        [
+          "P30",
+          "P8"
+        ],
+        [
+          "P31",
+          "P47"
+        ],
+        [
+          "P35",
+          "P42",
+          "P44"
+        ],
+        [
+          "P36",
+          "P38"
+        ],
+        [
+          "P37",
+          "P39"
+        ],
+        [
+          "P46",
+          "P7"
+        ],
+        [
+          "P9"
+        ]
       ]
     },
     "sheet_08": {
       "net_clusters": [
         [
           "P1",
-          "P4"
+          "P40"
         ],
         [
           "P10",
-          "P3"
+          "P16",
+          "P33"
         ],
         [
           "P11",
-          "P5"
+          "P45"
         ],
         [
           "P12",
-          "P14"
+          "P36"
         ],
         [
           "P13",
-          "P8",
-          "P9"
+          "P26"
         ],
         [
-          "P2",
+          "P14",
+          "P24",
+          "P42"
+        ],
+        [
+          "P15",
+          "P3"
+        ],
+        [
+          "P17",
+          "P47",
           "P6"
         ],
         [
+          "P18",
           "P7"
+        ],
+        [
+          "P19",
+          "P38"
+        ],
+        [
+          "P2",
+          "P20"
+        ],
+        [
+          "P21",
+          "P48"
+        ],
+        [
+          "P22",
+          "P44"
+        ],
+        [
+          "P23",
+          "P4",
+          "P43"
+        ],
+        [
+          "P25",
+          "P30"
+        ],
+        [
+          "P27",
+          "P28"
+        ],
+        [
+          "P29",
+          "P35",
+          "P5"
+        ],
+        [
+          "P31",
+          "P9"
+        ],
+        [
+          "P32",
+          "P34",
+          "P37"
+        ],
+        [
+          "P39",
+          "P41"
+        ],
+        [
+          "P46",
+          "P8"
         ]
-      ],
-      "connected_pair_paths": [
-        {
-          "source": "P1",
-          "target": "P4",
-          "crossover_count": 2,
-          "path_length_px": 521.2
-        },
-        {
-          "source": "P10",
-          "target": "P3",
-          "crossover_count": 3,
-          "path_length_px": 1098.4
-        },
-        {
-          "source": "P11",
-          "target": "P5",
-          "crossover_count": 12,
-          "path_length_px": 803.2
-        },
-        {
-          "source": "P12",
-          "target": "P14",
-          "crossover_count": 3,
-          "path_length_px": 405.9
-        },
-        {
-          "source": "P13",
-          "target": "P8",
-          "crossover_count": 2,
-          "path_length_px": 3601.6
-        },
-        {
-          "source": "P13",
-          "target": "P9",
-          "crossover_count": 1,
-          "path_length_px": 2027.1
-        },
-        {
-          "source": "P2",
-          "target": "P6",
-          "crossover_count": 11,
-          "path_length_px": 722.0
-        },
-        {
-          "source": "P8",
-          "target": "P9",
-          "crossover_count": 3,
-          "path_length_px": 2371.8
-        }
       ]
     }
-  },
-  "crossover_count_tolerance": 1,
-  "path_length_tolerance_px": 38.0
+  }
 }

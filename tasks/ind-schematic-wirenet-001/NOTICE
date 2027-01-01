@@ -1,28 +1,34 @@
 THIRD-PARTY DATA NOTICE — ind-schematic-wirenet-001
 
-Dataset Title:
-  A Public Ground-Truth Dataset for Handwritten Circuit Diagram Images (CGHD / GTDB-HD, Version 14)
+1. Primary Archival Schematic Scans (U.S. Government Public Domain):
+   Title:
+     1966 NASA Manned Spacecraft Center / MIT Instrumentation Laboratory
+     Block II Apollo Guidance Computer (AGC) Electrical Logic Schematics
+     (MIL-D-70327 Aperture-Card Microfilm Series A01 through A24)
+   Originating Agency / Contractor:
+     National Aeronautics and Space Administration (NASA MSC, Contract NAS 9-4065)
+     and MIT Instrumentation Laboratory, Cambridge, Massachusetts (1966)
+   Archival Distribution:
+     NASA Office of Logic Design (klabs.org) / Virtual AGC Project
+     https://klabs.org/history/ech/agc_schematics/agc_schematics.zip
+   License / Copyright Status:
+     U.S. Government Public Domain (17 U.S.C. § 105; unrestricted public domain archival release).
 
-Authors / Curators:
-  Felix Thoma, Johannes Bayer, Yakun Li, Amit Kumar Roy, Shabi Haider, and Andreas Dengel
-  (German Research Center for Artificial Intelligence — DFKI GmbH)
-
-Source Repository & Persistent Identifier:
-  Zenodo Record: https://zenodo.org/records/14042961
-  Concept DOI: https://doi.org/10.5281/zenodo.6385813
-  Version DOI: https://doi.org/10.5281/zenodo.14042961
-
-License:
-  Creative Commons Attribution 4.0 International (CC-BY-4.0)
-  https://creativecommons.org/licenses/by/4.0/
+2. Cross-Verification Hardware Netlists & Gate-Level Verilog (Authoring Verification Only):
+   Repositories:
+     - virtualagc/agc_hardware (KiCad .sch Block II AGC hardware schematics)
+     - virtualagc/agc_simulation (Gate-level Verilog modules passing the Apollo Aurora-12 Self-Check)
+   Author:
+     Mike Stewart (Copyright 2016-2019 Mike Stewart)
+   License:
+     MIT License (used strictly offline during authoring cohort ranking and hardware netlist
+     cross-verification; no files from agc_hardware or agc_simulation are distributed in environment/assets/).
 
 Modifications Made for Vision's Last Exam (VLE):
-  Eight photographs of distinct freehand electrical circuit schematics (selected
-  deterministically as the top eight distinct circuits by annotated wire-crossover
-  count in Version 14) were EXIF-orientation normalized, uniformly scaled so the
-  longest dimension is at most 1600 pixels, stripped of all embedded EXIF/XMP/PNG
-  metadata chunks, and randomly shuffled/renamed to sheet_01.png through
-  sheet_08.png. Ground-truth electrical wire-net equivalence classes, non-connecting
-  crossover traversal counts, and conducting wire centerline arc lengths are derived
-  directly from the dataset's human-curated stroke segmentation masks and refined
-  component/junction/crossover instance polygon annotations.
+   The top eight distinct Block II AGC logic module sheets ranked strictly in descending order of
+   un-dotted orthogonal wire crossings (modules A21, A04, A03, A05, A06, A15, A23, and A02;
+   2,776 un-dotted wire crossings and 873 solder-dot junctions total) were converted at full native
+   scan resolution (2760x2188 to 2802x2230 pixels) to lossless 8-bit grayscale PNGs, sanitized by
+   masking outer drafting borders, MIT IL title/revision blocks, and unconnected spare-pin legends to
+   local paper reflectance, stripped of all EXIF/XMP/PNG metadata chunks, and randomly shuffled/renamed
+   to sheet_01.png through sheet_08.png.
