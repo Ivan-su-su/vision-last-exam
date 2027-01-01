@@ -7,7 +7,7 @@ artifacts = [
 [task]
 name = "vle/ind-schematic-wirenet-001"
 version = "0.1.0"
-description = "Electrical wire-net equivalence partitioning, non-connecting 4-way crossover vs. junction disambiguation, and centerline trace arc-length recovery across 8 dense hand-drawn industrial circuit schematic photographs (64 terminal probes)"
+description = "Electrical wire-net equivalence partitioning, non-connecting 4-way crossover vs. junction disambiguation, and centerline trace arc-length recovery across 8 dense hand-drawn industrial circuit schematic photographs (112 terminal probes)"
 keywords = ["vle", "superhuman-vision", "industrial-engineering", "electrical-schematics", "circuit-topology", "netlist-extraction", "wire-crossover", "hyper-capacity", "D04", "ind"]
 
 [metadata]
@@ -22,7 +22,7 @@ face_policy = "strict_zero_face"
 audio_removed = true
 image_count = 8
 image_resolution = "1280x862..1600x1600"
-reward_rule = "binary pass/fail {0, 1}: 1 iff across all 8 hand-drawn industrial circuit schematic photographs (64 coordinate-anchored probe terminals), every sheet's electrical wire-net equivalence partition matches exact ground truth, every connected probe pair's non-connecting crossover count is within +-1 inclusive, and every connected probe pair's centerline Euclidean wire path length is within +-55.0 px inclusive"
+reward_rule = "binary pass/fail {0, 1}: 1 iff across all 8 hand-drawn industrial circuit schematic photographs (112 coordinate-anchored probe terminals), every sheet's electrical wire-net equivalence partition matches exact ground truth, every connected probe pair's non-connecting crossover count is within +-1 inclusive, and every connected probe pair's centerline Euclidean wire path length is within +-38.0 px inclusive"
 
 [agent]
 timeout_sec = 7200

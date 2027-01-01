@@ -14,7 +14,7 @@ from typing import Any, Dict, List, Tuple
 
 MAX_NUM_TOKEN_LEN = 64
 INT_RE = re.compile(r"^[+-]?\d+$")
-VALID_PROBES = {f"P{i}" for i in range(1, 9)}
+VALID_PROBES = {f"P{i}" for i in range(1, 15)}
 
 
 class SchemaViolation(Exception):
@@ -169,7 +169,7 @@ def grade(gt: Dict[str, Any], pred_path: Path) -> Tuple[int, Dict[str, Any]]:
                 "error": f"sheets[{sid}] must have exact keys ['connected_pair_paths', 'net_clusters']",
             }
 
-        # 1. Validate net_clusters schema & canonical partition of P1..P8
+        # 1. Validate net_clusters schema & canonical partition of P1..P14
         p_clusters = ps["net_clusters"]
         if not isinstance(p_clusters, list) or len(p_clusters) == 0:
             return 0, {"pass": False, "error": f"sheets[{sid}].net_clusters must be a non-empty list"}
@@ -204,7 +204,7 @@ def grade(gt: Dict[str, Any], pred_path: Path) -> Tuple[int, Dict[str, Any]]:
         if len(seen_probes) != len(VALID_PROBES) or set(seen_probes) != VALID_PROBES:
             return 0, {
                 "pass": False,
-                "error": f"sheets[{sid}].net_clusters must partition P1..P8 without omissions or duplicates",
+                "error": f"sheets[{sid}].net_clusters must partition P1..P14 without omissions or duplicates",
             }
         if first_elems != sorted(first_elems):
             return 0, {
@@ -243,7 +243,7 @@ def grade(gt: Dict[str, Any], pred_path: Path) -> Tuple[int, Dict[str, Any]]:
             if not isinstance(src, str) or not isinstance(dst, str) or src not in VALID_PROBES or dst not in VALID_PROBES or not (src < dst):
                 return 0, {
                     "pass": False,
-                    "error": f"sheets[{sid}].connected_pair_paths[{p_idx}] must have valid source < target in P1..P8",
+                    "error": f"sheets[{sid}].connected_pair_paths[{p_idx}] must have valid source < target in P1..P14",
                 }
             if isinstance(xc, bool) or not isinstance(xc, ExactNumber) or not xc.is_int or xc.val < Decimal("0"):
                 return 0, {
